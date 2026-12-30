@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <Layout title="Wiki Ufficiale della Lore — Le Cinque Corone del Cigno">
@@ -19,7 +20,10 @@ import Layout from "../layouts/Layout.astro";
             </div>
             <div class="w-full md:w-80 flex-none">
                 <label for="wiki-search" class="cv-label">Cerca nella lore</label>
-                <input type="search" id="wiki-search" placeholder="Es. Deneb, Veyr, Frattura…" class="cv-input" />
+                <div class="relative">
+                    <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"><Icon name="search" class="h-5 w-5" /></span>
+                    <input type="search" id="wiki-search" placeholder="Es. Deneb, Veyr, Frattura…" class="cv-input !pl-12" />
+                </div>
             </div>
         </div>
 
@@ -30,40 +34,40 @@ import Layout from "../layouts/Layout.astro";
                     <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
                         Indice della Lore
                     </h3>
-                    <nav class="flex gap-2 overflow-x-auto pb-1 lg:grid lg:overflow-visible lg:pb-0 text-sm font-semibold" aria-label="Indice della lore">
+                    <nav class="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:grid lg:overflow-visible lg:px-0 lg:pb-0 text-sm font-semibold [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Indice della lore">
                         <button
                             data-target="lore-identita"
-                            class="wiki-nav-btn is-active flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="true"
+                            class="wiki-nav-btn is-active min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="true"
                         >
                             1. Identità del Mondo
                         </button>
                         <button
                             data-target="lore-regola"
-                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
+                            class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             2. Tono & Regola d'Oro
                         </button>
                         <button
                             data-target="lore-stellare"
-                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
+                            class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             3. Sistema Stellare & Deneb
                         </button>
                         <button
                             data-target="lore-corone"
-                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
+                            class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             4. Le Cinque Corone
                         </button>
                         <button
                             data-target="lore-veyr-veth"
-                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
+                            class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             5. Energia Veyr & Rete Veth
                         </button>
                         <button
                             data-target="lore-cronologia"
-                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
+                            class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             6. Cronologia & La Frattura
                         </button>
@@ -341,7 +345,7 @@ import Layout from "../layouts/Layout.astro";
         .wiki-nav-btn { color: #a8b3cc; }
         .wiki-nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
         .wiki-nav-btn.is-active { background: rgba(94,168,232,0.2); color: #eaf4ff; box-shadow: inset 0 0 0 1px rgba(94,168,232,0.45); }
-        .wiki-section { animation: cv-rise 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+        .wiki-section { animation: cv-rise 0.38s cubic-bezier(0.16,1,0.3,1) both; }
     </style>
 
     <script>

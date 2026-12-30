@@ -1,11 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <Layout title="Profilo Utente — Cignoverse">
     <div class="cv-shell cv-shell-narrow cv-page">
         <div class="cv-card cv-rise overflow-hidden rounded-[1.75rem] p-6 sm:p-10">
-            <div class="pointer-events-none absolute -top-28 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-cigno-violet/25 blur-3xl" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -top-28 left-1/2 hidden h-64 w-64 -translate-x-1/2 rounded-full bg-cigno-violet/15 blur-3xl sm:block" aria-hidden="true"></div>
             <div class="relative">
             <!-- Header Profilo con Avatar Circolare e Overlay Matita -->
             <div class="flex flex-col items-center text-center mb-6 pb-6 border-b border-white/10">
@@ -30,19 +31,7 @@ import Layout from "../layouts/Layout.astro";
                     </div>
                     <!-- Overlay con icona matita al passaggio del mouse -->
                     <div class="absolute inset-0 bg-black/60 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white">
-                        <svg
-                            class="w-7 h-7 mb-1"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
-                            ></path>
-                        </svg>
+                        <Icon name="camera" class="mb-1 h-7 w-7" />
                         <span class="text-[11px] font-semibold">Modifica</span>
                     </div>
                 </button>
@@ -70,19 +59,7 @@ import Layout from "../layouts/Layout.astro";
                         class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full text-slate-400 hover:text-sky-300 hover:bg-white/10 transition-colors"
                         title="Modifica nickname"
                     >
-                        <svg
-                            class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"
-                            ></path>
-                        </svg>
+                        <Icon name="pencil" class="h-5 w-5" />
                     </button>
                 </div>
 
@@ -95,45 +72,21 @@ import Layout from "../layouts/Layout.astro";
                         type="text"
                         id="nickname-input"
                         placeholder="Nickname..."
-                        class="cv-input max-w-[240px] text-center text-lg font-bold"
+                        class="cv-input w-full max-w-[15rem] text-center text-lg font-bold"
                     />
                     <button
                         id="save-nickname-btn"
                         class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cigno-blue text-white hover:opacity-90 transition-opacity"
                         title="Salva"
                     >
-                        <svg
-                            class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2.5"
-                                d="M5 13l4 4L19 7"
-                            ></path>
-                        </svg>
+                        <Icon name="check" class="h-5 w-5" />
                     </button>
                     <button
                         id="cancel-nickname-btn"
                         class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-slate-300 hover:bg-white/20 transition-colors"
                         title="Annulla"
                     >
-                        <svg
-                            class="w-4 h-4"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M6 18L18 6M6 6l12 12"
-                            ></path>
-                        </svg>
+                        <Icon name="close" class="h-5 w-5" />
                     </button>
                 </div>
 
@@ -151,19 +104,7 @@ import Layout from "../layouts/Layout.astro";
                         title="Clicca per rifare lo smistamento"
                     >
                         <span id="badge-house">Nessuna Casata</span>
-                        <svg
-                            class="w-3.5 h-3.5 opacity-70"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            <path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
-                            ></path>
-                        </svg>
+                        <Icon name="refresh" class="h-4 w-4 opacity-80" />
                     </button>
                     <span
                         id="badge-clan"
@@ -175,24 +116,12 @@ import Layout from "../layouts/Layout.astro";
             </div>
 
             <div class="grid gap-3 pt-2 sm:grid-cols-2">
-                <a href="/impostazioni" class="cv-btn cv-btn-secondary">Impostazioni account</a>
+                <a href="/impostazioni" class="cv-btn cv-btn-secondary"><Icon name="settings" class="h-5 w-5" /> Impostazioni account</a>
                 <button
                     id="logout-btn"
                     class="cv-btn cv-btn-danger"
                 >
-                    <svg
-                        class="w-3.5 h-3.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                    >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                        ></path>
-                    </svg>
+                    <Icon name="logout" class="h-5 w-5" />
                     Esci (Logout)
                 </button>
             </div>

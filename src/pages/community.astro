@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <Layout title="Community & Mondo — Cignoverse">
@@ -18,11 +19,12 @@ import Layout from "../layouts/Layout.astro";
         </div>
 
         <!-- Sezione Casate & Smistamento / Chat / Repo -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-16 text-left">
+        <div class="grid grid-cols-1 gap-5 mb-14 sm:grid-cols-2 lg:grid-cols-3 lg:mb-16 text-left">
             <a
                 href="/smistamento"
-                data-reveal class="cv-card cv-card-hover p-7 group"
+                data-reveal class="cv-card cv-card-hover p-6 sm:p-7 group"
             >
+                <div class="cv-icon-badge cv-icon-badge-gold mb-5"><Icon name="orbit" /></div>
                 <h2 class="text-xl font-extrabold text-white mb-2 group-hover:text-sky-300 transition-colors">
                     Smistamento Casate & Clan
                 </h2>
@@ -31,10 +33,11 @@ import Layout from "../layouts/Layout.astro";
                     partecipa alle guerre tra clan!
                 </p>
                 <span class="inline-flex items-center gap-1.5 font-bold text-sm text-sky-300">
-                    Fai il test →
+                    Fai il test <Icon name="arrow-right" class="h-4 w-4" />
                 </span>
             </a>
-            <div data-reveal class="cv-card cv-card-hover p-7">
+            <div data-reveal class="cv-card cv-card-hover p-6 sm:p-7">
+                <div class="cv-icon-badge mb-5"><Icon name="chat" /></div>
                 <h2 class="text-xl font-extrabold text-white mb-2">
                     Canale Chat & Discussioni
                 </h2>
@@ -43,10 +46,11 @@ import Layout from "../layouts/Layout.astro";
                     confrontati con gli altri membri.
                 </p>
                 <span class="inline-flex items-center gap-1.5 font-bold text-sm text-sky-300">
-                    Disponibile a breve →
+                    Disponibile a breve
                 </span>
             </div>
-            <div data-reveal class="cv-card cv-card-hover p-7">
+            <div data-reveal class="cv-card cv-card-hover p-6 sm:p-7">
+                <div class="cv-icon-badge cv-icon-badge-violet mb-5"><Icon name="code" /></div>
                 <h2 class="text-xl font-extrabold text-white mb-2">
                     Repository GitHub
                 </h2>
@@ -55,7 +59,7 @@ import Layout from "../layouts/Layout.astro";
                     segnalazioni o invia le tue modifiche.
                 </p>
                 <span class="inline-flex items-center gap-1.5 font-bold text-sm text-sky-300">
-                    Esplora i repo →
+                    Esplora i repo <Icon name="arrow-right" class="h-4 w-4" />
                 </span>
             </div>
         </div>
@@ -72,11 +76,9 @@ import Layout from "../layouts/Layout.astro";
                     Veyr muove l'intera civiltà.
                 </p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <div data-reveal class="cv-card cv-card-hover p-7">
-                    <div class="cv-icon-badge mb-5">
-                        01
-                    </div>
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div data-reveal class="cv-card cv-card-hover p-6 sm:p-7">
+                    <div class="cv-icon-badge cv-icon-badge-violet mb-5"><Icon name="star" /></div>
                     <h3 class="text-xl font-extrabold text-white mb-2">
                         La Stella Dominante
                     </h3>
@@ -88,10 +90,8 @@ import Layout from "../layouts/Layout.astro";
                     </p>
                 </div>
 
-                <div data-reveal class="cv-card cv-card-hover p-7">
-                    <div class="cv-icon-badge mb-5">
-                        02
-                    </div>
+                <div data-reveal class="cv-card cv-card-hover p-6 sm:p-7">
+                    <div class="cv-icon-badge cv-icon-badge-gold mb-5"><Icon name="bolt" /></div>
                     <h3 class="text-xl font-extrabold text-white mb-2">
                         L'Energia Veyr
                     </h3>
@@ -102,10 +102,8 @@ import Layout from "../layouts/Layout.astro";
                     </p>
                 </div>
 
-                <div data-reveal class="cv-card cv-card-hover p-7">
-                    <div class="cv-icon-badge mb-5">
-                        03
-                    </div>
+                <div data-reveal class="cv-card cv-card-hover p-6 sm:p-7">
+                    <div class="cv-icon-badge cv-icon-badge-green mb-5"><Icon name="fracture" /></div>
                     <h3 class="text-xl font-extrabold text-white mb-2">
                         La Frattura
                     </h3>
@@ -170,7 +168,7 @@ import Layout from "../layouts/Layout.astro";
     <!-- Modal Fondazione Clan -->
     <div
         id="clan-modal"
-        class="fixed inset-0 z-[60] bg-black/70 backdrop-blur-md hidden flex items-end sm:items-center justify-center p-3 sm:p-4"
+        class="fixed inset-0 z-[60] bg-black/75 hidden flex items-end sm:items-center justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-4"
     >
         <div class="cv-card cv-pop p-6 sm:p-8 max-w-md w-full max-h-[92dvh] overflow-y-auto">
             <h3 class="text-xl font-extrabold text-white mb-5">

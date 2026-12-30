@@ -15,7 +15,7 @@ export default {
         }
       },
       boxShadow: {
-        cv: '0 24px 60px -24px rgba(0,0,0,0.75)',
+        cv: '0 14px 34px -18px rgba(0,0,0,0.8)',
       },
     },
   },

@@ -1,11 +1,12 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 
 const houses = [
-    { name: "Casata Veyr", trait: "Ordine e precisione", color: "#f2c14e" },
-    { name: "Casata Veth", trait: "Esplorazione e movimento", color: "#5ea8e8" },
-    { name: "Casata Deneb", trait: "Responsabilità e guida", color: "#b79cff" },
-    { name: "Liberi della Frattura", trait: "Libertà e condivisione", color: "#4ade80" },
+    { name: "Casata Veyr", trait: "Ordine e precisione", color: "#f2c14e", icon: "scales" },
+    { name: "Casata Veth", trait: "Esplorazione e movimento", color: "#5ea8e8", icon: "compass" },
+    { name: "Casata Deneb", trait: "Responsabilità e guida", color: "#b79cff", icon: "crown" },
+    { name: "Liberi della Frattura", trait: "Libertà e condivisione", color: "#4ade80", icon: "fracture" },
 ];
 
 const projects = [
@@ -15,7 +16,7 @@ const projects = [
         desc: "Raccolta differenziata e calendario totalmente personalizzabile.",
         status: "In sviluppo",
         statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
-        icon: "M12 21c-4 0-7-3-7-8 0-4 3-8 9-9 3-.5 5 0 5 0s.5 3-1 7c-1.6 4.3-4 7-8 7m0 0c0-4 2-8 6-11M5 21c1-3 3-5 5-6",
+        icon: "leaf", tone: "cv-icon-badge-green",
     },
     {
         n: "02",
@@ -23,7 +24,7 @@ const projects = [
         desc: "Launcher di Minecraft moderno e multi-instanza.",
         status: "Alpha Test",
         statusClass: "text-sky-300 border-sky-400/30 bg-sky-400/10",
-        icon: "M12 3c3 2 5 6 5 10l3 3-4 1c-.8 1.6-2.2 3-4 4-1.8-1-3.2-2.4-4-4l-4-1 3-3c0-4 2-8 5-10Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",
+        icon: "rocket", tone: "",
     },
     {
         n: "03",
@@ -31,14 +32,14 @@ const projects = [
         desc: "Applicazione di emulazione di retro console.",
         status: "Prototipo",
         statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
-        icon: "M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.5 0-2.8-.7-3.7-1.8H10.7C9.8 17.3 8.5 18 7 18a5 5 0 0 1-5-5 5 5 0 0 1 5-5Zm1 3v4M6 13h4m7-2h.01M19 14h.01",
+        icon: "gamepad", tone: "cv-icon-badge-violet",
     },
 ];
 ---
 
 <Layout title="Cignoverse — Hub del Club del Cigno">
     <!-- Hero -->
-    <section class="cv-shell grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:pb-24 lg:pt-24">
+    <section class="cv-shell grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pb-24 lg:pt-24">
         <div class="min-w-0 text-center lg:text-left">
             <span class="cv-eyebrow cv-rise">Hub ufficiale Club del Cigno</span>
             <h1 class="cv-title cv-rise mt-6" style="--d: 90ms">
@@ -53,7 +54,7 @@ const projects = [
             <div class="cv-rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start" style="--d: 270ms">
                 <a href="/smistamento" class="cv-btn cv-btn-gold">
                     Inizia il Rito di Smistamento
-                    <span aria-hidden="true">→</span>
+                    <Icon name="arrow-right" class="h-5 w-5 flex-none" />
                 </a>
                 <a href="/progetti" class="cv-btn cv-btn-secondary">Scopri i progetti</a>
             </div>
@@ -67,19 +68,19 @@ const projects = [
             </ul>
         </div>
 
-        <div class="cv-rise relative mx-auto w-full max-w-sm lg:max-w-none" style="--d: 220ms" aria-hidden="true">
+        <div class="cv-rise relative mx-auto w-full max-w-[19rem] sm:max-w-sm lg:max-w-none" style="--d: 220ms" aria-hidden="true">
             <div class="relative aspect-square">
                 <div class="absolute inset-0 rounded-full border border-white/10"></div>
                 <div class="absolute inset-[13%] rounded-full border border-dashed border-cigno-blue/30" style="animation: cv-spin-slow 60s linear infinite"></div>
-                <div class="absolute inset-[27%] rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm"></div>
+                <div class="absolute inset-[27%] rounded-full border border-white/10 bg-white/[0.03]"></div>
                 <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="flex h-36 w-36 items-center justify-center rounded-[2.2rem] border border-white/15 bg-slate-950/60 shadow-cv backdrop-blur-md sm:h-44 sm:w-44" style="animation: cv-float 6s ease-in-out infinite">
-                        <img src="/assets/favicon.svg" alt="" class="h-24 w-24 sm:h-28 sm:w-28" />
+                    <div class="flex h-32 w-32 items-center justify-center rounded-[2.2rem] border border-white/15 bg-slate-950/80 shadow-cv sm:h-44 sm:w-44">
+                        <img src="/assets/favicon.svg" alt="" class="h-20 w-20 sm:h-28 sm:w-28" width="112" height="112" />
                     </div>
                 </div>
                 {houses.map((h, i) => (
                     <span
-                        class="absolute flex h-11 w-11 items-center justify-center rounded-full border bg-slate-950/80 backdrop-blur-md"
+                        class="absolute flex h-11 w-11 items-center justify-center rounded-full border bg-slate-950/90"
                         style={`border-color:${h.color}66; box-shadow:0 0 24px ${h.color}44; ${
                             i === 0 ? "top:2%; left:50%; transform:translateX(-50%)" :
                             i === 1 ? "top:50%; right:0; transform:translateY(-50%)" :
@@ -87,7 +88,7 @@ const projects = [
                             "top:50%; left:0; transform:translateY(-50%)"
                         }`}
                     >
-                        <span class="h-3 w-3 rounded-full" style={`background:${h.color}`}></span>
+                        <span style={`color:${h.color}`}><Icon name={h.icon} class="h-5 w-5" /></span>
                     </span>
                 ))}
             </div>
@@ -96,9 +97,9 @@ const projects = [
 
     <!-- Banner Smistamento -->
     <section class="cv-shell pb-16 lg:pb-24">
-        <div data-reveal class="cv-card overflow-hidden p-7 text-center sm:p-12">
-            <div class="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-cigno-violet/25 blur-3xl" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-cigno-gold/20 blur-3xl" aria-hidden="true"></div>
+        <div data-reveal class="cv-card overflow-hidden p-6 text-center sm:p-12">
+            <div class="pointer-events-none absolute -left-24 -top-24 hidden h-64 w-64 rounded-full bg-cigno-violet/20 blur-3xl sm:block" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-24 hidden h-64 w-64 rounded-full bg-cigno-gold/15 blur-3xl sm:block" aria-hidden="true"></div>
             <div class="relative">
                 <span class="cv-eyebrow">Le Cinque Corone</span>
                 <h2 class="cv-section-title mt-5">A quale Casata appartieni?</h2>
@@ -109,7 +110,7 @@ const projects = [
                 <div class="mx-auto mt-8 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
                     {houses.map((h) => (
                         <div class="cv-panel flex items-center gap-3 px-4 py-3.5">
-                            <span class="h-2.5 w-2.5 flex-none rounded-full" style={`background:${h.color}; box-shadow:0 0 12px ${h.color}`}></span>
+                            <span class="flex h-10 w-10 flex-none items-center justify-center rounded-xl border" style={`color:${h.color}; border-color:${h.color}55; background:${h.color}1a`}><Icon name={h.icon} class="h-5 w-5" /></span>
                             <span class="min-w-0">
                                 <span class="block font-bold text-white">{h.name}</span>
                                 <span class="block text-sm text-slate-400">{h.trait}</span>
@@ -119,7 +120,7 @@ const projects = [
                 </div>
                 <a href="/smistamento" class="cv-btn cv-btn-primary mt-9">
                     Fai il test di Smistamento
-                    <span aria-hidden="true">→</span>
+                    <Icon name="arrow-right" class="h-5 w-5 flex-none" />
                 </a>
             </div>
         </div>
@@ -135,18 +136,16 @@ const projects = [
             </div>
             <a href="/progetti" class="cv-btn cv-btn-secondary !min-h-11 px-5 py-2 text-sm">
                 Visualizza tutti
-                <span aria-hidden="true">→</span>
+                <Icon name="arrow-right" class="h-5 w-5 flex-none" />
             </a>
         </div>
 
         <div class="grid gap-5 md:grid-cols-3">
             {projects.map((p, i) => (
-                <article data-reveal class="cv-card cv-card-hover flex flex-col p-7" style={`--d: ${i * 110}ms`}>
+                <article data-reveal class="cv-card cv-card-hover flex flex-col p-6 sm:p-7" style={`--d: ${i * 110}ms`}>
                     <div class="flex items-start justify-between gap-3">
-                        <span class="cv-icon-badge">
-                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d={p.icon} />
-                            </svg>
+                        <span class={`cv-icon-badge ${p.tone}`}>
+                            <Icon name={p.icon} />
                         </span>
                         <span class="text-sm font-extrabold tracking-widest text-slate-500">{p.n}</span>
                     </div>

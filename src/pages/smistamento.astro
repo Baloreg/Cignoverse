@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <Layout
@@ -20,10 +21,10 @@ import Layout from "../layouts/Layout.astro";
         </div>
 
         <div id="quiz-card" class="cv-card cv-rise scroll-mt-28 overflow-hidden" style="--d: 240ms">
-            <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-cigno-violet/20 blur-3xl" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute -bottom-28 -left-24 h-64 w-64 rounded-full bg-cigno-blue/20 blur-3xl" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -right-24 -top-24 hidden h-64 w-64 rounded-full bg-cigno-violet/15 blur-3xl sm:block" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -bottom-28 -left-24 hidden h-64 w-64 rounded-full bg-cigno-blue/15 blur-3xl sm:block" aria-hidden="true"></div>
 
-            <div class="relative p-6 sm:p-10">
+            <div class="relative p-5 sm:p-10">
                 <!-- Caricamento -->
                 <div id="quiz-loading" class="py-14 text-center" role="status">
                     <div class="mx-auto h-14 w-14 rounded-full border-2 border-white/10 border-t-cigno-gold" style="animation: cv-spin-slow 0.9s linear infinite"></div>
@@ -36,7 +37,7 @@ import Layout from "../layouts/Layout.astro";
                         <div class="absolute inset-0 rounded-full border border-dashed border-cigno-blue/40" style="animation: cv-spin-slow 26s linear infinite"></div>
                         <div class="absolute inset-4 rounded-full border border-white/10"></div>
                         <div class="absolute inset-0 flex items-center justify-center">
-                            <img src="/assets/favicon.svg" alt="" class="h-14 w-14" style="animation: cv-float 5s ease-in-out infinite" />
+                            <img src="/assets/favicon.svg" alt="" class="h-14 w-14" />
                         </div>
                         <span class="absolute left-1/2 top-0 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cigno-gold shadow-[0_0_14px_#f2c14e]"></span>
                         <span class="absolute bottom-0 left-1/2 h-2.5 w-2.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-emerald-400 shadow-[0_0_14px_#4ade80]"></span>
@@ -52,21 +53,21 @@ import Layout from "../layouts/Layout.astro";
                     </p>
                     <ul class="mx-auto mt-7 grid max-w-md gap-2.5 text-left text-sm text-slate-300">
                         <li class="cv-panel flex items-center gap-3 px-4 py-3">
-                            <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-cigno-blue/20 text-xs font-extrabold text-sky-300">8</span>
+                            <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cigno-blue/20 text-sky-300"><Icon name="list" class="h-5 w-5" /></span>
                             Otto scenari brevi, da rispondere d'istinto
                         </li>
                         <li class="cv-panel flex items-center gap-3 px-4 py-3">
-                            <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-cigno-violet/20 text-xs font-extrabold text-violet-300">1</span>
+                            <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cigno-violet/20 text-violet-300"><Icon name="shield" class="h-5 w-5" /></span>
                             Un solo tentativo: la Casata resta nel tuo profilo
                         </li>
                         <li class="cv-panel flex items-center gap-3 px-4 py-3">
-                            <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-cigno-gold/20 text-xs font-extrabold text-amber-300">↺</span>
+                            <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cigno-gold/20 text-amber-300"><Icon name="refresh" class="h-5 w-5" /></span>
                             Potrai rifarlo solo dal tuo profilo
                         </li>
                     </ul>
                     <button id="start-quiz-btn" type="button" class="cv-btn cv-btn-gold mt-9 w-full sm:w-auto sm:px-10">
                         Inizia il Rito di Smistamento
-                        <span aria-hidden="true">→</span>
+                        <Icon name="arrow-right" class="h-5 w-5 flex-none" />
                     </button>
                     <p id="intro-account-note" class="mt-4 text-xs leading-relaxed text-slate-500"></p>
                 </div>
@@ -97,7 +98,7 @@ import Layout from "../layouts/Layout.astro";
                             type="button"
                             class="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-bold text-slate-300 transition hover:bg-white/10 hover:text-white disabled:invisible"
                         >
-                            <span aria-hidden="true">←</span> Indietro
+                            <Icon name="arrow-left" class="h-5 w-5" /> Indietro
                         </button>
                         <p id="question-counter" class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-400" aria-live="polite">
                             Domanda 1 di 8
@@ -132,7 +133,7 @@ import Layout from "../layouts/Layout.astro";
                         <div class="absolute inset-0 rounded-full border border-dashed border-cigno-gold/50" style="animation: cv-spin-slow 7s linear infinite"></div>
                         <div class="absolute inset-4 rounded-full border border-cigno-blue/40" style="animation: cv-spin-slow 11s linear infinite reverse"></div>
                         <div class="absolute inset-0 flex items-center justify-center">
-                            <img src="/assets/favicon.svg" alt="" class="h-14 w-14" style="animation: cv-float 2.6s ease-in-out infinite" />
+                            <img src="/assets/favicon.svg" alt="" class="h-14 w-14" />
                         </div>
                     </div>
                     <p id="calculating-text" class="mt-8 text-lg font-bold text-white">Il Rito sta leggendo le tue scelte…</p>
@@ -196,9 +197,9 @@ import Layout from "../layouts/Layout.astro";
             text-align: left;
             overflow-wrap: break-word;
             cursor: pointer;
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s,
-                background 0.25s, box-shadow 0.25s;
-            animation: cv-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s,
+                background 0.2s;
+            animation: cv-rise 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
             animation-delay: var(--d, 0ms);
         }
         @media (hover: hover) {
@@ -228,7 +229,7 @@ import Layout from "../layouts/Layout.astro";
         .quiz-option.is-selected {
             border-color: rgba(242, 193, 78, 0.85);
             background: rgba(242, 193, 78, 0.14);
-            box-shadow: 0 18px 40px -18px rgba(242, 193, 78, 0.7);
+            
             transform: scale(1.015);
         }
         .quiz-option.is-selected .quiz-key {
@@ -244,14 +245,14 @@ import Layout from "../layouts/Layout.astro";
             flex: 1;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.1);
-            transition: background 0.45s, box-shadow 0.45s;
+            transition: background 0.35s;
         }
         .quiz-segment.is-done {
             background: linear-gradient(90deg, #5ea8e8, #8b7cf6);
         }
         .quiz-segment.is-current {
             background: #f2c14e;
-            box-shadow: 0 0 14px rgba(242, 193, 78, 0.65);
+            
         }
         .affinity-bar {
             height: 0.55rem;
@@ -261,9 +262,12 @@ import Layout from "../layouts/Layout.astro";
         }
         .affinity-fill {
             height: 100%;
-            width: 0;
+            width: 100%;
             border-radius: 999px;
-            transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
         }
         .stage-enter {
             animation: cv-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -300,7 +304,7 @@ import Layout from "../layouts/Layout.astro";
                 soft: "rgba(242,193,78,0.14)",
                 traits: "Ordine • Precisione • Costanza",
                 desc: "Sei metodico, ami l'ordine, l'efficienza e la precisione strutturata. Ti distingui per la capacità di analizzare i sistemi complessi e far funzionare ogni ingranaggio alla perfezione: quando il Veyr scorre, è perché qualcuno come te ha tenuto in piedi i nodi.",
-                crest: "M12 3v18M7 8h10M7 8l-2.5 6a3.6 3.6 0 0 0 5 0L7 8Zm10 0-2.5 6a3.6 3.6 0 0 0 5 0L17 8ZM8.5 21h7",
+                crest: "M12 6.2v8.6M8.2 8.2h7.6M8.2 8.2 6.6 11.6a2.5 2.5 0 0 0 3.2 0L8.2 8.2Zm7.6 0-1.6 3.4a2.5 2.5 0 0 0 3.2 0l-1.6-3.4ZM9.4 17.6h5.2",
             },
             {
                 id: "veth",
@@ -310,7 +314,7 @@ import Layout from "../layouts/Layout.astro";
                 soft: "rgba(94,168,232,0.14)",
                 traits: "Esplorazione • Intuito • Movimento",
                 desc: "Sei un esploratore nato, flessibile e intuitivo. Ami la libertà di movimento, scoprire nuove direzioni e trovare soluzioni brillanti quando tutto sembra immobile: le rotte della Rete Veth non ti spaventano, ti chiamano.",
-                crest: "M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2L12 3Zm7 11 .9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9L19 14Z",
+                crest: "M12 15.8a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Zm3.2-8.4-1.5 4.4-4.4 1.5 1.5-4.4 4.4-1.5Z",
             },
             {
                 id: "deneb",
@@ -320,7 +324,7 @@ import Layout from "../layouts/Layout.astro";
                 soft: "rgba(139,124,246,0.16)",
                 traits: "Responsabilità • Guida • Fermezza",
                 desc: "Possiedi uno spirito di leadership naturale, eleganza e forte senso di responsabilità. Sai guidare gli altri con fermezza e ispirare fiducia in ogni situazione: sotto la luce di Deneb, gli altri guardano a te per sapere da che parte andare.",
-                crest: "M4 18h16M5 18l-1.2-9L9 12l3-7 3 7 5.2-3L19 18H5Zm3 3h8",
+                crest: "M6.8 16.8h10.4M7.4 16.8 6.4 10.2l3.4 2.2L12 7.6l2.2 4.8 3.4-2.2-1 6.6H7.4Z",
             },
             {
                 id: "frattura",
@@ -330,7 +334,7 @@ import Layout from "../layouts/Layout.astro";
                 soft: "rgba(74,222,128,0.13)",
                 traits: "Libertà • Condivisione • Indipendenza",
                 desc: "Sei uno spirito indipendente, ribelle e aperto alla cooperazione spontanea. Rifiuti i dogmi rigidi e credi fermamente nella condivisione aperta e nella libertà collettiva: nessuna corona decide per te, la strada la costruisci con gli altri.",
-                crest: "M13 3 6 13h4l-1.5 8L16 11h-4l1-8Z",
+                crest: "M12.6 5.8 8.2 12.4h3L10 18.2l4.4-6.6h-3l1.2-5.8Z",
             },
         ];
         const houseById = (id: string) => houses.find((h) => h.id === id);
@@ -471,9 +475,10 @@ import Layout from "../layouts/Layout.astro";
             );
         }
 
-        function crestSvg(house: House, size = "h-14 w-14") {
-            return `<svg class="${size}" fill="none" stroke="${house.color}" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="${house.crest}"/></svg>`;
+        function crestSvg(house: House, size = "h-16 w-16") {
+            return `<svg class="${size}" fill="none" stroke="${house.color}" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" opacity="0.55" d="M12 2.8 5 5.4v5.4c0 4.7 3 8.1 7 10 4-1.9 7-5.3 7-10V5.4L12 2.8Z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="${house.crest}"/></svg>`;
         }
+        const arrowSvg = `<svg class="h-5 w-5 flex-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14M13.5 6l6 6-6 6"/></svg>`;
 
         function paintCrest(el: HTMLElement | null, house: House) {
             if (!el) return;
@@ -533,7 +538,7 @@ import Layout from "../layouts/Layout.astro";
                 if (introTitle) introTitle.textContent = "Rifai il Rito di Smistamento";
                 if (introDesc)
                     introDesc.innerHTML = `Oggi appartieni a <strong style="color:${house.color}">${house.name}</strong>. Rispondi di nuovo d'istinto: alla fine potrai confermare la nuova Casata, che sostituirà quella attuale nel profilo.`;
-                if (startBtn) startBtn.innerHTML = 'Rifai il Rito <span aria-hidden="true">→</span>';
+                if (startBtn) startBtn.innerHTML = `Rifai il Rito ${arrowSvg}`;
             }
             if (note) {
                 note.textContent = currentUser
@@ -595,7 +600,7 @@ import Layout from "../layouts/Layout.astro";
                 optionsEl.innerHTML = q.options
                     .map(
                         (opt, i) => `
-                        <button type="button" class="quiz-option" data-index="${i}" style="--d:${i * 70}ms">
+                        <button type="button" class="quiz-option" data-index="${i}" style="--d:${i * 45}ms">
                             <span class="quiz-key" aria-hidden="true">${i + 1}</span>
                             <span class="min-w-0">${opt.text}</span>
                         </button>`,
@@ -737,7 +742,7 @@ import Layout from "../layouts/Layout.astro";
                     .join("");
                 requestAnimationFrame(() => {
                     affinityEl.querySelectorAll<HTMLElement>(".affinity-fill").forEach((bar) => {
-                        bar.style.width = `${bar.dataset.width}%`;
+                        bar.style.transform = `scaleX(${Number(bar.dataset.width) / 100})`;
                     });
                 });
             }
@@ -751,8 +756,8 @@ import Layout from "../layouts/Layout.astro";
             }
             if (confirmBtn)
                 confirmBtn.innerHTML = currentUser
-                    ? 'Conferma la Casata e vai al profilo <span aria-hidden="true">→</span>'
-                    : 'Salva su questo dispositivo e accedi <span aria-hidden="true">→</span>';
+                    ? `Conferma la Casata e vai al profilo ${arrowSvg}`
+                    : `Salva su questo dispositivo e accedi ${arrowSvg}`;
         }
 
         $("start-quiz-btn")?.addEventListener("click", () => {
@@ -810,7 +815,7 @@ import Layout from "../layouts/Layout.astro";
                 window.location.href = currentUser ? "/profilo" : "/accedi";
             } catch {
                 btn.disabled = false;
-                btn.innerHTML = 'Riprova a salvare la Casata <span aria-hidden="true">→</span>';
+                btn.innerHTML = `Riprova a salvare la Casata ${arrowSvg}`;
                 if (note)
                     note.textContent =
                         "Il salvataggio non è riuscito: controlla la connessione e riprova. La tua Casata non è ancora stata registrata.";
