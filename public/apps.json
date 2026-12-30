@@ -1,0 +1,49 @@
+{
+  "updated": "2026-12-30",
+  "apps": [
+    {
+      "id": "hub",
+      "name": "Cignoverse Hub",
+      "package": "it.cignoverse.hub",
+      "status": "Disponibile",
+      "description": "Il portale del Club del Cigno e l'app manager: da qui scarichi e aggiorni tutte le app.",
+      "versionName": "1.1.1",
+      "versionCode": 4,
+      "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
+      "pageUrl": "https://www.cignoverse.it/"
+    },
+    {
+      "id": "ecocigno",
+      "name": "EcoCigno",
+      "package": "it.cignoverse.ecocigno",
+      "status": "In sviluppo",
+      "description": "Raccolta differenziata: calendario personalizzabile per la tua città e promemoria.",
+      "versionName": "",
+      "versionCode": 0,
+      "apkUrl": "",
+      "pageUrl": "https://www.cignoverse.it/progetti/ecocigno"
+    },
+    {
+      "id": "cignolauncher",
+      "name": "CignoLauncher",
+      "package": "it.cignoverse.cignolauncher",
+      "status": "Alpha Test",
+      "description": "Launcher di Minecraft moderno e multi-instanza: modpack, account multipli e prestazioni ottimizzate.",
+      "versionName": "",
+      "versionCode": 0,
+      "apkUrl": "",
+      "pageUrl": "https://www.cignoverse.it/progetti/cignolauncher"
+    },
+    {
+      "id": "cignuroid",
+      "name": "Cignuroid",
+      "package": "it.cignoverse.cignuroid",
+      "status": "Prototipo",
+      "description": "Retro console su Android: emulazione con interfaccia pulita, buone prestazioni e supporto ai controller.",
+      "versionName": "",
+      "versionCode": 0,
+      "apkUrl": "",
+      "pageUrl": "https://www.cignoverse.it/progetti/cignuroid"
+    }
+  ]
+}
