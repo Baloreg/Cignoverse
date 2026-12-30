@@ -1,158 +1,160 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const houses = [
+    { name: "Casata Veyr", trait: "Ordine e precisione", color: "#f2c14e" },
+    { name: "Casata Veth", trait: "Esplorazione e movimento", color: "#5ea8e8" },
+    { name: "Casata Deneb", trait: "Responsabilità e guida", color: "#b79cff" },
+    { name: "Liberi della Frattura", trait: "Libertà e condivisione", color: "#4ade80" },
+];
+
+const projects = [
+    {
+        n: "01",
+        name: "EcoCigno",
+        desc: "Raccolta differenziata e calendario totalmente personalizzabile.",
+        status: "In sviluppo",
+        statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
+        icon: "M12 21c-4 0-7-3-7-8 0-4 3-8 9-9 3-.5 5 0 5 0s.5 3-1 7c-1.6 4.3-4 7-8 7m0 0c0-4 2-8 6-11M5 21c1-3 3-5 5-6",
+    },
+    {
+        n: "02",
+        name: "CignoLauncher",
+        desc: "Launcher di Minecraft moderno e multi-instanza.",
+        status: "Alpha Test",
+        statusClass: "text-sky-300 border-sky-400/30 bg-sky-400/10",
+        icon: "M12 3c3 2 5 6 5 10l3 3-4 1c-.8 1.6-2.2 3-4 4-1.8-1-3.2-2.4-4-4l-4-1 3-3c0-4 2-8 5-10Zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z",
+    },
+    {
+        n: "03",
+        name: "Cignuroid",
+        desc: "Applicazione di emulazione di retro console.",
+        status: "Prototipo",
+        statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
+        icon: "M7 8h10a5 5 0 0 1 5 5c0 2.8-2.2 5-5 5-1.5 0-2.8-.7-3.7-1.8H10.7C9.8 17.3 8.5 18 7 18a5 5 0 0 1-5-5 5 5 0 0 1 5-5Zm1 3v4M6 13h4m7-2h.01M19 14h.01",
+    },
+];
 ---
 
 <Layout title="Cignoverse — Hub del Club del Cigno">
-    <!-- Hero Section con animazioni CSS -->
-    <section class="py-24 lg:py-36 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center relative overflow-hidden">
-        <div class="absolute inset-0 -z-10 flex items-center justify-center opacity-10 blur-3xl pointer-events-none">
-            <div class="w-[500px] h-[500px] bg-cigno-blue rounded-full"></div>
+    <!-- Hero -->
+    <section class="cv-shell grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:pb-24 lg:pt-24">
+        <div class="min-w-0 text-center lg:text-left">
+            <span class="cv-eyebrow cv-rise">Hub ufficiale Club del Cigno</span>
+            <h1 class="cv-title cv-rise mt-6" style="--d: 90ms">
+                Esplora l'universo delle app e dei progetti della{" "}
+                <span class="cv-grad">community</span>
+            </h1>
+            <p class="cv-lead cv-rise mx-auto mt-6 max-w-2xl lg:mx-0" style="--d: 180ms">
+                Un hub pulito, accessibile e moderno dove la creatività del Club del
+                Cigno prende vita attraverso EcoCigno, CignoLauncher, Cignuroid e le
+                sfide tra clan.
+            </p>
+            <div class="cv-rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start" style="--d: 270ms">
+                <a href="/smistamento" class="cv-btn cv-btn-gold">
+                    Inizia il Rito di Smistamento
+                    <span aria-hidden="true">→</span>
+                </a>
+                <a href="/progetti" class="cv-btn cv-btn-secondary">Scopri i progetti</a>
+            </div>
+            <ul class="cv-rise mt-9 flex flex-wrap justify-center gap-2 lg:justify-start" style="--d: 360ms" aria-label="Le Casate del Cignoverse">
+                {houses.map((h) => (
+                    <li class="cv-chip">
+                        <span class="h-2 w-2 flex-none rounded-full" style={`background:${h.color}; box-shadow:0 0 10px ${h.color}`}></span>
+                        {h.name}
+                    </li>
+                ))}
+            </ul>
         </div>
 
-        <div class="inline-flex items-center gap-2 bg-cigno-blue/10 text-cigno-blue dark:bg-cigno-blue/20 dark:text-blue-400 px-3 py-1 rounded-full text-xs font-semibold mb-6 animate-fade-in">
-            <span>Hub Ufficiale Club del Cigno</span>
-        </div>
-        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight animate-slide-up">
-            Esplora l'universo delle app e dei progetti della community
-        </h1>
-        <p
-            class="mt-6 text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed animate-slide-up"
-            style="animation-delay: 100ms;"
-        >
-            Un hub pulito, accessibile e moderno dove la creatività del Club del
-            Cigno prende vita attraverso EcoCigno, CignoLauncher, Cignuroid e le
-            sfide tra clan.
-        </p>
-        <div
-            class="mt-10 flex flex-wrap justify-center gap-4 animate-slide-up"
-            style="animation-delay: 200ms;"
-        >
-            <a
-                href="/smistamento"
-                class="bg-cigno-blue text-white px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-all shadow-lg shadow-cigno-blue/20 hover:scale-105 transform duration-200"
-            >
-                Inizia il Rito di Smistamento
-            </a>
-            <a
-                href="/progetti"
-                class="bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white px-6 py-3 rounded-xl font-semibold hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-all hover:scale-105 transform duration-200"
-            >
-                Scopri i Progetti
-            </a>
+        <div class="cv-rise relative mx-auto w-full max-w-sm lg:max-w-none" style="--d: 220ms" aria-hidden="true">
+            <div class="relative aspect-square">
+                <div class="absolute inset-0 rounded-full border border-white/10"></div>
+                <div class="absolute inset-[13%] rounded-full border border-dashed border-cigno-blue/30" style="animation: cv-spin-slow 60s linear infinite"></div>
+                <div class="absolute inset-[27%] rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm"></div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <div class="flex h-36 w-36 items-center justify-center rounded-[2.2rem] border border-white/15 bg-slate-950/60 shadow-cv backdrop-blur-md sm:h-44 sm:w-44" style="animation: cv-float 6s ease-in-out infinite">
+                        <img src="/assets/favicon.svg" alt="" class="h-24 w-24 sm:h-28 sm:w-28" />
+                    </div>
+                </div>
+                {houses.map((h, i) => (
+                    <span
+                        class="absolute flex h-11 w-11 items-center justify-center rounded-full border bg-slate-950/80 backdrop-blur-md"
+                        style={`border-color:${h.color}66; box-shadow:0 0 24px ${h.color}44; ${
+                            i === 0 ? "top:2%; left:50%; transform:translateX(-50%)" :
+                            i === 1 ? "top:50%; right:0; transform:translateY(-50%)" :
+                            i === 2 ? "bottom:2%; left:50%; transform:translateX(-50%)" :
+                            "top:50%; left:0; transform:translateY(-50%)"
+                        }`}
+                    >
+                        <span class="h-3 w-3 rounded-full" style={`background:${h.color}`}></span>
+                    </span>
+                ))}
+            </div>
         </div>
     </section>
 
     <!-- Banner Smistamento -->
-    <section class="py-12 bg-gradient-to-r from-cigno-blue/10 via-purple-500/10 to-amber-500/10 border-y border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                A quale Casata appartieni?
-            </h2>
-            <p class="text-slate-600 dark:text-slate-300 text-sm max-w-xl mx-auto mb-6">
-                Entra a far parte delle gilde del Cignoverse, guadagna punti per
-                il tuo clan e scala la classifica delle guerre tra clan.
-            </p>
-            <a
-                href="/smistamento"
-                class="inline-block bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold px-6 py-2.5 rounded-xl text-sm hover:opacity-90 transition-opacity"
-            >
-                Fai il test di Smistamento →
-            </a>
+    <section class="cv-shell pb-16 lg:pb-24">
+        <div data-reveal class="cv-card overflow-hidden p-7 text-center sm:p-12">
+            <div class="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-cigno-violet/25 blur-3xl" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-cigno-gold/20 blur-3xl" aria-hidden="true"></div>
+            <div class="relative">
+                <span class="cv-eyebrow">Le Cinque Corone</span>
+                <h2 class="cv-section-title mt-5">A quale Casata appartieni?</h2>
+                <p class="mx-auto mt-4 max-w-xl leading-relaxed text-slate-300">
+                    Entra a far parte delle gilde del Cignoverse, guadagna punti per
+                    il tuo clan e scala la classifica delle guerre tra clan.
+                </p>
+                <div class="mx-auto mt-8 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
+                    {houses.map((h) => (
+                        <div class="cv-panel flex items-center gap-3 px-4 py-3.5">
+                            <span class="h-2.5 w-2.5 flex-none rounded-full" style={`background:${h.color}; box-shadow:0 0 12px ${h.color}`}></span>
+                            <span class="min-w-0">
+                                <span class="block font-bold text-white">{h.name}</span>
+                                <span class="block text-sm text-slate-400">{h.trait}</span>
+                            </span>
+                        </div>
+                    ))}
+                </div>
+                <a href="/smistamento" class="cv-btn cv-btn-primary mt-9">
+                    Fai il test di Smistamento
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- Preview Sezione Progetti -->
-    <section class="py-20 bg-slate-50 dark:bg-slate-950 transition-colors">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center mb-12 gap-4">
-                <div>
-                    <h2 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        I Progetti in Evidenza
-                    </h2>
-                    <p class="text-slate-600 dark:text-slate-400 mt-1">
-                        EcoCigno, CignoLauncher e Cignuroid.
-                    </p>
-                </div>
-                <a
-                    href="/progetti"
-                    class="text-cigno-blue font-semibold hover:underline flex items-center gap-1"
-                >
-                    Visualizza tutti →
-                </a>
+    <!-- Progetti in evidenza -->
+    <section class="cv-shell pb-20 lg:pb-28">
+        <div data-reveal class="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div class="min-w-0">
+                <span class="cv-eyebrow">Progetti</span>
+                <h2 class="cv-section-title mt-4">I progetti in evidenza</h2>
+                <p class="mt-2 text-slate-400">EcoCigno, CignoLauncher e Cignuroid.</p>
             </div>
+            <a href="/progetti" class="cv-btn cv-btn-secondary !min-h-11 px-5 py-2 text-sm">
+                Visualizza tutti
+                <span aria-hidden="true">→</span>
+            </a>
+        </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 duration-300">
-                    <div class="w-12 h-12 bg-cigno-blue/10 text-cigno-blue rounded-xl flex items-center justify-center font-bold text-lg mb-4">
-                        01
+        <div class="grid gap-5 md:grid-cols-3">
+            {projects.map((p, i) => (
+                <article data-reveal class="cv-card cv-card-hover flex flex-col p-7" style={`--d: ${i * 110}ms`}>
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="cv-icon-badge">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d={p.icon} />
+                            </svg>
+                        </span>
+                        <span class="text-sm font-extrabold tracking-widest text-slate-500">{p.n}</span>
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                        EcoCigno
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
-                        Raccolta differenziata e calendario totalmente
-                        personalizzabile.
-                    </p>
-                    <span class="inline-block bg-amber-500/10 text-amber-500 text-xs font-semibold px-2.5 py-1 rounded-md">
-                        In sviluppo
-                    </span>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 duration-300">
-                    <div class="w-12 h-12 bg-cigno-blue/10 text-cigno-blue rounded-xl flex items-center justify-center font-bold text-lg mb-4">
-                        02
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                        CignoLauncher
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
-                        Launcher di Minecraft moderno e multi-instanza.
-                    </p>
-                    <span class="inline-block bg-blue-500/10 text-blue-400 text-xs font-semibold px-2.5 py-1 rounded-md">
-                        Alpha Test
-                    </span>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-xl transition-all hover:-translate-y-1 duration-300">
-                    <div class="w-12 h-12 bg-cigno-blue/10 text-cigno-blue rounded-xl flex items-center justify-center font-bold text-lg mb-4">
-                        03
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">
-                        Cignuroid
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
-                        Applicazione di emulazione di retro console.
-                    </p>
-                    <span class="inline-block bg-amber-500/10 text-amber-500 text-xs font-semibold px-2.5 py-1 rounded-md">
-                        Prototipo
-                    </span>
-                </div>
-            </div>
+                    <h3 class="mt-6 text-2xl font-extrabold text-white">{p.name}</h3>
+                    <p class="mt-2.5 flex-1 leading-relaxed text-slate-400">{p.desc}</p>
+                    <span class={`cv-chip mt-6 self-start ${p.statusClass}`}>{p.status}</span>
+                </article>
+            ))}
         </div>
     </section>
 </Layout>
-
-<style>
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-    }
-    @keyframes slideUp {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-    .animate-fade-in {
-        animation: fadeIn 0.8s ease-out forwards;
-    }
-    .animate-slide-up {
-        animation: slideUp 0.8s ease-out forwards;
-    }
-</style>

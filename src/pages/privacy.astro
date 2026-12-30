@@ -3,22 +3,23 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Informativa sulla Privacy — Cignoverse">
-  <div class="py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 sm:p-12 shadow-sm">
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">Informativa sulla Privacy</h1>
-      <p class="text-sm text-slate-500 dark:text-slate-400 mb-10 pb-6 border-b border-slate-200 dark:border-slate-800">Ultimo aggiornamento: 19 ottobre 2026 &middot; Versione 2.0</p>
+  <div class="cv-shell cv-shell-medium cv-page">
+    <div class="cv-card cv-rise p-6 sm:p-10 lg:p-12">
+      <span class="cv-eyebrow">Informazioni legali</span>
+      <h1 class="cv-title mt-5 !text-[clamp(1.9rem,6vw,3rem)]">Informativa sulla Privacy</h1>
+      <p class="text-sm text-slate-400 mb-10 pb-6 border-b border-white/10">Ultimo aggiornamento: 19 ottobre 2026 &middot; Versione 2.0</p>
 
-      <div class="space-y-10 text-slate-700 dark:text-slate-300 text-base leading-relaxed">
+      <div class="cv-prose space-y-10">
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">1. Titolare del trattamento</h2>
-          <p>Il titolare del trattamento dei dati personali è il <strong>Club del Cigno</strong>, ente che gestisce il Cignoverse, raggiungibile all'indirizzo <a href="https://cignoverse.it" class="text-cigno-blue hover:underline font-medium">cignoverse.it</a>.</p>
-          <p>Per qualsiasi richiesta relativa ai tuoi dati personali puoi contattare il responsabile della protezione dei dati all'indirizzo email <a href="mailto:privacy@cignoverse.it" class="text-cigno-blue hover:underline font-medium">privacy@cignoverse.it</a>.</p>
+          <h2>1. Titolare del trattamento</h2>
+          <p>Il titolare del trattamento dei dati personali è il <strong>Club del Cigno</strong>, ente che gestisce il Cignoverse, raggiungibile all'indirizzo <a href="https://cignoverse.it" >cignoverse.it</a>.</p>
+          <p>Per qualsiasi richiesta relativa ai tuoi dati personali puoi contattare il responsabile della protezione dei dati all'indirizzo email <a href="mailto:privacy@cignoverse.it" >privacy@cignoverse.it</a>.</p>
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">2. Finalità del trattamento</h2>
+          <h2>2. Finalità del trattamento</h2>
           <p>Trattiamo i dati personali che ci fornisci per le seguenti finalità:</p>
-          <ul class="list-disc pl-6 space-y-2">
+          <ul class="space-y-2">
             <li><strong>Gestione dell'account:</strong> creare e mantenere il tuo profilo utente, permetterti di accedere ai servizi riservati e salvare le tue preferenze.</li>
             <li><strong>Autenticazione:</strong> verificare la tua identità attraverso il servizio di accesso Google e proteggere il tuo account da accessi non autorizzati.</li>
             <li><strong>Erogazione del servizio:</strong> fornirti le funzionalità del Cignoverse, come la consultazione dei progetti e la partecipazione alle attività della community.</li>
@@ -30,9 +31,9 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">3. Base giuridica del trattamento</h2>
+          <h2>3. Base giuridica del trattamento</h2>
           <p>Il trattamento dei dati si fonda sulle seguenti basi giuridiche:</p>
-          <ul class="list-disc pl-6 space-y-2">
+          <ul class="space-y-2">
             <li><strong>Esecuzione del contratto</strong> (art. 6.1.b GDPR): per creare e gestire il tuo account e fornirti i servizi richiesti.</li>
             <li><strong>Consenso</strong> (art. 6.1.a GDPR): per l'invio di comunicazioni e per l'uso di cookie non tecnici.</li>
             <li><strong>Interesse legittimo</strong> (art. 6.1.f GDPR): per la sicurezza del servizio, la prevenzione delle frodi e l'analisi statistica aggregata.</li>
@@ -41,23 +42,23 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section class="space-y-4">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">4. Tipologia di dati raccolti</h2>
+          <h2>4. Tipologia di dati raccolti</h2>
 
           <div class="space-y-2">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">4.1 Dati forniti direttamente dall'utente</h3>
+            <h3>4.1 Dati forniti direttamente dall'utente</h3>
             <p>Quando crei un account tramite il pulsante "Continua con Google", il servizio di autenticazione Google ci trasmette, previa tua autorizzazione:</p>
-            <ul class="list-disc pl-6 space-y-1.5">
+            <ul class="space-y-1.5">
               <li>il tuo indirizzo email;</li>
               <li>il tuo identificativo unico di utente Google (sub ID);</li>
               <li>il tuo nome e cognome, se presenti nel profilo Google;</li>
               <li>la tua immagine del profilo, se disponibile.</li>
             </ul>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Raccogliamo esclusivamente gli ambiti <code>openid</code>, <code>email</code> e <code>profile</code>. Non riceviamo contatti, password o file personali da Google.</p>
+            <p class="text-sm text-slate-400 mt-1">Raccogliamo esclusivamente gli ambiti <code>openid</code>, <code>email</code> e <code>profile</code>. Non riceviamo contatti, password o file personali da Google.</p>
           </div>
 
           <div class="space-y-2">
-            <h3 class="text-lg font-semibold text-slate-900 dark:text-white">4.2 Dati raccolti automaticamente</h3>
-            <ul class="list-disc pl-6 space-y-1.5">
+            <h3>4.2 Dati raccolti automaticamente</h3>
+            <ul class="space-y-1.5">
               <li><strong>Dati tecnici:</strong> indirizzo IP (anonimizzato), tipo di browser, sistema operativo, lingua e pagine visitate.</li>
               <li><strong>Log di accesso:</strong> registri tecnici di connessione per la sicurezza e la diagnostica.</li>
               <li><strong>Preferenze:</strong> impostazioni locali del tema (chiaro/scuro).</li>
@@ -66,19 +67,19 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">5. Condivisione dei dati con terze parti</h2>
+          <h2>5. Condivisione dei dati con terze parti</h2>
           <p>I tuoi dati personali possono essere condivisi esclusivamente con:</p>
-          <ul class="list-disc pl-6 space-y-2">
+          <ul class="space-y-2">
             <li><strong>Google Ireland Limited</strong> (provider di autenticazione e servizi OAuth).</li>
             <li><strong>Supabase Inc.</strong> (infrastruttura backend e database sicuro per gli account).</li>
             <li><strong>Cloudflare Inc.</strong> (servizi di CDN, hosting e protezione DDoS).</li>
           </ul>
-          <p class="font-medium text-slate-900 dark:text-white">Non vendiamo, affittiamo o cediamo in alcun modo i tuoi dati personali a terzi per scopi commerciali o pubblicitari.</p>
+          <p class="font-medium text-white">Non vendiamo, affittiamo o cediamo in alcun modo i tuoi dati personali a terzi per scopi commerciali o pubblicitari.</p>
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">6. Conservazione dei dati</h2>
-          <ul class="list-disc pl-6 space-y-2">
+          <h2>6. Conservazione dei dati</h2>
+          <ul class="space-y-2">
             <li><strong>Account e dati di profilo:</strong> conservati fino alla cancellazione dell'account o richiesta esplicita di rimozione.</li>
             <li><strong>Log tecnici di sicurezza:</strong> conservati per un massimo di 12 mesi.</li>
             <li><strong>Dati statistici aggregati:</strong> conservati in forma anonima per 24 mesi.</li>
@@ -87,14 +88,14 @@ import Layout from '../layouts/Layout.astro';
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">7. Cookie utilizzati</h2>
+          <h2>7. Cookie utilizzati</h2>
           <p>Utilizziamo cookie tecnici essenziali per mantenere attiva la sessione di accesso (tramite Supabase) e cookie di preferenza per ricordare il tema chiaro/scuro. Nessun cookie di profilazione o tracciamento pubblicitario viene installato senza il tuo consenso.</p>
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">8. I tuoi diritti (GDPR)</h2>
+          <h2>8. I tuoi diritti (GDPR)</h2>
           <p>In conformità al Regolamento UE 2016/679, hai il diritto di:</p>
-          <ul class="list-disc pl-6 space-y-2">
+          <ul class="space-y-2">
             <li>accedere ai tuoi dati personali e riceverne copia;</li>
             <li>richiedere la rettifica di dati inesatti o incompleti;</li>
             <li>richiedere la cancellazione dei dati e la chiusura dell'account;</li>
@@ -102,12 +103,12 @@ import Layout from '../layouts/Layout.astro';
             <li>richiedere la portabilità dei dati in formato strutturato;</li>
             <li>revocare il consenso in qualsiasi momento.</li>
           </ul>
-          <p>Per esercitare i tuoi diritti puoi scrivere a: <a href="mailto:privacy@cignoverse.it" class="text-cigno-blue hover:underline font-medium">privacy@cignoverse.it</a>. Risponderemo entro 30 giorni.</p>
+          <p>Per esercitare i tuoi diritti puoi scrivere a: <a href="mailto:privacy@cignoverse.it" >privacy@cignoverse.it</a>. Risponderemo entro 30 giorni.</p>
         </section>
 
         <section class="space-y-3">
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">9. Contatti</h2>
-          <p>Per qualsiasi domanda relativa a questa informativa o al trattamento dei tuoi dati, contattaci all'indirizzo <a href="mailto:privacy@cignoverse.it" class="text-cigno-blue hover:underline font-medium">privacy@cignoverse.it</a>.</p>
+          <h2>9. Contatti</h2>
+          <p>Per qualsiasi domanda relativa a questa informativa o al trattamento dei tuoi dati, contattaci all'indirizzo <a href="mailto:privacy@cignoverse.it" >privacy@cignoverse.it</a>.</p>
         </section>
       </div>
     </div>

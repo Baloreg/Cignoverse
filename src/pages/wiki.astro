@@ -3,78 +3,67 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Wiki Ufficiale della Lore — Le Cinque Corone del Cigno">
-    <div class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="cv-shell cv-page-tight">
         <!-- Header -->
-        <div class="mb-12 border-b border-slate-200 dark:border-slate-800 pb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div>
-                <div class="inline-flex items-center gap-2 bg-cigno-blue/10 text-cigno-blue dark:bg-cigno-blue/20 dark:text-blue-400 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-                    <span>
-                        Enciclopedia della Lore • Costellazione del Cigno
-                        (Cygnus)
-                    </span>
-                </div>
-                <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                    Wiki della Lore: Le Cinque Corone
+        <div class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+            <div class="min-w-0">
+                <span class="cv-eyebrow cv-rise">Enciclopedia della Lore • Cygnus</span>
+                <h1 class="cv-title cv-rise mt-5 !text-[clamp(2rem,6vw,3.4rem)]" style="--d:90ms">
+                    Wiki della Lore: <span class="cv-grad">Le Cinque Corone</span>
                 </h1>
-                <p class="mt-2 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">
+                <p class="cv-lead cv-rise mt-4 max-w-2xl" style="--d:180ms">
                     L'archivio storico, mitologico e geopolitico definitivo del
                     mondo di Deneb, della Frattura e delle grandi casate
                     nobiliari.
                 </p>
             </div>
-            <div class="w-full md:w-80">
-                <div class="relative">
-                    <input
-                        type="text"
-                        id="wiki-search"
-                        placeholder="Cerca nei registri della Lore..."
-                        class="w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-cigno-blue"
-                    />
-                </div>
+            <div class="w-full md:w-80 flex-none">
+                <label for="wiki-search" class="cv-label">Cerca nella lore</label>
+                <input type="search" id="wiki-search" placeholder="Es. Deneb, Veyr, Frattura…" class="cv-input" />
             </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
             <!-- Sidebar Indice Lore -->
-            <aside class="space-y-6">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+            <aside class="lg:sticky lg:top-28">
+                <div class="cv-card p-4 sm:p-5 space-y-4">
                     <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
                         Indice della Lore
                     </h3>
-                    <nav class="space-y-1 text-sm font-medium">
+                    <nav class="flex gap-2 overflow-x-auto pb-1 lg:grid lg:overflow-visible lg:pb-0 text-sm font-semibold" aria-label="Indice della lore">
                         <button
                             data-target="lore-identita"
-                            class="wiki-nav-btn w-full text-left px-3 py-2 rounded-lg bg-cigno-blue/10 text-cigno-blue font-semibold transition-colors"
+                            class="wiki-nav-btn is-active flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="true"
                         >
                             1. Identità del Mondo
                         </button>
                         <button
                             data-target="lore-regola"
-                            class="wiki-nav-btn w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             2. Tono & Regola d'Oro
                         </button>
                         <button
                             data-target="lore-stellare"
-                            class="wiki-nav-btn w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             3. Sistema Stellare & Deneb
                         </button>
                         <button
                             data-target="lore-corone"
-                            class="wiki-nav-btn w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             4. Le Cinque Corone
                         </button>
                         <button
                             data-target="lore-veyr-veth"
-                            class="wiki-nav-btn w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             5. Energia Veyr & Rete Veth
                         </button>
                         <button
                             data-target="lore-cronologia"
-                            class="wiki-nav-btn w-full text-left px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                            class="wiki-nav-btn flex-none lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
                             6. Cronologia & La Frattura
                         </button>
@@ -83,91 +72,91 @@ import Layout from "../layouts/Layout.astro";
             </aside>
 
             <!-- Contenuti Wiki Lore -->
-            <main class="lg:col-span-3 space-y-8">
+            <div class="lg:col-span-3 space-y-6 min-w-0">
                 <!-- 1. Identità -->
                 <section
                     id="lore-identita"
-                    class="wiki-section bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm space-y-6"
+                    class="wiki-section cv-card cv-prose p-6 sm:p-9 space-y-6"
                 >
                     <div class="flex items-center gap-3 text-cigno-blue mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider">
                             Capitolo 01
                         </span>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2>
                         Identità del Mondo
                     </h2>
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm text-slate-600 dark:text-slate-300 border-collapse">
+                    <div class="cv-table-wrap">
+                        <table>
                             <thead>
-                                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white font-semibold">
-                                    <th class="py-3 px-4">Elemento</th>
-                                    <th class="py-3 px-4">Designazione</th>
+                                <tr>
+                                    <th >Elemento</th>
+                                    <th >Designazione</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/50">
+                            <tbody>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Setting
                                     </td>
-                                    <td class="py-3 px-4">
+                                    <td >
                                         Le Cinque Corone del Cigno
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Settore Galattico
                                     </td>
-                                    <td class="py-3 px-4">
+                                    <td >
                                         Costellazione del Cigno (Cygnus)
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Stella Dominante
                                     </td>
-                                    <td class="py-3 px-4">
+                                    <td >
                                         Deneb ($\alpha$ Cygni)
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Antico Impero
                                     </td>
-                                    <td class="py-3 px-4">Impero Cygnico</td>
+                                    <td >Impero Cygnico</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Evento di Crollo
                                     </td>
-                                    <td class="py-3 px-4">
+                                    <td >
                                         La Frattura (700 anni fa)
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Lingua Antica
                                     </td>
-                                    <td class="py-3 px-4">Cygnico antico</td>
+                                    <td >Cygnico antico</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Energia / Magia
                                     </td>
-                                    <td class="py-3 px-4">Veyr</td>
+                                    <td >Veyr</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Trono Orbitale Conteso
                                     </td>
-                                    <td class="py-3 px-4">La Croce del Nord</td>
+                                    <td >La Croce del Nord</td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
+                                    <td class="font-bold text-white">
                                         Rete di Portali
                                     </td>
-                                    <td class="py-3 px-4">Veth</td>
+                                    <td >Veth</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -177,20 +166,20 @@ import Layout from "../layouts/Layout.astro";
                 <!-- 2. Tono & Regola d'Oro -->
                 <section
                     id="lore-regola"
-                    class="wiki-section hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm space-y-4"
+                    class="wiki-section hidden cv-card cv-prose p-6 sm:p-9 space-y-4"
                 >
                     <div class="flex items-center gap-3 text-amber-500 mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider">
                             Capitolo 02
                         </span>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2>
                         Tono e Regola d'Oro
                     </h2>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
+                    <p class="text-slate-300 leading-relaxed font-semibold">
                         Tono: Realismo dinastico con reliquie stellari.
                     </p>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-slate-300 leading-relaxed">
                         Il feudalesimo non è una scelta estetica, ma una{" "}
                         <strong>soluzione logistica</strong> a un problema di
                         comunicazione interstellare. La Rete Veth è instabile: i
@@ -199,7 +188,7 @@ import Layout from "../layouts/Layout.astro";
                         economiche e militari che controllano nodi Veyr, rotte e
                         risorse vitali.
                     </p>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-slate-300 leading-relaxed">
                         Il <strong>Veyr</strong> non è magia fantasy. È una
                         forza fisica incanalata attraverso infrastrutture:
                         portali, motori, sistemi di comunicazione. Chi controlla
@@ -210,22 +199,22 @@ import Layout from "../layouts/Layout.astro";
                 <!-- 3. Sistema Stellare -->
                 <section
                     id="lore-stellare"
-                    class="wiki-section hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm space-y-4"
+                    class="wiki-section hidden cv-card cv-prose p-6 sm:p-9 space-y-4"
                 >
                     <div class="flex items-center gap-3 text-purple-500 mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider">
                             Capitolo 03
                         </span>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2>
                         Il Sistema Stellare: La Costellazione
                     </h2>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-slate-300 leading-relaxed">
                         La Costellazione del Cigno ospita sistemi orbitali unici
                         dominati dalla supergigante Deneb. Intorno ad essa
                         ruotano i resti della civiltà imperiale:
                     </p>
-                    <ul class="list-disc pl-5 space-y-2 text-slate-600 dark:text-slate-300 text-sm">
+                    <ul class="space-y-2">
                         <li>
                             <strong>Deneb Prime:</strong> Il nucleo centrale e
                             sede dei templi della conoscenza imperiale.
@@ -246,53 +235,53 @@ import Layout from "../layouts/Layout.astro";
                 <!-- 4. Le Cinque Corone -->
                 <section
                     id="lore-corone"
-                    class="wiki-section hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm space-y-4"
+                    class="wiki-section hidden cv-card cv-prose p-6 sm:p-9 space-y-4"
                 >
                     <div class="flex items-center gap-3 text-blue-500 mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider">
                             Capitolo 04
                         </span>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2>
                         Le Casate e le Corone
                     </h2>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-slate-300 leading-relaxed">
                         Le potenze nobiliari che reggono l'equilibrio precario
                         del Cignoverse:
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                            <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1 text-amber-500">
+                        <div class="cv-panel p-5">
+                            <h3 class="!text-amber-300 mb-1">
                                 Casata Veyr
                             </h3>
-                            <p class="text-xs text-slate-600 dark:text-slate-300">
+                            <p class="text-sm text-slate-400">
                                 Monopolio energetico e gestione dei reattori
                                 stellari.
                             </p>
                         </div>
-                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                            <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1 text-blue-500">
+                        <div class="cv-panel p-5">
+                            <h3 class="!text-blue-300 mb-1">
                                 Casata Veth
                             </h3>
-                            <p class="text-xs text-slate-600 dark:text-slate-300">
+                            <p class="text-sm text-slate-400">
                                 Controllo delle rotte di navigazione e dei
                                 portali quantistici.
                             </p>
                         </div>
-                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                            <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1 text-purple-500">
+                        <div class="cv-panel p-5">
+                            <h3 class="!text-purple-300 mb-1">
                                 Casata Deneb
                             </h3>
-                            <p class="text-xs text-slate-600 dark:text-slate-300">
+                            <p class="text-sm text-slate-400">
                                 Discendenti diretti della dinastia imperiale
                                 originaria.
                             </p>
                         </div>
-                        <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                            <h3 class="font-bold text-slate-900 dark:text-white text-base mb-1 text-emerald-500">
+                        <div class="cv-panel p-5">
+                            <h3 class="!text-emerald-300 mb-1">
                                 I Liberi della Frattura
                             </h3>
-                            <p class="text-xs text-slate-600 dark:text-slate-300">
+                            <p class="text-sm text-slate-400">
                                 Ribelli e hacker che operano al di fuori del
                                 sistema feudale.
                             </p>
@@ -303,17 +292,17 @@ import Layout from "../layouts/Layout.astro";
                 <!-- 5. Veyr & Veth -->
                 <section
                     id="lore-veyr-veth"
-                    class="wiki-section hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm space-y-4"
+                    class="wiki-section hidden cv-card cv-prose p-6 sm:p-9 space-y-4"
                 >
                     <div class="flex items-center gap-3 text-emerald-500 mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider">
                             Capitolo 05
                         </span>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2>
                         Energia Veyr & Rete di Portali Veth
                     </h2>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-slate-300 leading-relaxed">
                         Il Veyr alimenta ogni tecnologia superstite. Senza di
                         esso, le città orbitali cadono nell'oscurità. La Rete
                         Veth, pur essendo instabile, è l'unica via per coprire
@@ -326,73 +315,73 @@ import Layout from "../layouts/Layout.astro";
                 <!-- 6. Cronologia -->
                 <section
                     id="lore-cronologia"
-                    class="wiki-section hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 shadow-sm space-y-4"
+                    class="wiki-section hidden cv-card cv-prose p-6 sm:p-9 space-y-4"
                 >
                     <div class="flex items-center gap-3 text-amber-500 mb-2">
                         <span class="text-xs font-bold uppercase tracking-wider">
                             Capitolo 06
                         </span>
                     </div>
-                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
+                    <h2>
                         Cronologia & La Frattura
                     </h2>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p class="text-slate-300 leading-relaxed">
                         Timeline degli eventi chiave che hanno plasmato il
                         Cignoverse: dall'apogeo dell'Impero Cygnico fino al
                         cataclisma della Frattura e all'attuale era delle Cinque
                         Corone.
                     </p>
                 </section>
-            </main>
+            <p id="wiki-empty" class="cv-card hidden p-8 text-center text-slate-300">Nessun capitolo della lore contiene questa parola. Prova con <strong class="text-white">Deneb</strong>, <strong class="text-white">Veyr</strong> o <strong class="text-white">Frattura</strong>.</p>
+            </div>
         </div>
     </div>
 
+    <style>
+        .wiki-nav-btn { color: #a8b3cc; }
+        .wiki-nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+        .wiki-nav-btn.is-active { background: rgba(94,168,232,0.2); color: #eaf4ff; box-shadow: inset 0 0 0 1px rgba(94,168,232,0.45); }
+        .wiki-section { animation: cv-rise 0.5s cubic-bezier(0.16,1,0.3,1) both; }
+    </style>
+
     <script>
-        const navBtns = document.querySelectorAll(".wiki-nav-btn");
-        const sections = document.querySelectorAll(".wiki-section");
-        const wikiSearch = document.getElementById(
-            "wiki-search",
-        ) as HTMLInputElement;
+        const navBtns = document.querySelectorAll<HTMLButtonElement>(".wiki-nav-btn");
+        const sections = document.querySelectorAll<HTMLElement>(".wiki-section");
+        const wikiSearch = document.getElementById("wiki-search") as HTMLInputElement | null;
+        const wikiEmpty = document.getElementById("wiki-empty");
+        let activeId = "lore-identita";
+
+        function showSection(id: string) {
+            activeId = id;
+            navBtns.forEach((b) => {
+                const on = b.dataset.target === id;
+                b.classList.toggle("is-active", on);
+                b.setAttribute("aria-pressed", String(on));
+            });
+            sections.forEach((sec) => sec.classList.toggle("hidden", sec.id !== id));
+            wikiEmpty?.classList.add("hidden");
+        }
 
         navBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
-                const targetId = btn.getAttribute("data-target");
-
-                navBtns.forEach((b) => {
-                    b.classList.remove(
-                        "bg-cigno-blue/10",
-                        "text-cigno-blue",
-                        "font-semibold",
-                    );
-                    b.classList.add("text-slate-600", "dark:text-slate-400");
-                });
-                btn.classList.add(
-                    "bg-cigno-blue/10",
-                    "text-cigno-blue",
-                    "font-semibold",
-                );
-                btn.classList.remove("text-slate-600", "dark:text-slate-400");
-
-                sections.forEach((s) => {
-                    if (s.id === targetId) {
-                        s.classList.remove("hidden");
-                    } else {
-                        s.classList.add("hidden");
-                    }
-                });
+                if (wikiSearch) wikiSearch.value = "";
+                showSection(btn.dataset.target || activeId);
             });
         });
 
-        wikiSearch?.addEventListener("input", (e) => {
-            const query = (e.target as HTMLInputElement).value.toLowerCase();
-            sections.forEach((s) => {
-                const text = s.textContent?.toLowerCase() || "";
-                if (text.includes(query)) {
-                    s.classList.remove("hidden");
-                } else {
-                    s.classList.add("hidden");
-                }
+        wikiSearch?.addEventListener("input", () => {
+            const query = wikiSearch.value.trim().toLowerCase();
+            if (!query) {
+                showSection(activeId);
+                return;
+            }
+            let found = 0;
+            sections.forEach((sec) => {
+                const match = (sec.textContent || "").toLowerCase().includes(query);
+                sec.classList.toggle("hidden", !match);
+                if (match) found++;
             });
+            wikiEmpty?.classList.toggle("hidden", found > 0);
         });
     </script>
 </Layout>

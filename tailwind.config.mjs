@@ -6,12 +6,17 @@ export default {
     extend: {
       colors: {
         cigno: {
-          blue: '#4e84b1',
-          dark: '#0f172a',
-          card: '#1e293b',
-          light: '#f4f7fa',
+          blue: '#5ea8e8',
+          violet: '#8b7cf6',
+          gold: '#f2c14e',
+          dark: '#050816',
+          card: '#0a1026',
+          light: '#f4f7ff',
         }
-      }
+      },
+      boxShadow: {
+        cv: '0 24px 60px -24px rgba(0,0,0,0.75)',
+      },
     },
   },
   plugins: [],

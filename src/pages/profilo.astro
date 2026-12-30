@@ -3,18 +3,22 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Profilo Utente — Cignoverse">
-    <div class="py-16 px-4 sm:px-6 lg:px-8 max-w-xl mx-auto">
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 sm:p-10 shadow-sm">
+    <div class="cv-shell cv-shell-narrow cv-page">
+        <div class="cv-card cv-rise overflow-hidden rounded-[1.75rem] p-6 sm:p-10">
+            <div class="pointer-events-none absolute -top-28 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-cigno-violet/25 blur-3xl" aria-hidden="true"></div>
+            <div class="relative">
             <!-- Header Profilo con Avatar Circolare e Overlay Matita -->
-            <div class="flex flex-col items-center text-center mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
-                <div
-                    class="relative group cursor-pointer mb-4"
+            <div class="flex flex-col items-center text-center mb-6 pb-6 border-b border-white/10">
+                <button
+                    type="button"
+                    class="relative group mb-4 rounded-full"
                     id="avatar-wrapper"
                     title="Clicca per cambiare immagine"
+                    aria-label="Cambia immagine del profilo"
                 >
                     <div
                         id="avatar-container"
-                        class="w-28 h-28 rounded-full bg-gradient-to-br from-cigno-blue to-blue-600 text-white flex items-center justify-center font-extrabold text-4xl overflow-hidden shadow-xl shadow-cigno-blue/20 border-4 border-white dark:border-slate-800"
+                        class="w-28 h-28 rounded-full bg-gradient-to-br from-cigno-blue to-cigno-violet text-white flex items-center justify-center font-extrabold text-4xl overflow-hidden border-4 border-white/15 shadow-[0_24px_50px_-20px_rgba(80,120,255,0.8)]"
                     >
                         <span id="avatar-initial">?</span>
                         <img
@@ -41,28 +45,29 @@ import Layout from "../layouts/Layout.astro";
                         </svg>
                         <span class="text-[11px] font-semibold">Modifica</span>
                     </div>
-                    <input
-                        type="file"
-                        id="avatar-file-input"
-                        accept="image/*"
-                        class="hidden"
-                    />
-                </div>
+                </button>
+                <input
+                    type="file"
+                    id="avatar-file-input"
+                    accept="image/*"
+                    class="hidden"
+                    aria-label="Scegli una nuova immagine del profilo"
+                />
 
                 <!-- Nickname: Nome visualizzato con matita -->
                 <div
                     id="nickname-display-container"
-                    class="flex items-center justify-center gap-2 mb-1"
+                    class="flex max-w-full items-center justify-center gap-2 mb-1"
                 >
                     <h1
                         id="user-display-name"
-                        class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight"
+                        class="min-w-0 break-words text-3xl font-extrabold text-white"
                     >
                         Caricamento...
                     </h1>
                     <button
                         id="edit-nickname-btn"
-                        class="p-1.5 rounded-lg text-slate-400 hover:text-cigno-blue hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                        class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full text-slate-400 hover:text-sky-300 hover:bg-white/10 transition-colors"
                         title="Modifica nickname"
                     >
                         <svg
@@ -84,17 +89,17 @@ import Layout from "../layouts/Layout.astro";
                 <!-- Input che rimpiazza direttamente il nome durante la modifica -->
                 <div
                     id="nickname-edit-container"
-                    class="hidden items-center justify-center gap-2 mb-1"
+                    class="hidden max-w-full flex-wrap items-center justify-center gap-2 mb-1"
                 >
                     <input
                         type="text"
                         id="nickname-input"
                         placeholder="Nickname..."
-                        class="text-xl font-bold text-center text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 border-2 border-cigno-blue rounded-xl px-3 py-1 focus:outline-none max-w-[220px]"
+                        class="cv-input max-w-[240px] text-center text-lg font-bold"
                     />
                     <button
                         id="save-nickname-btn"
-                        class="p-1.5 bg-cigno-blue text-white rounded-lg hover:opacity-90 transition-opacity"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cigno-blue text-white hover:opacity-90 transition-opacity"
                         title="Salva"
                     >
                         <svg
@@ -113,7 +118,7 @@ import Layout from "../layouts/Layout.astro";
                     </button>
                     <button
                         id="cancel-nickname-btn"
-                        class="p-1.5 bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors"
+                        class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-slate-300 hover:bg-white/20 transition-colors"
                         title="Annulla"
                     >
                         <svg
@@ -134,7 +139,7 @@ import Layout from "../layouts/Layout.astro";
 
                 <p
                     id="user-email"
-                    class="text-slate-500 dark:text-slate-400 text-xs mt-1"
+                    class="max-w-full break-all text-slate-400 text-sm mt-1"
                 >
                     ...
                 </p>
@@ -142,7 +147,7 @@ import Layout from "../layouts/Layout.astro";
                 <div class="flex flex-wrap gap-2 mt-4 justify-center items-center">
                     <button
                         id="retake-quiz-badge"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-cigno-blue/10 text-cigno-blue hover:bg-cigno-blue/20 transition-all cursor-pointer flex items-center gap-1.5"
+                        class="cv-chip !min-h-11 !px-4 !py-2 !text-[0.82rem] transition hover:border-cigno-gold/50 hover:bg-cigno-gold/10"
                         title="Clicca per rifare lo smistamento"
                     >
                         <span id="badge-house">Nessuna Casata</span>
@@ -162,18 +167,18 @@ import Layout from "../layouts/Layout.astro";
                     </button>
                     <span
                         id="badge-clan"
-                        class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400"
+                        class="cv-chip !min-h-11 !px-4 !py-2 !text-[0.82rem] text-violet-300 border-violet-400/30 bg-violet-400/10"
                     >
                         Nessun Clan
                     </span>
                 </div>
             </div>
 
-            <!-- Pulsante Logout Compatto -->
-            <div class="flex justify-center pt-2">
+            <div class="grid gap-3 pt-2 sm:grid-cols-2">
+                <a href="/impostazioni" class="cv-btn cv-btn-secondary">Impostazioni account</a>
                 <button
                     id="logout-btn"
-                    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-red-500 dark:text-red-400 bg-red-500/10 hover:bg-red-500/20 transition-all"
+                    class="cv-btn cv-btn-danger"
                 >
                     <svg
                         class="w-3.5 h-3.5"
@@ -192,10 +197,8 @@ import Layout from "../layouts/Layout.astro";
                 </button>
             </div>
 
-            <div
-                id="profile-message"
-                class="mt-4 text-center text-xs font-medium"
-            ></div>
+            <p id="profile-message" class="mt-5 hidden rounded-2xl bg-emerald-500/10 px-4 py-3 text-center text-sm font-semibold text-emerald-300 ring-1 ring-emerald-400/30" aria-live="polite"></p>
+            </div>
         </div>
     </div>
 
@@ -234,6 +237,13 @@ import Layout from "../layouts/Layout.astro";
 
         let currentUser: any = null;
 
+        const houseNames: Record<string, { name: string; color: string }> = {
+            veyr: { name: "Casata Veyr", color: "#f2c14e" },
+            veth: { name: "Casata Veth", color: "#5ea8e8" },
+            deneb: { name: "Casata Deneb", color: "#b79cff" },
+            frattura: { name: "I Liberi della Frattura", color: "#4ade80" },
+        };
+
         async function loadUser() {
             const {
                 data: { session },
@@ -253,7 +263,20 @@ import Layout from "../layouts/Layout.astro";
                 email.split("@")[0];
             const savedAvatar =
                 localStorage.getItem("cigno_avatar") || googleAvatar;
-            const savedHouse = localStorage.getItem("cigno_house");
+            let savedHouse = localStorage.getItem("cigno_house");
+            try {
+                const { data: profile } = await supabase
+                    .from("profiles")
+                    .select("house")
+                    .eq("id", currentUser.id)
+                    .maybeSingle();
+                if (profile?.house && houseNames[profile.house]) {
+                    savedHouse = profile.house;
+                    localStorage.setItem("cigno_house", savedHouse);
+                }
+            } catch {
+                // Resta valida la Casata salvata su questo dispositivo.
+            }
             const savedClan = localStorage.getItem("cigno_clan");
 
             nicknameInput.value = savedNick;
@@ -265,14 +288,21 @@ import Layout from "../layouts/Layout.astro";
                 setAvatar("", savedNick);
             }
 
-            if (savedHouse) {
-                badgeHouse.textContent = `Casata: ${savedHouse}`;
+            if (savedHouse && houseNames[savedHouse]) {
+                badgeHouse.textContent = houseNames[savedHouse].name;
+                if (retakeQuizBadge) {
+                    retakeQuizBadge.style.borderColor = houseNames[savedHouse].color + "66";
+                    retakeQuizBadge.style.background = houseNames[savedHouse].color + "1f";
+                    retakeQuizBadge.style.color = houseNames[savedHouse].color;
+                }
             } else {
-                badgeHouse.textContent = "Nessuna Casata (Fai il Test)";
+                badgeHouse.textContent = "Nessuna Casata: fai il test";
             }
             if (savedClan) badgeClan.textContent = `Clan: ${savedClan}`;
 
             retakeQuizBadge?.addEventListener("click", () => {
+                // Il rifacimento parte solo da qui, dal profilo.
+                sessionStorage.setItem("cigno_retake", "1");
                 window.location.href = "/smistamento";
             });
         }
@@ -357,10 +387,10 @@ import Layout from "../layouts/Layout.astro";
         function showMsg(text: string) {
             if (msg) {
                 msg.textContent = text;
-                msg.className =
-                    "mt-4 text-center text-xs font-medium text-emerald-500";
+                msg.classList.remove("hidden");
                 setTimeout(() => {
                     msg.textContent = "";
+                    msg.classList.add("hidden");
                 }, 3000);
             }
         }
