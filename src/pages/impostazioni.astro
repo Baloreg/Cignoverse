@@ -2,25 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Impostazioni Account — Cignoverse">
+<Layout title="Impostazioni account — Cignoverse" description="Gestisci email e password del tuo account Cignoverse.">
   <div class="cv-shell cv-shell-narrow cv-page">
     <div class="cv-card cv-rise rounded-[1.75rem] p-6 sm:p-10">
       <div class="mb-8 pb-6 border-b border-white/10">
         <span class="cv-eyebrow">Il tuo account</span>
         <h1 class="mt-4 text-3xl font-extrabold text-white">Impostazioni account</h1>
-        <p class="text-slate-400 mt-2">Gestisci la sicurezza e le credenziali del tuo account.</p>
+        <p class="text-slate-400 mt-2">Qui puoi cambiare l'email e la password con cui accedi al Cignoverse.</p>
       </div>
 
       <div class="space-y-8">
         <!-- Cambio Email -->
         <div class="space-y-4">
-          <h2 class="text-lg font-extrabold text-white">Cambia indirizzo email</h2>
+          <h2 class="text-lg font-extrabold text-white">Indirizzo email</h2>
+          <p class="text-sm leading-relaxed text-slate-400">Dopo il cambio riceverai un messaggio di conferma alla nuova casella: l'indirizzo si aggiorna solo dopo la conferma.</p>
           <div>
-            <label for="new-email" class="cv-label">Nuova Email</label>
-            <input type="email" id="new-email" placeholder="nuova@email.com" autocomplete="email" class="cv-input" />
+            <label for="new-email" class="cv-label">Nuova email</label>
+            <input type="email" id="new-email" placeholder="nome@esempio.it" autocomplete="email" class="cv-input" />
           </div>
           <button id="update-email-btn" type="button" class="cv-btn cv-btn-primary w-full sm:w-auto">
-            Aggiorna Email
+            Cambia email
           </button>
         </div>
 
@@ -28,13 +29,14 @@ import Layout from '../layouts/Layout.astro';
 
         <!-- Cambio Password -->
         <div class="space-y-4">
-          <h2 class="text-lg font-extrabold text-white">Modifica password</h2>
+          <h2 class="text-lg font-extrabold text-white">Password</h2>
+          <p class="text-sm leading-relaxed text-slate-400">Scegli una password di almeno 6 caratteri, diversa da quelle che usi altrove.</p>
           <div>
-            <label for="new-password" class="cv-label">Nuova Password</label>
-            <input type="password" id="new-password" placeholder="••••••••" autocomplete="new-password" class="cv-input" />
+            <label for="new-password" class="cv-label">Nuova password</label>
+            <input type="password" id="new-password" placeholder="Almeno 6 caratteri" autocomplete="new-password" class="cv-input" />
           </div>
           <button id="update-password-btn" type="button" class="cv-btn cv-btn-primary w-full sm:w-auto">
-            Aggiorna Password
+            Cambia password
           </button>
         </div>
       </div>
@@ -47,10 +49,24 @@ import Layout from '../layouts/Layout.astro';
     import { supabase } from '../lib/supabase';
 
     const newEmailInput = document.getElementById('new-email') as HTMLInputElement;
-    const updateEmailBtn = document.getElementById('update-email-btn');
+    const updateEmailBtn = document.getElementById('update-email-btn') as HTMLButtonElement;
     const newPasswordInput = document.getElementById('new-password') as HTMLInputElement;
-    const updatePasswordBtn = document.getElementById('update-password-btn');
+    const updatePasswordBtn = document.getElementById('update-password-btn') as HTMLButtonElement;
     const msg = document.getElementById('settings-message');
+
+
+    // Gli errori di Supabase arrivano in inglese: li traduciamo per chi legge.
+    function friendlyError(message: string) {
+        const m = (message || "").toLowerCase();
+        if (m.includes("invalid login credentials")) return "Email o password non corretti: controllali e riprova.";
+        if (m.includes("email not confirmed")) return "Devi ancora confermare la tua email: cerca il messaggio di conferma nella posta in arrivo.";
+        if (m.includes("user already registered")) return "Esiste già un account con questa email: prova ad accedere.";
+        if (m.includes("password should be at least")) return "La password è troppo corta: deve avere almeno 6 caratteri.";
+        if (m.includes("unable to validate email") || m.includes("invalid email")) return "L'indirizzo email non sembra valido: controllalo e riprova.";
+        if (m.includes("rate limit") || m.includes("too many")) return "Troppi tentativi di seguito: aspetta qualche minuto e riprova.";
+        if (m.includes("failed to fetch") || m.includes("network")) return "Connessione non riuscita: controlla la rete e riprova.";
+        return "Qualcosa è andato storto: riprova tra poco.";
+    }
 
     async function checkAuth() {
       const { data: { session } } = await supabase.auth.getSession();
@@ -62,26 +78,36 @@ import Layout from '../layouts/Layout.astro';
 
     updateEmailBtn?.addEventListener('click', async () => {
       const email = newEmailInput.value.trim();
-      if (!email) return;
-
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMsg('Inserisci un indirizzo email valido.', true);
+        newEmailInput.focus();
+        return;
+      }
+      updateEmailBtn.disabled = true;
       const { error } = await supabase.auth.updateUser({ email });
+      updateEmailBtn.disabled = false;
       if (error) {
-        showMsg(error.message, true);
+        showMsg(friendlyError(error.message), true);
       } else {
-        showMsg('Email aggiornata con successo! Controlla la casella di posta per la conferma.', false);
+        showMsg('Quasi fatto: controlla la nuova casella di posta e conferma il cambio di email.', false);
         newEmailInput.value = '';
       }
     });
 
     updatePasswordBtn?.addEventListener('click', async () => {
-      const password = newPasswordInput.value.trim();
-      if (!password) return;
-
+      const password = newPasswordInput.value;
+      if (password.length < 6) {
+        showMsg('La nuova password deve avere almeno 6 caratteri.', true);
+        newPasswordInput.focus();
+        return;
+      }
+      updatePasswordBtn.disabled = true;
       const { error } = await supabase.auth.updateUser({ password });
+      updatePasswordBtn.disabled = false;
       if (error) {
-        showMsg(error.message, true);
+        showMsg(friendlyError(error.message), true);
       } else {
-        showMsg('Password aggiornata con successo!', false);
+        showMsg('Password cambiata: dalla prossima volta accedi con quella nuova.', false);
         newPasswordInput.value = '';
       }
     });

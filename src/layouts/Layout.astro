@@ -9,13 +9,14 @@ interface Props {
 
 const {
     title = "Cignoverse — Hub del Club del Cigno",
-    description = "L'hub ufficiale della community del Club del Cigno: progetti, Casate, wiki e documentazione.",
+    description = "Il Cignoverse è la casa online del Club del Cigno: i progetti della community, il Rito di Smistamento, le Casate e la lore delle Cinque Corone.",
 } = Astro.props;
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const nav = [
     { href: "/", label: "Home" },
     { href: "/progetti", label: "Progetti" },
+    { href: "/casate", label: "Casate" },
     { href: "/wiki", label: "Wiki" },
     { href: "/community", label: "Community" },
 ];
@@ -33,6 +34,13 @@ const isCurrent = (href: string) =>
         <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Cignoverse" />
+        <meta property="og:locale" content="it_IT" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={`https://cignoverse.it${path === "/" ? "" : path}`} />
+        <meta name="twitter:card" content="summary" />
     </head>
     <body class="flex flex-col antialiased pb-[calc(6.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <div class="cv-bg" aria-hidden="true">
@@ -62,7 +70,7 @@ const isCurrent = (href: string) =>
                             <span id="menu-icon-open" class="transition-transform duration-300"><Icon name="menu" class="h-6 w-6" /></span>
                             <span id="menu-icon-close" class="hidden transition-transform duration-300"><Icon name="close" class="h-6 w-6" /></span>
                         </button>
-                        <a href="/" class="group flex min-w-0 items-center gap-2.5" aria-label="Cignoverse, torna alla home">
+                        <a href="/" class="group flex min-w-0 items-center gap-2.5" aria-label="Cignoverse: torna alla pagina iniziale">
                             <img
                                 src="/assets/favicon.svg"
                                 alt=""
@@ -122,7 +130,7 @@ const isCurrent = (href: string) =>
                                     class="w-full rounded-2xl px-4 py-3 text-left text-sm font-semibold text-red-300 transition hover:bg-red-500/10"
                                     role="menuitem"
                                 >
-                                    Esci (Logout)
+                                    Esci
                                 </button>
                             </div>
                         </div>
@@ -186,14 +194,16 @@ const isCurrent = (href: string) =>
                         </span>
                     </a>
                     <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-                        L'hub ufficiale del Club del Cigno: progetti della community,
-                        Casate, lore e documentazione in un unico universo.
+                        La casa online del Club del Cigno: qui trovi i progetti
+                        della community, le Casate, la lore e le guide per
+                        contribuire.
                     </p>
                 </div>
                 <nav aria-label="Esplora il sito">
                     <h2 class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">Esplora</h2>
                     <ul class="mt-4 grid gap-2.5 text-sm font-semibold text-slate-300">
                         <li><a class="transition hover:text-white" href="/progetti">Progetti</a></li>
+                        <li><a class="transition hover:text-white" href="/casate">Le Casate</a></li>
                         <li><a class="transition hover:text-white" href="/smistamento">Rito di Smistamento</a></li>
                         <li><a class="transition hover:text-white" href="/wiki">Wiki della lore</a></li>
                         <li><a class="transition hover:text-white" href="/documentazione">Documentazione</a></li>

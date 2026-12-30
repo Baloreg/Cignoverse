@@ -2,13 +2,13 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Documentazione — Cignoverse">
+<Layout title="Documentazione — Cignoverse" description="Come è fatto il Cignoverse e come contribuire: principi del progetto, standard di accessibilità e modi per partecipare alla community del Club del Cigno.">
   <div class="cv-shell cv-shell-medium cv-page">
     <div class="mb-10">
-      <span class="cv-eyebrow cv-rise">Guide e standard</span>
+      <span class="cv-eyebrow cv-rise">Guide per chi contribuisce</span>
       <h1 class="cv-title cv-rise mt-5 !text-[clamp(2rem,6vw,3.4rem)]" style="--d:90ms">Documentazione <span class="cv-grad">ufficiale</span></h1>
       <p class="cv-lead cv-rise mt-4 max-w-2xl" style="--d:180ms">
-        Guide, linee guida di design, standard di accessibilità e specifiche per i contributori del Club del Cigno.
+        I principi con cui costruiamo il Cignoverse: come è organizzato il progetto, gli standard di accessibilità che ci diamo e i modi per dare una mano.
       </p>
     </div>
 
@@ -18,45 +18,69 @@ import Layout from '../layouts/Layout.astro';
         <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Indice</h3>
         <ul class="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 text-sm font-semibold [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <li><a href="#introduzione" class="flex min-h-11 snap-start items-center whitespace-nowrap px-4 py-2.5 rounded-full bg-cigno-blue/20 text-sky-200 ring-1 ring-cigno-blue/40">1. Introduzione</a></li>
-          <li><a href="#accessibilita" class="flex min-h-11 snap-start items-center whitespace-nowrap px-4 py-2.5 rounded-full text-slate-300 hover:bg-white/10 transition-colors">2. Standard A11y</a></li>
-          <li><a href="#contribuire" class="flex min-h-11 snap-start items-center whitespace-nowrap px-4 py-2.5 rounded-full text-slate-300 hover:bg-white/10 transition-colors">3. Come Contribuire</a></li>
+          <li><a href="#accessibilita" class="flex min-h-11 snap-start items-center whitespace-nowrap px-4 py-2.5 rounded-full text-slate-300 hover:bg-white/10 transition-colors">2. Accessibilità</a></li>
+          <li><a href="#contribuire" class="flex min-h-11 snap-start items-center whitespace-nowrap px-4 py-2.5 rounded-full text-slate-300 hover:bg-white/10 transition-colors">3. Come contribuire</a></li>
         </ul>
       </aside>
 
       <!-- Main Content -->
       <div class="md:col-span-3 space-y-6 min-w-0">
         <section id="introduzione" class="cv-card cv-prose scroll-mt-32 p-6 sm:p-9">
-          <h2>1. Introduzione al Cignoverse</h2>
+          <h2>1. Che cos'è il Cignoverse</h2>
           <p class="text-slate-300 leading-relaxed mb-4">
-            Il Cignoverse è l'ecosistema digitale del Club del Cigno. Progettato con un'architettura modulare, unisce sviluppatori, designer e appassionati nella creazione di software open source di alta qualità.
+            Il Cignoverse è la casa online del Club del Cigno: un unico posto dove la community presenta i suoi progetti, si divide tra le Casate e custodisce la lore delle Cinque Corone. Dietro le quinte è un sito Astro con account e dati gestiti tramite Supabase.
           </p>
           <p class="text-slate-300 leading-relaxed">
-            Tutti i progetti seguono rigorosi standard di pulizia del codice, manutenibilità e rispetto della privacy degli utenti.
+            Ogni progetto della community punta alla stessa cura: codice pulito e facile da mantenere, interfacce leggibili sul telefono e rispetto della privacy di chi lo usa.
           </p>
         </section>
 
         <section id="accessibilita" class="cv-card cv-prose scroll-mt-32 p-6 sm:p-9">
-          <h2>2. Standard di Accessibilità (A11y)</h2>
+          <h2>2. Accessibilità</h2>
           <p class="text-slate-300 leading-relaxed mb-4">
-            Ogni interfaccia prodotta all'interno della community deve rispettare i requisiti WCAG 2.1 Livello AA:
+            Vogliamo che il Cignoverse sia usabile da tutti. Per questo le nostre interfacce seguono le linee guida WCAG 2.1, livello AA:
           </p>
           <ul class="space-y-2">
-            <li>Contrasto minimo di 4.5:1 per il testo normale.</li>
-            <li>Navigazione completa da tastiera con indicatori di focus visibili ed evidenti.</li>
-            <li>Utilizzo corretto di landmark HTML semantici e attributi ARIA.</li>
+            <li>Contrasto di almeno 4,5:1 per il testo normale.</li>
+            <li>Navigazione completa da tastiera, con il focus sempre visibile.</li>
+            <li>HTML semantico e attributi ARIA dove servono, etichette chiare su campi e pulsanti.</li>
           </ul>
         </section>
 
         <section id="contribuire" class="cv-card cv-prose scroll-mt-32 p-6 sm:p-9">
-          <h2>3. Come Contribuire</h2>
+          <h2>3. Come contribuire</h2>
           <p class="text-slate-300 leading-relaxed mb-4">
-            Puoi partecipare aprendo una issue, inviando una pull request o testando i prototipi in corso d'opera.
+            Ci sono diversi modi per partecipare: segnalare un problema o proporre una modifica sul repository GitHub del sito, provare i prototipi e raccontarci come vanno, oppure unirti alla community e ai suoi clan.
           </p>
           <a href="/community" class="inline-block cv-btn cv-btn-primary">
-            Unisciti ai canali di sviluppo
+            Vai alla community
           </a>
         </section>
       </div>
     </div>
   </div>
+  <script>
+    const links = document.querySelectorAll<HTMLAnchorElement>('aside a[href^="#"]');
+    const sections = [...links]
+      .map((a) => document.getElementById(a.getAttribute("href")!.slice(1)))
+      .filter(Boolean) as HTMLElement[];
+    const active = ["bg-cigno-blue/20", "text-sky-200", "ring-1", "ring-cigno-blue/40"];
+    function setActive(id: string) {
+      links.forEach((a) => {
+        const on = a.getAttribute("href") === `#${id}`;
+        active.forEach((c) => a.classList.toggle(c, on));
+        a.classList.toggle("text-slate-300", !on);
+        if (on) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+        { rootMargin: "-30% 0px -60% 0px" },
+      );
+      sections.forEach((s) => io.observe(s));
+    }
+    links.forEach((a) => a.addEventListener("click", () => setActive(a.getAttribute("href")!.slice(1))));
+  </script>
 </Layout>

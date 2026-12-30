@@ -1,0 +1,236 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+
+export function getStaticPaths() {
+    return [
+        {
+            params: { slug: "ecocigno" },
+            props: {
+                name: "EcoCigno",
+                icon: "leaf",
+                tone: "cv-icon-badge-green",
+                status: "In sviluppo",
+                statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
+                phase: "Sviluppo",
+                platform: "Mobile",
+                lead: "Rendere la raccolta differenziata semplice da seguire: un calendario delle raccolte da personalizzare in base alla tua città, con promemoria che ti avvisano al momento giusto.",
+                already: [
+                    "Il calendario della raccolta differenziata, da personalizzare in base alla tua città e alle tue abitudini.",
+                    "Promemoria pensati per avvisarti al momento giusto, senza dover ricordare ogni giorno di raccolta.",
+                ],
+                next: [
+                    "Il progetto è in fase di sviluppo: la community sta costruendo l'app e non c'è ancora una data di uscita dichiarata.",
+                    "Quando ci saranno novità sullo stato del progetto, le troverai aggiornate in questa scheda.",
+                ],
+                description: "EcoCigno, il progetto del Club del Cigno per la raccolta differenziata: calendario personalizzabile per la tua città e promemoria. Stato attuale: in sviluppo per mobile.",
+            },
+        },
+        {
+            params: { slug: "cignolauncher" },
+            props: {
+                name: "CignoLauncher",
+                icon: "rocket",
+                tone: "",
+                status: "Alpha Test",
+                statusClass: "text-sky-300 border-sky-400/30 bg-sky-400/10",
+                phase: "Test",
+                platform: "Desktop",
+                lead: "Un launcher di Minecraft moderno e multi-instanza: modpack, account multipli e ottimizzazioni delle prestazioni, gestiti da un'unica interfaccia senza complicazioni.",
+                already: [
+                    "Gestione multi-instanza: più configurazioni di gioco tenute in ordine nello stesso launcher.",
+                    "Modpack e account multipli gestiti da un'unica interfaccia.",
+                    "Ottimizzazioni delle prestazioni, perché il gioco giri al meglio.",
+                ],
+                next: [
+                    "Il progetto è in Alpha Test: la community lo sta provando e raccogliendo riscontri prima di allargare l'accesso.",
+                    "Non c'è ancora un link di download pubblico: quando ci sarà, lo troverai in questa scheda.",
+                ],
+                description: "CignoLauncher, il launcher di Minecraft moderno e multi-instanza del Club del Cigno: modpack, account multipli e prestazioni ottimizzate. Stato attuale: Alpha Test su desktop.",
+            },
+        },
+        {
+            params: { slug: "cignuroid" },
+            props: {
+                name: "Cignuroid",
+                icon: "gamepad",
+                tone: "cv-icon-badge-violet",
+                status: "Prototipo",
+                statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
+                phase: "Ricerca e prototipo",
+                platform: "Android",
+                lead: "I classici delle retro console in tasca: emulazione su dispositivi mobili con interfaccia pulita, buone prestazioni e supporto completo ai controller.",
+                already: [
+                    "Un prototipo di emulazione delle retro console su dispositivi Android.",
+                    "Interfaccia pulita e attenzione alle prestazioni, per giocare senza pensieri.",
+                    "Supporto completo ai controller, per chi non rinuncia ai comandi veri.",
+                ],
+                next: [
+                    "Il progetto è in fase di ricerca e prototipo: la community sta verificando cosa funziona meglio prima di farne un'app completa.",
+                    "Quando lo stato del progetto cambierà, lo troverai aggiornato in questa scheda.",
+                ],
+                description: "Cignuroid, il progetto del Club del Cigno per le retro console su Android: emulazione con interfaccia pulita, buone prestazioni e supporto ai controller. Stato attuale: prototipo.",
+            },
+        },
+    ];
+}
+
+const p = Astro.props;
+const slug = Astro.params.slug;
+const others = [
+    { slug: "ecocigno", name: "EcoCigno", icon: "leaf" },
+    { slug: "cignolauncher", name: "CignoLauncher", icon: "rocket" },
+    { slug: "cignuroid", name: "Cignuroid", icon: "gamepad" },
+].filter((o) => o.slug !== slug);
+---
+
+<Layout title={`${p.name} — Progetti del Cignoverse`} description={p.description}>
+    <div class="cv-shell cv-page">
+        <a href="/progetti" class="cv-rise inline-flex min-h-11 items-center gap-2 font-bold text-sky-300 transition hover:text-white">
+            <Icon name="arrow-left" class="h-5 w-5" />
+            Tutti i progetti
+        </a>
+
+        <div data-reveal class="cv-card mt-4 p-6 sm:p-10">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+                <span class={`cv-icon-badge ${p.tone} !h-16 !w-16 !rounded-[1.4rem]`}>
+                    <Icon name={p.icon} class="h-8 w-8" />
+                </span>
+                <span class={`cv-chip ${p.statusClass}`}>{p.status}</span>
+            </div>
+            <h1 class="cv-title mt-7 !text-[clamp(2.2rem,7vw,3.8rem)]">{p.name}</h1>
+            <p class="cv-lead mt-4 max-w-2xl">{p.lead}</p>
+            <dl class="mt-8 grid gap-3 sm:grid-cols-3">
+                <div class="cv-panel p-4">
+                    <dt class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Stato</dt>
+                    <dd class="mt-1 font-bold text-white">{p.status}</dd>
+                </div>
+                <div class="cv-panel p-4">
+                    <dt class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Fase</dt>
+                    <dd class="mt-1 font-bold text-white">{p.phase}</dd>
+                </div>
+                <div class="cv-panel p-4">
+                    <dt class="text-xs font-extrabold uppercase tracking-[0.16em] text-slate-500">Piattaforma</dt>
+                    <dd class="mt-1 font-bold text-white">{p.platform}</dd>
+                </div>
+            </dl>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <button
+                    id="follow-btn"
+                    type="button"
+                    data-slug={slug}
+                    data-name={p.name}
+                    aria-pressed="false"
+                    class="cv-btn cv-btn-gold sm:px-8"
+                >
+                    <Icon name="star" class="h-5 w-5 flex-none" />
+                    <span id="follow-label">Segui {p.name}</span>
+                </button>
+                <p class="text-sm leading-relaxed text-slate-500">
+                    Il seguito resta salvato su questo dispositivo: ritroverai
+                    il progetto contrassegnato qui e nella pagina Progetti.
+                    Non inviamo notifiche, per ora.
+                </p>
+            </div>
+            <p id="follow-note" class="mt-3 hidden text-sm font-semibold text-emerald-300" aria-live="polite"></p>
+        </div>
+
+        <div class="mt-5 grid gap-5 lg:grid-cols-2">
+            <section data-reveal class="cv-card p-6 sm:p-8" aria-labelledby="already-title">
+                <h2 id="already-title" class="flex items-center gap-2.5 text-xl font-extrabold text-white">
+                    <span class="text-emerald-300"><Icon name="check" class="h-6 w-6" /></span>
+                    Cosa c'è già
+                </h2>
+                <ul class="mt-5 grid gap-3.5">
+                    {p.already.map((item: string) => (
+                        <li class="flex gap-3 leading-relaxed text-slate-300">
+                            <span class="mt-0.5 flex-none text-emerald-300"><Icon name="check" class="h-5 w-5" /></span>
+                            <span>{item}</span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+            <section data-reveal class="cv-card p-6 sm:p-8" aria-labelledby="next-title" style="--d:90ms">
+                <h2 id="next-title" class="flex items-center gap-2.5 text-xl font-extrabold text-white">
+                    <span class="text-cigno-gold"><Icon name="spark" class="h-6 w-6" /></span>
+                    Cosa arriva
+                </h2>
+                <ul class="mt-5 grid gap-3.5">
+                    {p.next.map((item: string) => (
+                        <li class="flex gap-3 leading-relaxed text-slate-300">
+                            <span class="mt-0.5 flex-none text-cigno-gold"><Icon name="arrow-right" class="h-5 w-5" /></span>
+                            <span>{item}</span>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+        </div>
+
+        <nav data-reveal class="mt-5 grid gap-3 sm:grid-cols-2" aria-label="Altri progetti del Cignoverse">
+            {others.map((o) => (
+                <a href={`/progetti/${o.slug}`} class="cv-card cv-card-hover group flex min-h-11 items-center gap-3 p-5">
+                    <span class="cv-icon-badge !h-11 !w-11"><Icon name={o.icon} class="h-5 w-5" /></span>
+                    <span class="min-w-0 flex-1">
+                        <span class="block text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Altro progetto</span>
+                        <span class="block font-extrabold text-white transition group-hover:text-sky-300">{o.name}</span>
+                    </span>
+                    <Icon name="chevron-right" class="h-5 w-5 flex-none text-slate-400" />
+                </a>
+            ))}
+        </nav>
+    </div>
+
+    <script>
+        const btn = document.getElementById("follow-btn") as HTMLButtonElement | null;
+        const label = document.getElementById("follow-label");
+        const note = document.getElementById("follow-note");
+        const KEY = "cigno_followed_projects";
+
+        function readFollowed(): string[] {
+            try {
+                const v = JSON.parse(localStorage.getItem(KEY) || "[]");
+                return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+            } catch {
+                return [];
+            }
+        }
+
+        if (btn && label) {
+            const slug = btn.dataset.slug || "";
+            const name = btn.dataset.name || "questo progetto";
+            const render = () => {
+                const following = readFollowed().includes(slug);
+                btn.setAttribute("aria-pressed", String(following));
+                btn.classList.toggle("cv-btn-gold", !following);
+                btn.classList.toggle("cv-btn-secondary", following);
+                label.textContent = following ? `Stai seguendo ${name}` : `Segui ${name}`;
+            };
+            render();
+            btn.addEventListener("click", () => {
+                const followed = readFollowed();
+                const following = followed.includes(slug);
+                const next = following
+                    ? followed.filter((s) => s !== slug)
+                    : [...followed, slug];
+                try {
+                    localStorage.setItem(KEY, JSON.stringify(next));
+                } catch {
+                    // Se il salvataggio non è possibile, lo diciamo senza fingere.
+                    if (note) {
+                        note.textContent = "Non riesco a salvare il seguito su questo dispositivo.";
+                        note.classList.remove("hidden");
+                    }
+                    return;
+                }
+                render();
+                if (note) {
+                    note.textContent = following
+                        ? `Hai smesso di seguire ${name} su questo dispositivo.`
+                        : `Ora segui ${name}: lo ritrovi contrassegnato su questo dispositivo.`;
+                    note.classList.remove("hidden");
+                }
+            });
+        }
+    </script>
+</Layout>

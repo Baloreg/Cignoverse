@@ -1,0 +1,179 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+
+const houses = [
+    {
+        id: "veyr",
+        name: "Casata Veyr",
+        icon: "scales",
+        color: "#f2c14e",
+        traits: ["Ordine", "Precisione", "Costanza"],
+        role: "Custodi dell'energia: reattori stellari, nodi Veyr e un senso dell'ordine che non lascia nulla al caso.",
+        desc: "Metodico e preciso, chi appartiene a Veyr tiene in piedi i sistemi quando gli altri vedono solo caos. Analizza, ordina, fa funzionare ogni ingranaggio: se il Veyr scorre e le città orbitali restano accese, è perché qualcuno ha custodito i nodi.",
+        crest: "M12 6.2v8.6M8.2 8.2h7.6M8.2 8.2 6.6 11.6a2.5 2.5 0 0 0 3.2 0L8.2 8.2Zm7.6 0-1.6 3.4a2.5 2.5 0 0 0 3.2 0l-1.6-3.4ZM9.4 17.6h5.2",
+    },
+    {
+        id: "veth",
+        name: "Casata Veth",
+        icon: "compass",
+        color: "#5ea8e8",
+        traits: ["Esplorazione", "Intuito", "Movimento"],
+        role: "Signori delle rotte: navigatori e custodi dei portali Veth, sempre in movimento verso la prossima destinazione.",
+        desc: "Esploratore nato, flessibile e intuitivo: per Veth una rotta chiusa è solo un invito a trovarne un'altra. Muoversi, scoprire e improvvisare soluzioni brillanti quando tutto sembra immobile. La Rete Veth non spaventa: chiama.",
+        crest: "M12 15.8a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Zm3.2-8.4-1.5 4.4-4.4 1.5 1.5-4.4 4.4-1.5Z",
+    },
+    {
+        id: "deneb",
+        name: "Casata Deneb",
+        icon: "crown",
+        color: "#b79cff",
+        traits: ["Responsabilità", "Guida", "Fermezza"],
+        role: "Discendenti della dinastia imperiale: portano il peso della guida e la pretesa legittima al Trono della Croce del Nord.",
+        desc: "La stoffa di chi guida: fermezza, senso di responsabilità e la capacità di ispirare fiducia anche nelle tempeste. Sotto la luce di Deneb, quando serve decidere da che parte andare, gli altri guardano a questa Casata.",
+        crest: "M6.8 16.8h10.4M7.4 16.8 6.4 10.2l3.4 2.2L12 7.6l2.2 4.8 3.4-2.2-1 6.6H7.4Z",
+    },
+    {
+        id: "frattura",
+        name: "I Liberi della Frattura",
+        icon: "fracture",
+        color: "#4ade80",
+        traits: ["Libertà", "Condivisione", "Indipendenza"],
+        role: "Fuori dal sistema feudale: spiriti liberi che rifiutano troni e dogmi e condividono ciò che sanno.",
+        desc: "Spirito indipendente e allergico ai dogmi, i Liberi credono nella condivisione aperta e nella libertà di tutti. Nessuna corona decide per loro: la strada si costruisce insieme agli altri, fuori dai palazzi e dalle gerarchie.",
+        crest: "M12.6 5.8 8.2 12.4h3L10 18.2l4.4-6.6h-3l1.2-5.8Z",
+    },
+];
+---
+
+<Layout title="Le Casate — Cignoverse" description="Le quattro Casate delle Cinque Corone: Veyr, Veth, Deneb e i Liberi della Frattura. Stemmi, tratti, lore e clan di ciascuna, e il Rito di Smistamento per scoprire la tua.">
+    <div class="cv-shell cv-page">
+        <div class="mx-auto mb-12 max-w-3xl text-center">
+            <span class="cv-eyebrow cv-rise">Le Cinque Corone</span>
+            <h1 class="cv-title cv-rise mt-5 !text-[clamp(2rem,6vw,3.4rem)]" style="--d:90ms">
+                Le <span class="cv-grad">Casate</span> del Cignoverse
+            </h1>
+            <p class="cv-lead cv-rise mt-5" style="--d:180ms">
+                Quattro potenze reggono l'equilibrio precario del Cignoverse.
+                Ognuna custodisce una parte del potere che un tempo era
+                dell'Impero Cygnico: conosci stemmi, tratti e clan, poi
+                lascia che il Rito ti affidi alla tua.
+            </p>
+            <div class="cv-rise mt-8 flex flex-col justify-center gap-3 sm:flex-row" style="--d:270ms">
+                <a href="/smistamento" class="cv-btn cv-btn-gold">
+                    Scopri la tua Casata
+                    <Icon name="arrow-right" class="h-5 w-5 flex-none" />
+                </a>
+                <a href="/wiki" class="cv-btn cv-btn-secondary">Leggi la lore nella Wiki</a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {houses.map((h, i) => (
+                <article id={h.id} data-reveal class="cv-card scroll-mt-28 p-6 sm:p-8" style={`--d:${i * 90}ms`}>
+                    <div class="flex items-start gap-4">
+                        <span
+                            class="flex h-20 w-20 flex-none items-center justify-center rounded-[1.6rem] border sm:h-24 sm:w-24"
+                            style={`color:${h.color}; border-color:${h.color}55; background:${h.color}14`}
+                            aria-hidden="true"
+                        >
+                            <svg class="h-12 w-12 sm:h-14 sm:w-14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                                <path d="M12 3.2 5.6 5.4v5c0 4.2 2.7 7.3 6.4 8.9 3.7-1.6 6.4-4.7 6.4-8.9v-5L12 3.2Z"></path>
+                                <path d={h.crest}></path>
+                            </svg>
+                        </span>
+                        <div class="min-w-0">
+                            <h2 class="text-2xl font-extrabold sm:text-3xl" style={`color:${h.color}`}>{h.name}</h2>
+                            <ul class="mt-3 flex flex-wrap gap-1.5" aria-label={`Tratti di ${h.name}`}>
+                                {h.traits.map((t) => (
+                                    <li class="cv-chip !px-2.5 !py-1 text-xs">
+                                        <span style={`color:${h.color}`}><Icon name={h.icon} class="h-3.5 w-3.5" /></span>
+                                        {t}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                    <p class="mt-5 font-semibold leading-relaxed text-slate-200">{h.role}</p>
+                    <p class="mt-2.5 leading-relaxed text-slate-400">{h.desc}</p>
+                    <div class="mt-6 border-t border-white/10 pt-5">
+                        <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
+                            Clan di questa Casata
+                        </h3>
+                        <div class="mt-3 grid gap-2.5" data-house-clans={h.id}>
+                            <p class="text-sm text-slate-500">Caricamento dei clan…</p>
+                        </div>
+                    </div>
+                </article>
+            ))}
+        </div>
+
+        <div data-reveal class="cv-card mt-5 p-6 sm:p-8">
+            <h2 class="text-xl font-extrabold text-white">Clan fondati su questo dispositivo</h2>
+            <p class="mt-2 max-w-2xl leading-relaxed text-slate-400">
+                I clan che fondi dalla pagina Community restano salvati su
+                questo dispositivo e non sono ancora condivisi con gli altri
+                membri: qui li ritrovi tutti, anche quelli senza una Casata
+                dichiarata.
+            </p>
+            <div id="local-clans" class="mt-5 grid gap-2.5 sm:grid-cols-2">
+                <p class="text-sm text-slate-500">Caricamento dei clan…</p>
+            </div>
+            <a href="/community" class="cv-btn cv-btn-secondary mt-6 !min-h-11 px-5 py-2 text-sm">
+                Vai alla Community e ai clan
+                <Icon name="arrow-right" class="h-4 w-4 flex-none" />
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Stessi clan della pagina Community: salvati sul dispositivo.
+        const defaults = [
+            { id: 1, name: "Guardiani di Deneb", tag: "[DNB]", points: 1540, members: 9, house: "deneb" },
+            { id: 2, name: "Sighed Veth Navigators", tag: "[VTH]", points: 1280, members: 7, house: "veth" },
+            { id: 3, name: "Liberi della Frattura", tag: "[FRT]", points: 1120, members: 6, house: "frattura" },
+        ];
+        let clans: any[] = defaults;
+        try {
+            const saved = JSON.parse(localStorage.getItem("cigno_clans") || "null");
+            if (Array.isArray(saved) && saved.length) {
+                // I clan predefiniti mantengono la Casata; quelli fondati
+                // dall'utente non ne dichiarano una.
+                clans = saved.map((c: any) => {
+                    const known = defaults.find((d) => d.id === c.id);
+                    return known ? { ...c, house: known.house } : c;
+                });
+            }
+        } catch {
+            clans = defaults;
+        }
+
+        const esc = (v: unknown) =>
+            String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
+        const clanRow = (clan: any) => `
+            <div class="cv-panel flex items-center justify-between gap-3 p-3.5">
+                <div class="min-w-0 break-words">
+                    <span class="text-xs font-bold text-sky-300">${esc(clan.tag || "")}</span>
+                    <p class="text-sm font-bold text-white">${esc(clan.name || "Clan senza nome")}</p>
+                </div>
+                <p class="flex-none text-right text-xs text-slate-400">
+                    ${Number(clan.members) || 1} ${Number(clan.members) === 1 ? "membro" : "membri"}<br />
+                    <span class="font-extrabold text-amber-300">${Number(clan.points) || 0} punti</span>
+                </p>
+            </div>`;
+
+        document.querySelectorAll<HTMLElement>("[data-house-clans]").forEach((box) => {
+            const mine = clans.filter((c) => c.house === box.dataset.houseClans);
+            box.innerHTML = mine.length
+                ? mine.map(clanRow).join("")
+                : '<p class="text-sm leading-relaxed text-slate-500">Nessun clan di questa Casata su questo dispositivo, per ora. Il primo potrebbe essere il tuo.</p>';
+        });
+
+        const localBox = document.getElementById("local-clans");
+        if (localBox) {
+            localBox.innerHTML = clans.length
+                ? clans.map(clanRow).join("")
+                : '<p class="text-sm text-slate-500">Nessun clan salvato su questo dispositivo.</p>';
+        }
+    </script>
+</Layout>

@@ -3,26 +3,26 @@ import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 ---
 
-<Layout title="Wiki Ufficiale della Lore — Le Cinque Corone del Cigno">
+<Layout title="Wiki della lore — Le Cinque Corone del Cigno" description="L'archivio della lore del Cignoverse: Deneb, l'energia Veyr, la Rete Veth, le Casate e la Frattura che ha spezzato l'Impero Cygnico.">
     <div class="cv-shell cv-page-tight">
         <!-- Header -->
         <div class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
             <div class="min-w-0">
-                <span class="cv-eyebrow cv-rise">Enciclopedia della Lore • Cygnus</span>
+                <span class="cv-eyebrow cv-rise">Archivio della lore • Costellazione del Cigno</span>
                 <h1 class="cv-title cv-rise mt-5 !text-[clamp(2rem,6vw,3.4rem)]" style="--d:90ms">
-                    Wiki della Lore: <span class="cv-grad">Le Cinque Corone</span>
+                    Le <span class="cv-grad">Cinque Corone</span> del Cigno
                 </h1>
                 <p class="cv-lead cv-rise mt-4 max-w-2xl" style="--d:180ms">
-                    L'archivio storico, mitologico e geopolitico definitivo del
-                    mondo di Deneb, della Frattura e delle grandi casate
-                    nobiliari.
+                    La storia, i miti e gli equilibri di potere del mondo di
+                    Deneb: dall'Impero Cygnico alla Frattura, fino alle Casate
+                    che oggi si contendono la Croce del Nord.
                 </p>
             </div>
             <div class="w-full md:w-80 flex-none">
                 <label for="wiki-search" class="cv-label">Cerca nella lore</label>
                 <div class="relative">
                     <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"><Icon name="search" class="h-5 w-5" /></span>
-                    <input type="search" id="wiki-search" placeholder="Es. Deneb, Veyr, Frattura…" class="cv-input !pl-12" />
+                    <input type="search" id="wiki-search" placeholder="Per esempio: Deneb, Veyr, Frattura…" class="cv-input !pl-12" />
                 </div>
             </div>
         </div>
@@ -32,26 +32,26 @@ import Icon from "../components/Icon.astro";
             <aside class="lg:sticky lg:top-28">
                 <div class="cv-card p-4 sm:p-5 space-y-4">
                     <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                        Indice della Lore
+                        Indice dei capitoli
                     </h3>
                     <nav class="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2 lg:mx-0 lg:grid lg:overflow-visible lg:px-0 lg:pb-0 text-sm font-semibold [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Indice della lore">
                         <button
                             data-target="lore-identita"
                             class="wiki-nav-btn is-active min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="true"
                         >
-                            1. Identità del Mondo
+                            1. Identità del mondo
                         </button>
                         <button
                             data-target="lore-regola"
                             class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
-                            2. Tono & Regola d'Oro
+                            2. Tono e regola d'oro
                         </button>
                         <button
                             data-target="lore-stellare"
                             class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
-                            3. Sistema Stellare & Deneb
+                            3. Il sistema di Deneb
                         </button>
                         <button
                             data-target="lore-corone"
@@ -63,13 +63,13 @@ import Icon from "../components/Icon.astro";
                             data-target="lore-veyr-veth"
                             class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
-                            5. Energia Veyr & Rete Veth
+                            5. Energia Veyr e Rete Veth
                         </button>
                         <button
                             data-target="lore-cronologia"
                             class="wiki-nav-btn min-h-11 flex-none snap-start lg:w-full text-left whitespace-nowrap lg:whitespace-normal px-4 py-2.5 rounded-full lg:rounded-2xl transition-colors" aria-pressed="false"
                         >
-                            6. Cronologia & La Frattura
+                            6. Cronologia e Frattura
                         </button>
                     </nav>
                 </div>
@@ -95,14 +95,14 @@ import Icon from "../components/Icon.astro";
                         <table>
                             <thead>
                                 <tr>
-                                    <th >Elemento</th>
-                                    <th >Designazione</th>
+                                    <th>Elemento</th>
+                                    <th>Nel Cignoverse</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Setting
+                                        Ambientazione
                                     </td>
                                     <td >
                                         Le Cinque Corone del Cigno
@@ -110,7 +110,7 @@ import Icon from "../components/Icon.astro";
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Settore Galattico
+                                        Settore galattico
                                     </td>
                                     <td >
                                         Costellazione del Cigno (Cygnus)
@@ -118,47 +118,47 @@ import Icon from "../components/Icon.astro";
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Stella Dominante
+                                        Stella dominante
                                     </td>
                                     <td >
-                                        Deneb ($\alpha$ Cygni)
+                                        Deneb (α Cygni)
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Antico Impero
+                                        Antico impero
                                     </td>
                                     <td >Impero Cygnico</td>
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Evento di Crollo
+                                        Evento di crollo
                                     </td>
                                     <td >
-                                        La Frattura (700 anni fa)
+                                        La Frattura, settecento anni fa
                                     </td>
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Lingua Antica
+                                        Lingua antica
                                     </td>
                                     <td >Cygnico antico</td>
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Energia / Magia
+                                        Energia
                                     </td>
                                     <td >Veyr</td>
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Trono Orbitale Conteso
+                                        Trono orbitale conteso
                                     </td>
                                     <td >La Croce del Nord</td>
                                 </tr>
                                 <tr>
                                     <td class="font-bold text-white">
-                                        Rete di Portali
+                                        Rete di portali
                                     </td>
                                     <td >Veth</td>
                                 </tr>
@@ -181,22 +181,23 @@ import Icon from "../components/Icon.astro";
                         Tono e Regola d'Oro
                     </h2>
                     <p class="text-slate-300 leading-relaxed font-semibold">
-                        Tono: Realismo dinastico con reliquie stellari.
+                        Il tono del Cignoverse è il realismo dinastico tra
+                        reliquie stellari: niente magie, solo potere, logistica
+                        e tecnologia ereditata.
                     </p>
                     <p class="text-slate-300 leading-relaxed">
-                        Il feudalesimo non è una scelta estetica, ma una{" "}
-                        <strong>soluzione logistica</strong> a un problema di
-                        comunicazione interstellare. La Rete Veth è instabile: i
-                        portali funzionano, ma in modo imprevedibile. Il potere
-                        centrale non può esistere. Le casate sono entità
-                        economiche e militari che controllano nodi Veyr, rotte e
-                        risorse vitali.
+                        Il feudalesimo, qui, non è una scelta estetica ma una{" "}
+                        <strong>soluzione logistica</strong>: la Rete Veth è
+                        instabile e i portali funzionano in modo imprevedibile,
+                        quindi un potere centrale non può reggere. Le Casate
+                        sono entità economiche e militari che controllano nodi
+                        Veyr, rotte e risorse vitali.
                     </p>
                     <p class="text-slate-300 leading-relaxed">
-                        Il <strong>Veyr</strong> non è magia fantasy. È una
-                        forza fisica incanalata attraverso infrastrutture:
-                        portali, motori, sistemi di comunicazione. Chi controlla
-                        i nodi Veyr controlla il commercio e la sopravvivenza.
+                        E il <strong>Veyr</strong> non è magia da fantasy: è una
+                        forza fisica incanalata da infrastrutture — portali,
+                        motori, sistemi di comunicazione. Chi controlla i nodi
+                        Veyr controlla il commercio e la sopravvivenza di tutti.
                     </p>
                 </section>
 
@@ -211,27 +212,28 @@ import Icon from "../components/Icon.astro";
                         </span>
                     </div>
                     <h2>
-                        Il Sistema Stellare: La Costellazione
+                        Il sistema di Deneb
                     </h2>
                     <p class="text-slate-300 leading-relaxed">
-                        La Costellazione del Cigno ospita sistemi orbitali unici
-                        dominati dalla supergigante Deneb. Intorno ad essa
+                        Nella costellazione del Cigno, la supergigante Deneb
+                        domina un sistema di mondi orbitali. Intorno a lei
                         ruotano i resti della civiltà imperiale:
                     </p>
                     <ul class="space-y-2">
                         <li>
-                            <strong>Deneb Prime:</strong> Il nucleo centrale e
+                            <strong>Deneb Prime:</strong> il nucleo del sistema,
                             sede dei templi della conoscenza imperiale.
                         </li>
                         <li>
-                            <strong>I Settori Periferici:</strong> Colonie
-                            minerarie e stazioni energetiche collegate dai
+                            <strong>I settori periferici:</strong> colonie
+                            minerarie e stazioni energetiche, collegate dagli
                             instabili portali Veth.
                         </li>
                         <li>
-                            <strong>La Croce del Nord:</strong> La struttura
-                            orbitale monumentale contesa da tutte le casate per
-                            legittimare il trono.
+                            <strong>La Croce del Nord:</strong> la struttura
+                            orbitale monumentale che tutte le Casate si
+                            contendono, perché chi la tiene può rivendicare il
+                            trono.
                         </li>
                     </ul>
                 </section>
@@ -250,8 +252,9 @@ import Icon from "../components/Icon.astro";
                         Le Casate e le Corone
                     </h2>
                     <p class="text-slate-300 leading-relaxed">
-                        Le potenze nobiliari che reggono l'equilibrio precario
-                        del Cignoverse:
+                        Quattro potenze reggono l'equilibrio precario del
+                        Cignoverse. Ognuna custodisce una parte del potere che
+                        un tempo era dell'Impero:
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                         <div class="cv-panel p-5">
@@ -259,8 +262,9 @@ import Icon from "../components/Icon.astro";
                                 Casata Veyr
                             </h3>
                             <p class="text-sm text-slate-400">
-                                Monopolio energetico e gestione dei reattori
-                                stellari.
+                                Custodi dell'energia: reattori stellari, nodi
+                                Veyr e un senso dell'ordine che non lascia
+                                nulla al caso.
                             </p>
                         </div>
                         <div class="cv-panel p-5">
@@ -268,8 +272,9 @@ import Icon from "../components/Icon.astro";
                                 Casata Veth
                             </h3>
                             <p class="text-sm text-slate-400">
-                                Controllo delle rotte di navigazione e dei
-                                portali quantistici.
+                                Signori delle rotte: navigatori e custodi dei
+                                portali Veth, sempre in movimento verso la
+                                prossima destinazione.
                             </p>
                         </div>
                         <div class="cv-panel p-5">
@@ -277,8 +282,9 @@ import Icon from "../components/Icon.astro";
                                 Casata Deneb
                             </h3>
                             <p class="text-sm text-slate-400">
-                                Discendenti diretti della dinastia imperiale
-                                originaria.
+                                Discendenti della dinastia imperiale: portano
+                                il peso della guida e la pretesa legittima al
+                                Trono della Croce del Nord.
                             </p>
                         </div>
                         <div class="cv-panel p-5">
@@ -286,11 +292,15 @@ import Icon from "../components/Icon.astro";
                                 I Liberi della Frattura
                             </h3>
                             <p class="text-sm text-slate-400">
-                                Ribelli e hacker che operano al di fuori del
-                                sistema feudale.
+                                Fuori dal sistema feudale: spiriti liberi che
+                                rifiutano troni e dogmi e condividono ciò che
+                                sanno.
                             </p>
                         </div>
                     </div>
+                    <p class="pt-2">
+                        <a href="/casate" class="font-bold text-sky-300 underline-offset-4 hover:underline">Scopri stemmi, tratti e clan di ciascuna Casata</a>
+                    </p>
                 </section>
 
                 <!-- 5. Veyr & Veth -->
@@ -304,15 +314,15 @@ import Icon from "../components/Icon.astro";
                         </span>
                     </div>
                     <h2>
-                        Energia Veyr & Rete di Portali Veth
+                        Energia Veyr e Rete Veth
                     </h2>
                     <p class="text-slate-300 leading-relaxed">
-                        Il Veyr alimenta ogni tecnologia superstite. Senza di
-                        esso, le città orbitali cadono nell'oscurità. La Rete
-                        Veth, pur essendo instabile, è l'unica via per coprire
-                        distanze galattiche in tempi accettabili, rendendo i
-                        tecnici e gli ingegneri figure di immenso potere
-                        politico.
+                        Il Veyr alimenta ogni tecnologia superstite: senza,
+                        le città orbitali cadrebbero nell'oscurità. La Rete
+                        Veth, per quanto instabile, resta l'unica via per
+                        coprire distanze galattiche in tempi accettabili. Per
+                        questo tecnici e ingegneri, che sanno tenere in vita
+                        nodi e portali, detengono un potere politico enorme.
                     </p>
                 </section>
 
@@ -327,16 +337,18 @@ import Icon from "../components/Icon.astro";
                         </span>
                     </div>
                     <h2>
-                        Cronologia & La Frattura
+                        Cronologia e Frattura
                     </h2>
                     <p class="text-slate-300 leading-relaxed">
-                        Timeline degli eventi chiave che hanno plasmato il
-                        Cignoverse: dall'apogeo dell'Impero Cygnico fino al
-                        cataclisma della Frattura e all'attuale era delle Cinque
-                        Corone.
+                        Dall'apogeo dell'Impero Cygnico al cataclisma della
+                        Frattura, settecento anni fa, fino all'era delle Cinque
+                        Corone: la linea del tempo che ha plasmato il
+                        Cignoverse è ancora in scrittura, e la community la
+                        sta completando capitolo dopo capitolo.
                     </p>
                 </section>
-            <p id="wiki-empty" class="cv-card hidden p-8 text-center text-slate-300">Nessun capitolo della lore contiene questa parola. Prova con <strong class="text-white">Deneb</strong>, <strong class="text-white">Veyr</strong> o <strong class="text-white">Frattura</strong>.</p>
+            <p id="wiki-empty" class="cv-card hidden p-8 text-center text-slate-300" aria-live="polite">Nessun capitolo contiene questa parola. Prova con <strong class="text-white">Deneb</strong>, <strong class="text-white">Veyr</strong> o <strong class="text-white">Frattura</strong>.</p>
+            <p id="wiki-results" class="sr-only" aria-live="polite"></p>
             </div>
         </div>
     </div>
@@ -373,19 +385,30 @@ import Icon from "../components/Icon.astro";
             });
         });
 
+        const normalize = (t: string) =>
+            t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        const wikiResults = document.getElementById("wiki-results");
         wikiSearch?.addEventListener("input", () => {
-            const query = wikiSearch.value.trim().toLowerCase();
+            const query = normalize(wikiSearch.value.trim());
             if (!query) {
                 showSection(activeId);
+                if (wikiResults) wikiResults.textContent = "";
                 return;
             }
             let found = 0;
             sections.forEach((sec) => {
-                const match = (sec.textContent || "").toLowerCase().includes(query);
+                const match = normalize(sec.textContent || "").includes(query);
                 sec.classList.toggle("hidden", !match);
                 if (match) found++;
             });
             wikiEmpty?.classList.toggle("hidden", found > 0);
+            if (wikiResults)
+                wikiResults.textContent =
+                    found === 0
+                        ? "Nessun capitolo trovato."
+                        : found === 1
+                          ? "Un capitolo trovato."
+                          : `${found} capitoli trovati.`;
         });
     </script>
 </Layout>

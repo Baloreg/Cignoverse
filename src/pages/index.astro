@@ -3,17 +3,18 @@ import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 
 const houses = [
-    { name: "Casata Veyr", trait: "Ordine e precisione", color: "#f2c14e", icon: "scales" },
-    { name: "Casata Veth", trait: "Esplorazione e movimento", color: "#5ea8e8", icon: "compass" },
-    { name: "Casata Deneb", trait: "Responsabilità e guida", color: "#b79cff", icon: "crown" },
-    { name: "Liberi della Frattura", trait: "Libertà e condivisione", color: "#4ade80", icon: "fracture" },
+    { id: "veyr", name: "Casata Veyr", trait: "Ordine, precisione, costanza", color: "#f2c14e", icon: "scales" },
+    { id: "veth", name: "Casata Veth", trait: "Esplorazione, intuito, movimento", color: "#5ea8e8", icon: "compass" },
+    { id: "deneb", name: "Casata Deneb", trait: "Responsabilità, guida, fermezza", color: "#b79cff", icon: "crown" },
+    { id: "frattura", name: "Liberi della Frattura", trait: "Libertà, condivisione, indipendenza", color: "#4ade80", icon: "fracture" },
 ];
 
 const projects = [
     {
         n: "01",
         name: "EcoCigno",
-        desc: "Raccolta differenziata e calendario totalmente personalizzabile.",
+        slug: "ecocigno",
+        desc: "Il calendario della raccolta differenziata, da personalizzare in base alla tua città e alle tue abitudini.",
         status: "In sviluppo",
         statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
         icon: "leaf", tone: "cv-icon-badge-green",
@@ -21,7 +22,8 @@ const projects = [
     {
         n: "02",
         name: "CignoLauncher",
-        desc: "Launcher di Minecraft moderno e multi-instanza.",
+        slug: "cignolauncher",
+        desc: "Un launcher di Minecraft moderno, con più istanze e modpack gestiti senza complicazioni.",
         status: "Alpha Test",
         statusClass: "text-sky-300 border-sky-400/30 bg-sky-400/10",
         icon: "rocket", tone: "",
@@ -29,7 +31,8 @@ const projects = [
     {
         n: "03",
         name: "Cignuroid",
-        desc: "Applicazione di emulazione di retro console.",
+        slug: "cignuroid",
+        desc: "I classici delle retro console sul telefono, con un'interfaccia pulita e supporto ai controller.",
         status: "Prototipo",
         statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
         icon: "gamepad", tone: "cv-icon-badge-violet",
@@ -37,19 +40,20 @@ const projects = [
 ];
 ---
 
-<Layout title="Cignoverse — Hub del Club del Cigno">
+<Layout title="Cignoverse — Hub del Club del Cigno" description="Benvenuto nel Cignoverse, la casa online del Club del Cigno: scopri EcoCigno, CignoLauncher e Cignuroid, fai il Rito di Smistamento e trova la tua Casata.">
     <!-- Hero -->
     <section class="cv-shell grid items-center gap-10 pb-14 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12 lg:pb-24 lg:pt-24">
         <div class="min-w-0 text-center lg:text-left">
-            <span class="cv-eyebrow cv-rise">Hub ufficiale Club del Cigno</span>
+            <span class="cv-eyebrow cv-rise">La casa online del Club del Cigno</span>
             <h1 class="cv-title cv-rise mt-6" style="--d: 90ms">
-                Esplora l'universo delle app e dei progetti della{" "}
-                <span class="cv-grad">community</span>
+                Progetti, Casate e lore: benvenuto nel{" "}
+                <span class="cv-grad">Cignoverse</span>
             </h1>
             <p class="cv-lead cv-rise mx-auto mt-6 max-w-2xl lg:mx-0" style="--d: 180ms">
-                Un hub pulito, accessibile e moderno dove la creatività del Club del
-                Cigno prende vita attraverso EcoCigno, CignoLauncher, Cignuroid e le
-                sfide tra clan.
+                Qui la community del Club del Cigno costruisce le sue app —
+                EcoCigno, CignoLauncher e Cignuroid — e si divide tra le Casate
+                delle Cinque Corone. Parti dal Rito di Smistamento: scoprirai
+                subito a quale appartieni.
             </p>
             <div class="cv-rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start" style="--d: 270ms">
                 <a href="/smistamento" class="cv-btn cv-btn-gold">
@@ -60,9 +64,11 @@ const projects = [
             </div>
             <ul class="cv-rise mt-9 flex flex-wrap justify-center gap-2 lg:justify-start" style="--d: 360ms" aria-label="Le Casate del Cignoverse">
                 {houses.map((h) => (
-                    <li class="cv-chip">
-                        <span class="h-2 w-2 flex-none rounded-full" style={`background:${h.color}; box-shadow:0 0 10px ${h.color}`}></span>
-                        {h.name}
+                    <li>
+                        <a href={`/casate#${h.id}`} class="cv-chip transition hover:border-white/35 hover:text-white">
+                            <span class="h-2 w-2 flex-none rounded-full" style={`background:${h.color}; box-shadow:0 0 10px ${h.color}`}></span>
+                            {h.name}
+                        </a>
                     </li>
                 ))}
             </ul>
@@ -104,24 +110,30 @@ const projects = [
                 <span class="cv-eyebrow">Le Cinque Corone</span>
                 <h2 class="cv-section-title mt-5">A quale Casata appartieni?</h2>
                 <p class="mx-auto mt-4 max-w-xl leading-relaxed text-slate-300">
-                    Entra a far parte delle gilde del Cignoverse, guadagna punti per
-                    il tuo clan e scala la classifica delle guerre tra clan.
+                    Otto scelte, nessuna risposta giusta o sbagliata. Il Rito
+                    osserva come decidi e ti affida a una delle quattro Casate:
+                    da lì comincia la tua storia nel Cignoverse, tra clan e
+                    guerre per la Croce del Nord.
                 </p>
                 <div class="mx-auto mt-8 grid max-w-3xl gap-3 text-left sm:grid-cols-2">
                     {houses.map((h) => (
-                        <div class="cv-panel flex items-center gap-3 px-4 py-3.5">
+                        <a href={`/casate#${h.id}`} class="cv-panel flex items-center gap-3 px-4 py-3.5 transition hover:border-white/30">
                             <span class="flex h-10 w-10 flex-none items-center justify-center rounded-xl border" style={`color:${h.color}; border-color:${h.color}55; background:${h.color}1a`}><Icon name={h.icon} class="h-5 w-5" /></span>
                             <span class="min-w-0">
                                 <span class="block font-bold text-white">{h.name}</span>
                                 <span class="block text-sm text-slate-400">{h.trait}</span>
                             </span>
-                        </div>
+                            <Icon name="chevron-right" class="ml-auto h-5 w-5 flex-none text-slate-500" />
+                        </a>
                     ))}
                 </div>
-                <a href="/smistamento" class="cv-btn cv-btn-primary mt-9">
-                    Fai il test di Smistamento
-                    <Icon name="arrow-right" class="h-5 w-5 flex-none" />
-                </a>
+                <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+                    <a href="/smistamento" class="cv-btn cv-btn-primary">
+                        Comincia lo Smistamento
+                        <Icon name="arrow-right" class="h-5 w-5 flex-none" />
+                    </a>
+                    <a href="/casate" class="cv-btn cv-btn-secondary">Conosci le Casate</a>
+                </div>
             </div>
         </div>
     </section>
@@ -132,10 +144,10 @@ const projects = [
             <div class="min-w-0">
                 <span class="cv-eyebrow">Progetti</span>
                 <h2 class="cv-section-title mt-4">I progetti in evidenza</h2>
-                <p class="mt-2 text-slate-400">EcoCigno, CignoLauncher e Cignuroid.</p>
+                <p class="mt-2 text-slate-400">Tre app nate nella community, a tre stadi diversi: seguine la crescita.</p>
             </div>
             <a href="/progetti" class="cv-btn cv-btn-secondary !min-h-11 px-5 py-2 text-sm">
-                Visualizza tutti
+                Vedi tutti i progetti
                 <Icon name="arrow-right" class="h-5 w-5 flex-none" />
             </a>
         </div>
@@ -152,6 +164,10 @@ const projects = [
                     <h3 class="mt-6 text-2xl font-extrabold text-white">{p.name}</h3>
                     <p class="mt-2.5 flex-1 leading-relaxed text-slate-400">{p.desc}</p>
                     <span class={`cv-chip mt-6 self-start ${p.statusClass}`}>{p.status}</span>
+                    <a href={`/progetti/${p.slug}`} class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-bold text-sky-300 transition hover:text-white" aria-label={`Apri la scheda di ${p.name}`}>
+                        Apri la scheda
+                        <Icon name="arrow-right" class="h-4 w-4" />
+                    </a>
                 </article>
             ))}
         </div>

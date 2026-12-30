@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Accedi / Registrati — Cignoverse">
+<Layout title="Accedi o registrati — Cignoverse" description="Accedi al Cignoverse con Google o con la tua email, oppure crea un account per custodire la tua Casata nel profilo.">
     <div class="cv-shell cv-shell-form cv-page">
         <div class="cv-card cv-rise overflow-hidden p-6 sm:p-9">
             <div class="pointer-events-none absolute -top-24 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-cigno-blue/25 hidden blur-3xl sm:block" aria-hidden="true"></div>
@@ -14,7 +14,8 @@ import Layout from "../layouts/Layout.astro";
                     Accedi al <span class="cv-grad">Cignoverse</span>
                 </h1>
                 <p class="text-slate-400 mt-2">
-                    Entra con Google o usa la tua email
+                    Con il tuo account la Casata dello Smistamento resta
+                    custodita nel profilo, su tutti i dispositivi.
                 </p>
             </div>
 
@@ -47,7 +48,7 @@ import Layout from "../layouts/Layout.astro";
             <div class="relative flex py-2 items-center mb-6">
                 <div class="flex-grow border-t border-white/10"></div>
                 <span class="flex-shrink mx-4 text-xs text-slate-400 uppercase">
-                    oppure con email
+                    oppure usa la tua email
                 </span>
                 <div class="flex-grow border-t border-white/10"></div>
             </div>
@@ -65,7 +66,7 @@ import Layout from "../layouts/Layout.astro";
                         type="email"
                         id="email"
                         required
-                        placeholder="tu@email.com"
+                        placeholder="nome@esempio.it"
                         autocomplete="email"
                         class="cv-input"
                     />
@@ -81,7 +82,7 @@ import Layout from "../layouts/Layout.astro";
                         type="password"
                         id="password"
                         required
-                        placeholder="••••••••"
+                        placeholder="La tua password"
                         autocomplete="current-password"
                         class="cv-input"
                     />
@@ -104,6 +105,11 @@ import Layout from "../layouts/Layout.astro";
                 </div>
             </form>
 
+            <p class="mt-5 text-center text-xs leading-relaxed text-slate-500">
+                Nuovo nel Cignoverse? Compila email e password e scegli
+                <strong class="text-slate-300">Registrati</strong>: subito dopo
+                comincerà il Rito di Smistamento.
+            </p>
             <p id="auth-message" class="mt-5 hidden rounded-2xl px-4 py-3 text-center text-sm font-semibold" aria-live="polite"></p>
             </div>
         </div>
@@ -127,6 +133,19 @@ import Layout from "../layouts/Layout.astro";
             msg.textContent = text;
             msg.className = `mt-5 rounded-2xl px-4 py-3 text-center text-sm font-semibold ${isError ? "bg-red-500/10 text-red-300 ring-1 ring-red-400/30" : "bg-emerald-500/10 text-emerald-300 ring-1 ring-emerald-400/30"}`;
         }
+
+        // Gli errori di Supabase arrivano in inglese: li traduciamo per chi legge.
+        function friendlyError(message: string) {
+            const m = (message || "").toLowerCase();
+            if (m.includes("invalid login credentials")) return "Email o password non corretti: controllali e riprova.";
+            if (m.includes("email not confirmed")) return "Devi ancora confermare la tua email: cerca il messaggio di conferma nella posta in arrivo.";
+            if (m.includes("user already registered")) return "Esiste già un account con questa email: prova ad accedere.";
+            if (m.includes("password should be at least")) return "La password è troppo corta: deve avere almeno 6 caratteri.";
+            if (m.includes("unable to validate email") || m.includes("invalid email")) return "L'indirizzo email non sembra valido: controllalo e riprova.";
+            if (m.includes("rate limit") || m.includes("too many")) return "Troppi tentativi di seguito: aspetta qualche minuto e riprova.";
+            if (m.includes("failed to fetch") || m.includes("network")) return "Connessione non riuscita: controlla la rete e riprova.";
+            return "Qualcosa è andato storto: riprova tra poco.";
+        }
         function setBusy(btn: HTMLElement | null, busy: boolean, label?: string) {
             if (!btn) return;
             (btn as HTMLButtonElement).disabled = busy;
@@ -143,16 +162,21 @@ import Layout from "../layouts/Layout.astro";
             });
             if (error) {
                 setBusy(googleBtn, false);
-                showMsg(error.message, true);
+                showMsg(friendlyError(error.message), true);
             }
         });
 
+        form?.addEventListener("submit", (e) => e.preventDefault());
         loginBtn?.addEventListener("click", async (e) => {
             e.preventDefault();
             const email = emailInput.value.trim();
-            const password = passwordInput.value.trim();
+            const password = passwordInput.value;
             if (!email || !password) {
-                showMsg("Inserisci email e password per accedere.", true);
+                showMsg("Inserisci la tua email e la password per accedere.", true);
+                return;
+            }
+            if (password.length < 6) {
+                showMsg("La password deve avere almeno 6 caratteri.", true);
                 return;
             }
             setBusy(loginBtn, true, "Accesso in corso…");
@@ -163,7 +187,7 @@ import Layout from "../layouts/Layout.astro";
             });
             if (error) {
                 setBusy(loginBtn, false, "Accedi");
-                showMsg(error.message, true);
+                showMsg(friendlyError(error.message), true);
             } else {
                 window.location.href = "/profilo";
             }
@@ -172,12 +196,16 @@ import Layout from "../layouts/Layout.astro";
         signupBtn?.addEventListener("click", async (e) => {
             e.preventDefault();
             const email = emailInput.value.trim();
-            const password = passwordInput.value.trim();
+            const password = passwordInput.value;
             if (!email || !password) {
-                showMsg("Inserisci email e password per registrarti.", true);
+                showMsg("Scegli un'email e una password per creare il tuo account.", true);
                 return;
             }
-            setBusy(signupBtn, true, "Registrazione in corso…");
+            if (password.length < 6) {
+                showMsg("La password deve avere almeno 6 caratteri.", true);
+                return;
+            }
+            setBusy(signupBtn, true, "Creazione dell'account…");
 
             const { data, error } = await supabase.auth.signUp({
                 email,
@@ -185,7 +213,7 @@ import Layout from "../layouts/Layout.astro";
             });
             if (error) {
                 setBusy(signupBtn, false, "Registrati");
-                showMsg(error.message, true);
+                showMsg(friendlyError(error.message), true);
             } else {
                 // Prova ad effettuare subito il login per procedere allo smistamento
                 const { error: loginError } =
@@ -195,7 +223,7 @@ import Layout from "../layouts/Layout.astro";
                     });
                 if (loginError) {
                     setBusy(signupBtn, false, "Registrati");
-                    showMsg("Account creato: controlla la tua email per confermarlo, poi accedi.", false);
+                    showMsg("Account creato. Ti abbiamo inviato un'email di conferma: aprila, poi torna qui per accedere.", false);
                 } else {
                     window.location.href = "/smistamento";
                 }

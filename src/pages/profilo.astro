@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Icon from "../components/Icon.astro";
 ---
 
-<Layout title="Profilo Utente — Cignoverse">
+<Layout title="Il tuo profilo — Cignoverse" description="Il tuo profilo nel Cignoverse: nome, immagine, Casata e impostazioni dell'account.">
     <div class="cv-shell cv-shell-narrow cv-page">
         <div class="cv-card cv-rise overflow-hidden rounded-[1.75rem] p-6 sm:p-10">
             <div class="pointer-events-none absolute -top-28 left-1/2 hidden h-64 w-64 -translate-x-1/2 rounded-full bg-cigno-violet/15 blur-3xl sm:block" aria-hidden="true"></div>
@@ -14,7 +14,7 @@ import Icon from "../components/Icon.astro";
                     type="button"
                     class="relative group mb-4 rounded-full"
                     id="avatar-wrapper"
-                    title="Clicca per cambiare immagine"
+                    title="Tocca per cambiare immagine"
                     aria-label="Cambia immagine del profilo"
                 >
                     <div
@@ -25,7 +25,7 @@ import Icon from "../components/Icon.astro";
                         <img
                             id="avatar-img"
                             src=""
-                            alt="Avatar"
+                            alt="La tua immagine del profilo"
                             class="w-full h-full object-cover hidden"
                         />
                     </div>
@@ -52,12 +52,13 @@ import Icon from "../components/Icon.astro";
                         id="user-display-name"
                         class="min-w-0 break-words text-3xl font-extrabold text-white"
                     >
-                        Caricamento...
+                        Un attimo…
                     </h1>
                     <button
                         id="edit-nickname-btn"
                         class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full text-slate-400 hover:text-sky-300 hover:bg-white/10 transition-colors"
-                        title="Modifica nickname"
+                        title="Modifica il nome"
+                        aria-label="Modifica il nome visualizzato"
                     >
                         <Icon name="pencil" class="h-5 w-5" />
                     </button>
@@ -71,20 +72,22 @@ import Icon from "../components/Icon.astro";
                     <input
                         type="text"
                         id="nickname-input"
-                        placeholder="Nickname..."
+                        placeholder="Il tuo nome nel Cignoverse"
                         class="cv-input w-full max-w-[15rem] text-center text-lg font-bold"
                     />
                     <button
                         id="save-nickname-btn"
                         class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-cigno-blue text-white hover:opacity-90 transition-opacity"
-                        title="Salva"
+                        title="Salva il nome"
+                        aria-label="Salva il nome"
                     >
                         <Icon name="check" class="h-5 w-5" />
                     </button>
                     <button
                         id="cancel-nickname-btn"
                         class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-slate-300 hover:bg-white/20 transition-colors"
-                        title="Annulla"
+                        title="Annulla la modifica"
+                        aria-label="Annulla la modifica del nome"
                     >
                         <Icon name="close" class="h-5 w-5" />
                     </button>
@@ -101,16 +104,16 @@ import Icon from "../components/Icon.astro";
                     <button
                         id="retake-quiz-badge"
                         class="cv-chip !min-h-11 !px-4 !py-2 !text-[0.82rem] transition hover:border-cigno-gold/50 hover:bg-cigno-gold/10"
-                        title="Clicca per rifare lo smistamento"
+                        title="Tocca per rifare lo Smistamento"
                     >
-                        <span id="badge-house">Nessuna Casata</span>
+                        <span id="badge-house">Nessuna Casata ancora</span>
                         <Icon name="refresh" class="h-4 w-4 opacity-80" />
                     </button>
                     <span
                         id="badge-clan"
                         class="cv-chip !min-h-11 !px-4 !py-2 !text-[0.82rem] text-violet-300 border-violet-400/30 bg-violet-400/10"
                     >
-                        Nessun Clan
+                        Nessun clan
                     </span>
                 </div>
             </div>
@@ -122,7 +125,7 @@ import Icon from "../components/Icon.astro";
                     class="cv-btn cv-btn-danger"
                 >
                     <Icon name="logout" class="h-5 w-5" />
-                    Esci (Logout)
+                    Esci
                 </button>
             </div>
 
@@ -225,9 +228,9 @@ import Icon from "../components/Icon.astro";
                     retakeQuizBadge.style.color = houseNames[savedHouse].color;
                 }
             } else {
-                badgeHouse.textContent = "Nessuna Casata: fai il test";
+                badgeHouse.textContent = "Nessuna Casata: comincia il Rito";
             }
-            if (savedClan) badgeClan.textContent = `Clan: ${savedClan}`;
+            if (savedClan) badgeClan.textContent = `Clan ${savedClan}`;
 
             retakeQuizBadge?.addEventListener("click", () => {
                 // Il rifacimento parte solo da qui, dal profilo.
@@ -259,13 +262,23 @@ import Icon from "../components/Icon.astro";
             const target = e.target as HTMLInputElement;
             if (target.files && target.files[0]) {
                 const file = target.files[0];
+                if (!file.type.startsWith("image/")) {
+                    showMsg("Scegli un file immagine per il profilo.", true);
+                    target.value = "";
+                    return;
+                }
+                if (file.size > 2 * 1024 * 1024) {
+                    showMsg("L'immagine è troppo pesante: scegline una sotto i 2 MB.", true);
+                    target.value = "";
+                    return;
+                }
                 const reader = new FileReader();
                 reader.onload = (uploadEvent) => {
                     const result = uploadEvent.target?.result as string;
                     if (result) {
                         localStorage.setItem("cigno_avatar", result);
                         setAvatar(result);
-                        showMsg("Immagine profilo aggiornata!");
+                        showMsg("Immagine del profilo aggiornata.");
                     }
                 };
                 reader.readAsDataURL(file);
@@ -292,12 +305,17 @@ import Icon from "../components/Icon.astro";
 
         function saveNickname() {
             const nick = nicknameInput.value.trim();
+            if (!nick) {
+                showMsg("Il nome non può essere vuoto.", true);
+                nicknameInput.focus();
+                return;
+            }
             if (nick) {
                 localStorage.setItem("cigno_username", nick);
                 if (displayName) displayName.textContent = nick;
                 setAvatar(localStorage.getItem("cigno_avatar") || "", nick);
                 stopEditNickname();
-                showMsg("Nickname aggiornato con successo!");
+                showMsg("Nome aggiornato.");
             }
         }
 
@@ -313,10 +331,10 @@ import Icon from "../components/Icon.astro";
             }
         });
 
-        function showMsg(text: string) {
+        function showMsg(text: string, isError = false) {
             if (msg) {
                 msg.textContent = text;
-                msg.classList.remove("hidden");
+                msg.className = `mt-5 rounded-2xl px-4 py-3 text-center text-sm font-semibold ring-1 ${isError ? "bg-red-500/10 text-red-300 ring-red-400/30" : "bg-emerald-500/10 text-emerald-300 ring-emerald-400/30"}`;
                 setTimeout(() => {
                     msg.textContent = "";
                     msg.classList.add("hidden");

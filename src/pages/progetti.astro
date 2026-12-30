@@ -3,13 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 ---
 
-<Layout title="Progetti — Cignoverse">
+<Layout title="Progetti — Cignoverse" description="I progetti del Club del Cigno: EcoCigno per la raccolta differenziata, CignoLauncher per Minecraft e Cignuroid per le retro console. Stato e piattaforma di ciascuno.">
   <div class="cv-shell cv-page">
     <div class="text-center max-w-3xl mx-auto mb-12">
-      <span class="cv-eyebrow cv-rise">Le app della community</span>
+      <span class="cv-eyebrow cv-rise">Le app del Club del Cigno</span>
       <h1 class="cv-title cv-rise mt-5 !text-[clamp(2rem,6vw,3.4rem)]" style="--d:90ms">I progetti del <span class="cv-grad">Cignoverse</span></h1>
       <p class="cv-lead cv-rise mt-5" style="--d:180ms">
-        Una panoramica completa delle applicazioni e delle iniziative sviluppate dalla community del Club del Cigno.
+        Tre idee nate nella community e cresciute tra codice, test e prototipi. Qui trovi a che punto è ciascuna e per quale piattaforma è pensata.
       </p>
     </div>
 
@@ -22,12 +22,20 @@ import Icon from '../components/Icon.astro';
         </div>
         <h2 class="text-2xl font-extrabold text-white mt-6 mb-2">EcoCigno</h2>
         <p class="text-slate-400 leading-relaxed mb-6 flex-1">
-          Applicazione rivolta alla sensibilizzazione sulla raccolta differenziata con un calendario delle raccolte totalmente personalizzabile e notifiche intelligenti.
+          Rendere la raccolta differenziata semplice da seguire: un calendario delle raccolte da personalizzare in base alla tua città, con promemoria che ti avvisano al momento giusto.
         </p>
+        <a href="/progetti/ecocigno" class="mt-1 inline-flex min-h-11 items-center gap-1.5 font-bold text-sky-300 transition hover:text-white" aria-label="Apri la scheda di EcoCigno">
+          Apri la scheda
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <span data-followed-badge="ecocigno" class="cv-chip mt-2 hidden self-start text-emerald-300 border-emerald-400/30 bg-emerald-400/10">
+          <Icon name="star" class="h-3.5 w-3.5" />
+          Lo segui su questo dispositivo
+        </span>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 border-t border-white/10 text-xs font-semibold text-slate-500">
-          <span>Stato: Coding</span>
+          <span>Fase: sviluppo</span>
           <span>•</span>
-          <span>Target: Mobile</span>
+          <span>Piattaforma: mobile</span>
         </div>
       </article>
 
@@ -39,12 +47,20 @@ import Icon from '../components/Icon.astro';
         </div>
         <h2 class="text-2xl font-extrabold text-white mt-6 mb-2">CignoLauncher</h2>
         <p class="text-slate-400 leading-relaxed mb-6 flex-1">
-          Launcher di Minecraft moderno e multi-instanza, progettato per gestire modpack, account multipli e ottimizzazioni di performance in modo semplice.
+          Un launcher di Minecraft moderno e multi-instanza: modpack, account multipli e ottimizzazioni delle prestazioni, gestiti da un'unica interfaccia senza complicazioni.
         </p>
+        <a href="/progetti/cignolauncher" class="mt-1 inline-flex min-h-11 items-center gap-1.5 font-bold text-sky-300 transition hover:text-white" aria-label="Apri la scheda di CignoLauncher">
+          Apri la scheda
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <span data-followed-badge="cignolauncher" class="cv-chip mt-2 hidden self-start text-emerald-300 border-emerald-400/30 bg-emerald-400/10">
+          <Icon name="star" class="h-3.5 w-3.5" />
+          Lo segui su questo dispositivo
+        </span>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 border-t border-white/10 text-xs font-semibold text-slate-500">
-          <span>Stato: Testing</span>
+          <span>Fase: test</span>
           <span>•</span>
-          <span>Target: Desktop</span>
+          <span>Piattaforma: desktop</span>
         </div>
       </article>
 
@@ -56,14 +72,32 @@ import Icon from '../components/Icon.astro';
         </div>
         <h2 class="text-2xl font-extrabold text-white mt-6 mb-2">Cignuroid</h2>
         <p class="text-slate-400 leading-relaxed mb-6 flex-1">
-          Applicazione di emulazione di retro console per dispositivi mobili, pensata per offrire un'interfaccia pulita, alte prestazioni e supporto completo ai controller.
+          I classici delle retro console in tasca: emulazione su dispositivi mobili con interfaccia pulita, buone prestazioni e supporto completo ai controller.
         </p>
+        <a href="/progetti/cignuroid" class="mt-1 inline-flex min-h-11 items-center gap-1.5 font-bold text-sky-300 transition hover:text-white" aria-label="Apri la scheda di Cignuroid">
+          Apri la scheda
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+        <span data-followed-badge="cignuroid" class="cv-chip mt-2 hidden self-start text-emerald-300 border-emerald-400/30 bg-emerald-400/10">
+          <Icon name="star" class="h-3.5 w-3.5" />
+          Lo segui su questo dispositivo
+        </span>
         <div class="flex flex-wrap items-center gap-x-2 gap-y-1 pt-4 border-t border-white/10 text-xs font-semibold text-slate-500">
-          <span>Stato: R&D</span>
+          <span>Fase: ricerca e prototipo</span>
           <span>•</span>
-          <span>Target: Android</span>
+          <span>Piattaforma: Android</span>
         </div>
       </article>
     </div>
   </div>
+  <script>
+    try {
+      const followed = JSON.parse(localStorage.getItem("cigno_followed_projects") || "[]");
+      if (Array.isArray(followed)) {
+        document.querySelectorAll<HTMLElement>("[data-followed-badge]").forEach((badge) => {
+          if (followed.includes(badge.dataset.followedBadge)) badge.classList.remove("hidden");
+        });
+      }
+    } catch {}
+  </script>
 </Layout>

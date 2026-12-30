@@ -5,7 +5,7 @@ import Icon from "../components/Icon.astro";
 
 <Layout
     title="Smistamento delle Casate — Cignoverse"
-    description="Affronta il Rito di Smistamento e scopri a quale Casata del Cignoverse appartieni: Veyr, Veth, Deneb o Liberi della Frattura."
+    description="Otto scelte per scoprire la tua Casata nel Cignoverse: Veyr, Veth, Deneb o i Liberi della Frattura. Nessuna risposta giusta o sbagliata: rispondi d'istinto."
 >
     <div class="cv-shell cv-shell-narrow cv-page-tight">
         <div class="mb-9 text-center">
@@ -14,9 +14,9 @@ import Icon from "../components/Icon.astro";
                 Scopri la tua <span class="cv-grad">Casata</span>
             </h1>
             <p class="cv-lead cv-rise mx-auto mt-4 max-w-xl !text-base sm:!text-lg" style="--d: 180ms">
-                Otto scelte, nessuna risposta giusta o sbagliata: rispondi d'istinto.
-                Il test si completa una sola volta e la tua appartenenza sarà
-                custodita nel tuo profilo.
+                Otto situazioni, quattro modi di affrontarle e nessuna
+                risposta giusta o sbagliata. Rispondi d'istinto: la Casata
+                che emergerà resterà custodita nel tuo profilo.
             </p>
         </div>
 
@@ -28,7 +28,7 @@ import Icon from "../components/Icon.astro";
                 <!-- Caricamento -->
                 <div id="quiz-loading" class="py-14 text-center" role="status">
                     <div class="mx-auto h-14 w-14 rounded-full border-2 border-white/10 border-t-cigno-gold" style="animation: cv-spin-slow 0.9s linear infinite"></div>
-                    <p class="mt-5 text-sm font-semibold text-slate-400">Il Rito si sta preparando…</p>
+                    <p class="mt-5 text-sm font-semibold text-slate-400">Il Rito si prepara…</p>
                 </div>
 
                 <!-- Introduzione -->
@@ -45,16 +45,17 @@ import Icon from "../components/Icon.astro";
                         <span class="absolute right-0 top-1/2 h-2.5 w-2.5 -translate-y-1/2 translate-x-1/2 rounded-full bg-cigno-violet shadow-[0_0_14px_#8b7cf6]"></span>
                     </div>
                     <h2 id="intro-title" class="mt-8 text-2xl font-extrabold text-white sm:text-3xl">
-                        Pronto ad affrontare lo smistamento?
+                        Pronto a scoprire la tua Casata?
                     </h2>
                     <p id="intro-desc" class="mx-auto mt-3 max-w-md leading-relaxed text-slate-400">
-                        Il rito osserverà come scegli, come lavori con gli altri e cosa
-                        fai quando le rotte si interrompono. Bastano due minuti.
+                        Il Rito osserva come scegli sotto pressione, come lavori
+                        con gli altri e cosa fai quando le rotte si
+                        interrompono. Bastano un paio di minuti.
                     </p>
                     <ul class="mx-auto mt-7 grid max-w-md gap-2.5 text-left text-sm text-slate-300">
                         <li class="cv-panel flex items-center gap-3 px-4 py-3">
                             <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cigno-blue/20 text-sky-300"><Icon name="list" class="h-5 w-5" /></span>
-                            Otto scenari brevi, da rispondere d'istinto
+                            Otto scenari brevi: rispondi d'istinto, senza pensarci troppo
                         </li>
                         <li class="cv-panel flex items-center gap-3 px-4 py-3">
                             <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cigno-violet/20 text-violet-300"><Icon name="shield" class="h-5 w-5" /></span>
@@ -62,11 +63,11 @@ import Icon from "../components/Icon.astro";
                         </li>
                         <li class="cv-panel flex items-center gap-3 px-4 py-3">
                             <span class="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-cigno-gold/20 text-amber-300"><Icon name="refresh" class="h-5 w-5" /></span>
-                            Potrai rifarlo solo dal tuo profilo
+                            Per rifarlo dovrai passare dal tuo profilo
                         </li>
                     </ul>
                     <button id="start-quiz-btn" type="button" class="cv-btn cv-btn-gold mt-9 w-full sm:w-auto sm:px-10">
-                        Inizia il Rito di Smistamento
+                        Comincia il Rito
                         <Icon name="arrow-right" class="h-5 w-5 flex-none" />
                     </button>
                     <p id="intro-account-note" class="mt-4 text-xs leading-relaxed text-slate-500"></p>
@@ -76,17 +77,18 @@ import Icon from "../components/Icon.astro";
                 <div id="quiz-done" class="hidden py-6 text-center sm:py-10">
                     <div id="done-crest" class="mx-auto flex h-24 w-24 items-center justify-center rounded-[1.8rem] border" aria-hidden="true"></div>
                     <p class="mt-7 text-xs font-extrabold uppercase tracking-[0.2em] text-slate-500">
-                        Hai già completato lo smistamento
+                        Il tuo Smistamento è già avvenuto
                     </p>
                     <h2 id="done-house-name" class="mt-2 text-3xl font-extrabold sm:text-4xl"></h2>
                     <p id="done-house-desc" class="mx-auto mt-4 max-w-lg leading-relaxed text-slate-300"></p>
                     <p class="mx-auto mt-4 max-w-md text-sm leading-relaxed text-slate-500">
-                        Il test può essere rifatto solo dal tuo profilo, dal distintivo
-                        della Casata.
+                        Se un giorno vorrai rimetterti alla prova, potrai rifare
+                        il Rito dal distintivo della Casata nel tuo profilo.
                     </p>
                     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                         <a href="/profilo" class="cv-btn cv-btn-primary">Vai al tuo profilo</a>
-                        <a href="/community" class="cv-btn cv-btn-secondary">Scopri i clan</a>
+                        <a href="/casate" class="cv-btn cv-btn-secondary">Scopri la tua Casata</a>
+                        <a href="/community" class="cv-btn cv-btn-secondary">Conosci i clan</a>
                     </div>
                 </div>
 
@@ -120,9 +122,9 @@ import Icon from "../components/Icon.astro";
                     <div id="question-stage" class="mt-8">
                         <p id="question-kicker" class="text-xs font-extrabold uppercase tracking-[0.2em] text-sky-300"></p>
                         <h2 id="question-title" tabindex="-1" class="mt-3 text-[1.55rem] font-extrabold leading-snug text-white outline-none sm:text-3xl"></h2>
-                        <div id="question-options" class="mt-7 grid gap-3" role="group" aria-label="Scegli una risposta"></div>
+                        <div id="question-options" class="mt-7 grid gap-3" role="group" aria-label="Scegli la risposta che ti somiglia di più"></div>
                         <p class="mt-5 hidden text-center text-xs text-slate-500 sm:block">
-                            Puoi rispondere anche con i tasti <span class="font-bold text-slate-300">1</span>–<span class="font-bold text-slate-300">4</span>
+                            Da tastiera puoi rispondere con i tasti <span class="font-bold text-slate-300">1</span>–<span class="font-bold text-slate-300">4</span>
                         </p>
                     </div>
                 </div>
@@ -136,15 +138,15 @@ import Icon from "../components/Icon.astro";
                             <img src="/assets/favicon.svg" alt="" class="h-14 w-14" />
                         </div>
                     </div>
-                    <p id="calculating-text" class="mt-8 text-lg font-bold text-white">Il Rito sta leggendo le tue scelte…</p>
-                    <p class="mt-2 text-sm text-slate-500">Le Corone si stanno allineando.</p>
+                    <p id="calculating-text" class="mt-8 text-lg font-bold text-white">Il Rito legge le tue scelte…</p>
+                    <p class="mt-2 text-sm text-slate-400">Le Corone si allineano.</p>
                 </div>
 
                 <!-- Risultato -->
                 <div id="quiz-result" class="hidden py-4 text-center sm:py-8">
                     <div id="result-crest" class="cv-pop mx-auto flex h-28 w-28 items-center justify-center rounded-[2rem] border" aria-hidden="true"></div>
                     <p id="result-kicker" class="mt-8 text-xs font-extrabold uppercase tracking-[0.22em] text-slate-500">
-                        La Casata che ti ha scelto
+                        La Casata che ti ha riconosciuto
                     </p>
                     <h2 id="result-house-name" class="mt-2 text-4xl font-extrabold sm:text-5xl"></h2>
                     <p id="result-house-traits" class="mt-3 text-sm font-bold uppercase tracking-[0.16em] text-slate-400"></p>
@@ -153,7 +155,7 @@ import Icon from "../components/Icon.astro";
 
                     <div class="mx-auto mt-9 max-w-lg text-left">
                         <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">
-                            La tua affinità con le Casate
+                            Quanto somigli a ciascuna Casata
                         </h3>
                         <div id="result-affinity" class="mt-4 grid gap-3.5"></div>
                     </div>
@@ -166,16 +168,18 @@ import Icon from "../components/Icon.astro";
                         <button id="share-result-btn" type="button" class="cv-btn cv-btn-secondary">
                             Condividi il risultato
                         </button>
+                        <a href="/casate" class="cv-btn cv-btn-secondary">Scopri le Casate</a>
                     </div>
                 </div>
             </div>
         </div>
 
         <p class="mt-6 text-center text-xs leading-relaxed text-slate-500">
-            Vuoi conoscere prima le Casate?{" "}
-            <a href="/wiki" class="font-bold text-sky-300 underline-offset-4 hover:underline">Leggi la lore nella Wiki</a>{" "}
+            Prima di cominciare vuoi conoscere le Casate?{" "}
+            <a href="/casate" class="font-bold text-sky-300 underline-offset-4 hover:underline">Conosci le quattro Casate</a>,{" "}
+            <a href="/wiki" class="font-bold text-sky-300 underline-offset-4 hover:underline">leggi la loro storia nella Wiki</a>{" "}
             oppure{" "}
-            <a href="/community" class="font-bold text-sky-300 underline-offset-4 hover:underline">scopri i clan della community</a>.
+            <a href="/community" class="font-bold text-sky-300 underline-offset-4 hover:underline">conosci i clan della community</a>.
         </p>
     </div>
 
@@ -303,7 +307,7 @@ import Icon from "../components/Icon.astro";
                 color: "#f2c14e",
                 soft: "rgba(242,193,78,0.14)",
                 traits: "Ordine • Precisione • Costanza",
-                desc: "Sei metodico, ami l'ordine, l'efficienza e la precisione strutturata. Ti distingui per la capacità di analizzare i sistemi complessi e far funzionare ogni ingranaggio alla perfezione: quando il Veyr scorre, è perché qualcuno come te ha tenuto in piedi i nodi.",
+                desc: "Metodico e preciso, sei la persona che tiene in piedi i sistemi quando gli altri vedono solo caos. Analizzi, ordini, fai funzionare ogni ingranaggio: se il Veyr scorre e le città orbitali restano accese, è perché qualcuno come te ha custodito i nodi.",
                 crest: "M12 6.2v8.6M8.2 8.2h7.6M8.2 8.2 6.6 11.6a2.5 2.5 0 0 0 3.2 0L8.2 8.2Zm7.6 0-1.6 3.4a2.5 2.5 0 0 0 3.2 0l-1.6-3.4ZM9.4 17.6h5.2",
             },
             {
@@ -313,7 +317,7 @@ import Icon from "../components/Icon.astro";
                 color: "#5ea8e8",
                 soft: "rgba(94,168,232,0.14)",
                 traits: "Esplorazione • Intuito • Movimento",
-                desc: "Sei un esploratore nato, flessibile e intuitivo. Ami la libertà di movimento, scoprire nuove direzioni e trovare soluzioni brillanti quando tutto sembra immobile: le rotte della Rete Veth non ti spaventano, ti chiamano.",
+                desc: "Esploratore nato, flessibile e intuitivo: per te una rotta chiusa è solo un invito a trovarne un'altra. Ami muoverti, scoprire e improvvisare soluzioni brillanti quando tutto sembra immobile. La Rete Veth non ti spaventa: ti chiama.",
                 crest: "M12 15.8a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Zm3.2-8.4-1.5 4.4-4.4 1.5 1.5-4.4 4.4-1.5Z",
             },
             {
@@ -323,7 +327,7 @@ import Icon from "../components/Icon.astro";
                 color: "#b79cff",
                 soft: "rgba(139,124,246,0.16)",
                 traits: "Responsabilità • Guida • Fermezza",
-                desc: "Possiedi uno spirito di leadership naturale, eleganza e forte senso di responsabilità. Sai guidare gli altri con fermezza e ispirare fiducia in ogni situazione: sotto la luce di Deneb, gli altri guardano a te per sapere da che parte andare.",
+                desc: "Hai la stoffa di chi guida: fermezza, senso di responsabilità e la capacità di ispirare fiducia anche nelle tempeste. Sotto la luce di Deneb, quando serve decidere da che parte andare, gli altri guardano a te.",
                 crest: "M6.8 16.8h10.4M7.4 16.8 6.4 10.2l3.4 2.2L12 7.6l2.2 4.8 3.4-2.2-1 6.6H7.4Z",
             },
             {
@@ -333,7 +337,7 @@ import Icon from "../components/Icon.astro";
                 color: "#4ade80",
                 soft: "rgba(74,222,128,0.13)",
                 traits: "Libertà • Condivisione • Indipendenza",
-                desc: "Sei uno spirito indipendente, ribelle e aperto alla cooperazione spontanea. Rifiuti i dogmi rigidi e credi fermamente nella condivisione aperta e nella libertà collettiva: nessuna corona decide per te, la strada la costruisci con gli altri.",
+                desc: "Spirito indipendente e allergico ai dogmi, credi nella condivisione aperta e nella libertà di tutti. Nessuna corona decide per te: la strada la costruisci insieme agli altri, fuori dai palazzi e dalle gerarchie.",
                 crest: "M12.6 5.8 8.2 12.4h3L10 18.2l4.4-6.6h-3l1.2-5.8Z",
             },
         ];
@@ -346,83 +350,83 @@ import Icon from "../components/Icon.astro";
         // e 1 su quella secondaria, così il risultato coglie anche le sfumature.
         const questions: Question[] = [
             {
-                kicker: "La rotta si interrompe",
-                title: "Il portale verso casa si spegne a metà viaggio. La ciurma ti guarda: che fai?",
+                kicker: "Primo scenario • La rotta interrotta",
+                title: "A metà viaggio il portale verso casa si spegne. La ciurma si volta verso di te: cosa fai?",
                 options: [
-                    { text: "Controllo i nodi uno a uno finché non trovo il guasto", house: "veyr", secondary: "deneb" },
-                    { text: "Traccio una rotta mai provata: da qualche parte si passa", house: "veth", secondary: "frattura" },
-                    { text: "Calmo tutti, assegno i compiti e tengo il timone", house: "deneb", secondary: "veyr" },
-                    { text: "Chiedo a ognuno cosa sa fare: la soluzione è nel gruppo", house: "frattura", secondary: "veth" },
+                    { text: "Esamino i nodi uno a uno finché non trovo il guasto", house: "veyr", secondary: "deneb" },
+                    { text: "Improvviso una rotta mai provata: una via d'uscita c'è sempre", house: "veth", secondary: "frattura" },
+                    { text: "Tranquillizzo tutti, assegno i compiti e tengo il timone", house: "deneb", secondary: "veyr" },
+                    { text: "Chiedo a ciascuno cosa sa fare: la soluzione è nel gruppo", house: "frattura", secondary: "veth" },
                 ],
             },
             {
-                kicker: "Un progetto nuovo",
-                title: "La community ti affida un progetto da zero. Da dove parti?",
+                kicker: "Secondo scenario • Un progetto da zero",
+                title: "La community ti affida un progetto tutto da costruire. Da dove cominci?",
                 options: [
-                    { text: "Da una mappa delle cose da fare, in ordine, con le scadenze", house: "veyr", secondary: "veth" },
+                    { text: "Da un piano ordinato: cosa fare, in che ordine, entro quando", house: "veyr", secondary: "veth" },
                     { text: "Da un prototipo veloce: prima provo, poi capisco", house: "veth", secondary: "frattura" },
-                    { text: "Dalla visione: dove vogliamo arrivare e chi fa cosa", house: "deneb", secondary: "veyr" },
-                    { text: "Da chi vuole partecipare: si costruisce insieme, senza capi", house: "frattura", secondary: "deneb" },
+                    { text: "Dalla meta: dove vogliamo arrivare e chi si occupa di cosa", house: "deneb", secondary: "veyr" },
+                    { text: "Da chi vuole esserci: si costruisce insieme, senza capi", house: "frattura", secondary: "deneb" },
                 ],
             },
             {
-                kicker: "La città ideale",
-                title: "Ti viene offerto un posto in una città orbitale. Cosa ti convince a restare?",
+                kicker: "Terzo scenario • La città orbitale",
+                title: "Ti offrono di vivere in una città orbitale. Cosa ti convincerebbe a restare?",
                 options: [
-                    { text: "Tutto funziona: energia stabile, regole chiare, niente sprechi", house: "veyr", secondary: "deneb" },
-                    { text: "Da lì partono rotte verso posti che nessuno ha visto", house: "veth", secondary: "frattura" },
-                    { text: "C'è bisogno di qualcuno che la guidi e la protegga", house: "deneb", secondary: "veyr" },
-                    { text: "Nessuno comanda: le decisioni si prendono insieme", house: "frattura", secondary: "veth" },
+                    { text: "Tutto funziona: energia stabile, regole chiare, zero sprechi", house: "veyr", secondary: "deneb" },
+                    { text: "Da lì partono rotte verso luoghi che nessuno ha ancora visto", house: "veth", secondary: "frattura" },
+                    { text: "La città ha bisogno di qualcuno che la guidi e la protegga", house: "deneb", secondary: "veyr" },
+                    { text: "Nessuno comanda dall'alto: si decide insieme", house: "frattura", secondary: "veth" },
                 ],
             },
             {
-                kicker: "Una regola ingiusta",
-                title: "Una regola del clan ti sembra sbagliata e blocca tutti. Come reagisci?",
+                kicker: "Quarto scenario • La regola ingiusta",
+                title: "Una regola del clan è sbagliata e sta bloccando tutti. Come reagisci?",
                 options: [
-                    { text: "Studio la regola e propongo la correzione precisa, punto per punto", house: "veyr", secondary: "deneb" },
-                    { text: "Trovo il modo di aggirarla e andare avanti lo stesso", house: "veth", secondary: "frattura" },
-                    { text: "La contesto apertamente e mi prendo la responsabilità del cambiamento", house: "deneb", secondary: "veyr" },
-                    { text: "La ignoro insieme agli altri: se è ingiusta, non vale", house: "frattura", secondary: "veth" },
+                    { text: "La studio a fondo e propongo la correzione, punto per punto", house: "veyr", secondary: "deneb" },
+                    { text: "Trovo il modo di aggirarla e vado avanti lo stesso", house: "veth", secondary: "frattura" },
+                    { text: "La contesto apertamente e mi assumo la responsabilità di cambiarla", house: "deneb", secondary: "veyr" },
+                    { text: "La ignoriamo insieme: una regola ingiusta non merita obbedienza", house: "frattura", secondary: "veth" },
                 ],
             },
             {
-                kicker: "La reliquia",
-                title: "Trovi una reliquia dell'antico Impero Cygnico. A chi la affidi?",
+                kicker: "Quinto scenario • La reliquia",
+                title: "Tra le rovine trovi una reliquia dell'antico Impero Cygnico. A chi la affidi?",
                 options: [
-                    { text: "A chi sa studiarla e conservarla senza romperla", house: "veyr", secondary: "deneb" },
-                    { text: "La tengo io: voglio scoprire dove porta", house: "veth", secondary: "frattura" },
-                    { text: "Alla Casata che può custodirla per il bene di tutti", house: "deneb", secondary: "veyr" },
-                    { text: "A nessuno in esclusiva: il sapere va condiviso", house: "frattura", secondary: "veth" },
+                    { text: "A chi sa studiarla e custodirla senza danneggiarla", house: "veyr", secondary: "deneb" },
+                    { text: "La tengo io: voglio scoprire dove conduce", house: "veth", secondary: "frattura" },
+                    { text: "A chi può custodirla per il bene di tutti", house: "deneb", secondary: "veyr" },
+                    { text: "A nessuno in esclusiva: ciò che insegna va condiviso", house: "frattura", secondary: "veth" },
                 ],
             },
             {
-                kicker: "Il tuo tempo libero",
-                title: "Una giornata tutta per te, senza impegni. Come la riempi?",
+                kicker: "Sesto scenario • Una giornata libera",
+                title: "Una giornata tutta per te, senza impegni. Come la passi?",
                 options: [
-                    { text: "Sistemo le mie cose e porto a termine ciò che avevo iniziato", house: "veyr", secondary: "deneb" },
+                    { text: "Riordino le mie cose e chiudo ciò che avevo lasciato a metà", house: "veyr", secondary: "deneb" },
                     { text: "Esco senza meta: un posto nuovo, una strada mai presa", house: "veth", secondary: "frattura" },
                     { text: "Organizzo qualcosa per gli altri: una cena, una partita, un'uscita", house: "deneb", secondary: "veyr" },
-                    { text: "Sto con chi voglio, senza programmi e senza orari", house: "frattura", secondary: "veth" },
+                    { text: "Sto con chi voglio, senza programmi né orari", house: "frattura", secondary: "veth" },
                 ],
             },
             {
-                kicker: "Quando qualcosa va storto",
-                title: "Un tuo piano fallisce davanti a tutti. Il tuo primo pensiero è…",
+                kicker: "Settimo scenario • Il piano fallito",
+                title: "Un tuo piano fallisce davanti a tutti. Il primo pensiero che ti passa per la testa è…",
                 options: [
-                    { text: "Capire esattamente dove si è rotto, così non succede più", house: "veyr", secondary: "veth" },
-                    { text: "Pazienza: cambio direzione e riprovo in un altro modo", house: "veth", secondary: "frattura" },
-                    { text: "È mia responsabilità: rimedio io, davanti a tutti", house: "deneb", secondary: "veyr" },
-                    { text: "Succede: ci si rialza insieme e si va avanti", house: "frattura", secondary: "deneb" },
+                    { text: "Capire esattamente dove si è rotto, perché non accada più", house: "veyr", secondary: "veth" },
+                    { text: "Pazienza: cambio rotta e riprovo in un altro modo", house: "veth", secondary: "frattura" },
+                    { text: "La responsabilità è mia: rimedio io, davanti a tutti", house: "deneb", secondary: "veyr" },
+                    { text: "Succede a tutti: ci si rialza insieme e si va avanti", house: "frattura", secondary: "deneb" },
                 ],
             },
             {
-                kicker: "Il futuro del Cignoverse",
-                title: "Tra cento anni, come immagini il Cignoverse grazie a te?",
+                kicker: "Ottavo scenario • Il futuro",
+                title: "Tra cento anni, che Cignoverse vorresti aver contribuito a costruire?",
                 options: [
-                    { text: "Una rete ordinata dove ogni nodo fa il suo dovere", house: "veyr", secondary: "deneb" },
+                    { text: "Una rete ordinata, dove ogni nodo fa il suo dovere", house: "veyr", secondary: "deneb" },
                     { text: "Rotte aperte ovunque, anche dove oggi non si arriva", house: "veth", secondary: "frattura" },
-                    { text: "Casate unite sotto una guida giusta e rispettata", house: "deneb", secondary: "veyr" },
-                    { text: "Nessun trono: una comunità libera che si aiuta", house: "frattura", secondary: "veth" },
+                    { text: "Casate unite, sotto una guida giusta e rispettata", house: "deneb", secondary: "veyr" },
+                    { text: "Nessun trono: una comunità libera che si sostiene a vicenda", house: "frattura", secondary: "veth" },
                 ],
             },
         ];
@@ -430,12 +434,12 @@ import Icon from "../components/Icon.astro";
         // Domanda di spareggio, mostrata solo se due Casate arrivano pari.
         const tiebreak: Record<string, { title: string; options: Partial<Record<HouseId, string>> }> = {
             default: {
-                title: "Le Corone esitano tra due strade. Se dovessi sceglierne una sola, per sempre…",
+                title: "Le Corone esitano tra due strade. Se dovessi sceglierne una sola, per sempre, quale sarebbe?",
                 options: {
-                    veyr: "Un mondo in ordine, dove ogni cosa è al suo posto",
-                    veth: "Un mondo da esplorare, senza confini già tracciati",
-                    deneb: "Un mondo guidato con giustizia da chi se ne assume il peso",
-                    frattura: "Un mondo libero, senza padroni e senza dogmi",
+                    veyr: "Un mondo in ordine, dove ogni cosa trova il suo posto",
+                    veth: "Un mondo tutto da esplorare, senza confini già tracciati",
+                    deneb: "Un mondo guidato con giustizia, da chi se ne assume il peso",
+                    frattura: "Un mondo libero, senza padroni né dogmi",
                 },
             },
         };
@@ -535,15 +539,15 @@ import Icon from "../components/Icon.astro";
             const note = $("intro-account-note");
             if (retakeMode && existingHouse) {
                 const house = houseById(existingHouse)!;
-                if (introTitle) introTitle.textContent = "Rifai il Rito di Smistamento";
+                if (introTitle) introTitle.textContent = "Rimetti alla prova la tua Casata";
                 if (introDesc)
-                    introDesc.innerHTML = `Oggi appartieni a <strong style="color:${house.color}">${house.name}</strong>. Rispondi di nuovo d'istinto: alla fine potrai confermare la nuova Casata, che sostituirà quella attuale nel profilo.`;
-                if (startBtn) startBtn.innerHTML = `Rifai il Rito ${arrowSvg}`;
+                    introDesc.innerHTML = `Oggi appartieni a <strong style="color:${house.color}">${house.name}</strong>. Rispondi di nuovo d'istinto, senza cercare di confermare il passato: alla fine potrai accettare la nuova Casata, che sostituirà quella attuale nel profilo.`;
+                if (startBtn) startBtn.innerHTML = `Comincia di nuovo il Rito ${arrowSvg}`;
             }
             if (note) {
                 note.textContent = currentUser
-                    ? "Sei collegato: la Casata sarà salvata nel tuo profilo."
-                    : "Puoi fare il test anche senza account: per custodire la Casata nel profilo ti servirà accedere.";
+                    ? "Sei collegato: alla fine la Casata sarà salvata nel tuo profilo."
+                    : "Puoi affrontare il Rito anche senza account: per custodire la Casata nel profilo ti basterà accedere alla fine.";
             }
             show(introEl);
         }
@@ -574,7 +578,7 @@ import Icon from "../components/Icon.astro";
         function renderQuestion(focus = true) {
             const base = inTiebreak
                 ? {
-                      kicker: "La domanda del Rito",
+                      kicker: "La domanda decisiva",
                       title: tiebreak.default.title,
                       options: tieCandidates.map((id) => ({
                           text: tiebreak.default.options[id] || houseById(id)!.name,
@@ -669,8 +673,8 @@ import Icon from "../components/Icon.astro";
             assignedHouse = houseById(winnerId)!;
             show(calculatingEl);
             const phrases = [
-                "Il Rito sta leggendo le tue scelte…",
-                "Le Corone si stanno allineando…",
+                "Il Rito legge le tue scelte…",
+                "Le Corone si allineano…",
                 "Una Casata ha pronunciato il tuo nome…",
             ];
             const textEl = $("calculating-text");
@@ -710,10 +714,10 @@ import Icon from "../components/Icon.astro";
             if (prevEl) {
                 if (retakeMode && existingHouse && existingHouse !== house.id) {
                     const prev = houseById(existingHouse)!;
-                    prevEl.innerHTML = `Prima appartenevi a <strong style="color:${prev.color}">${prev.name}</strong>: confermando, la nuova Casata la sostituirà nel tuo profilo.`;
+                    prevEl.innerHTML = `Prima appartenevi a <strong style="color:${prev.color}">${prev.name}</strong>. Confermando, la nuova Casata prenderà il suo posto nel tuo profilo.`;
                     prevEl.classList.remove("hidden");
                 } else if (retakeMode && existingHouse === house.id) {
-                    prevEl.textContent = "Il Rito conferma la tua Casata attuale: non è cambiato nulla.";
+                    prevEl.textContent = "Il Rito ti ha riconosciuto di nuovo: la tua Casata non cambia.";
                     prevEl.classList.remove("hidden");
                 } else {
                     prevEl.classList.add("hidden");
@@ -751,12 +755,12 @@ import Icon from "../components/Icon.astro";
             const confirmBtn = $("confirm-house-btn");
             if (note) {
                 note.textContent = currentUser
-                    ? "Conferma per custodire la Casata nel tuo profilo. Da lì potrai rifare il test, se un giorno cambierai idea."
-                    : "Non sei collegato: la Casata resterà su questo dispositivo. Accedi per custodirla nel tuo profilo.";
+                    ? "Conferma per custodire la Casata nel tuo profilo. Se un giorno cambierai idea, potrai rifare il Rito da lì."
+                    : "Non sei collegato: la Casata resterà su questo dispositivo. Accedi per custodirla nel profilo e ritrovarla ovunque.";
             }
             if (confirmBtn)
                 confirmBtn.innerHTML = currentUser
-                    ? `Conferma la Casata e vai al profilo ${arrowSvg}`
+                    ? `Conferma e vai al tuo profilo ${arrowSvg}`
                     : `Salva su questo dispositivo e accedi ${arrowSvg}`;
         }
 
@@ -800,7 +804,7 @@ import Icon from "../components/Icon.astro";
             const btn = e.currentTarget as HTMLButtonElement;
             const note = $("result-save-note");
             btn.disabled = true;
-            btn.textContent = "Salvataggio in corso…";
+            btn.textContent = "Custodiamo la tua Casata…";
             try {
                 if (currentUser) {
                     const { error } = await supabase.from("profiles").upsert({
@@ -815,24 +819,24 @@ import Icon from "../components/Icon.astro";
                 window.location.href = currentUser ? "/profilo" : "/accedi";
             } catch {
                 btn.disabled = false;
-                btn.innerHTML = `Riprova a salvare la Casata ${arrowSvg}`;
+                btn.innerHTML = `Riprova a custodire la Casata ${arrowSvg}`;
                 if (note)
                     note.textContent =
-                        "Il salvataggio non è riuscito: controlla la connessione e riprova. La tua Casata non è ancora stata registrata.";
+                        "Non siamo riusciti a registrare la Casata: controlla la connessione e riprova. Il risultato del Rito non va perso.";
             }
         });
 
         $("share-result-btn")?.addEventListener("click", async (e) => {
             if (!assignedHouse) return;
             const btn = e.currentTarget as HTMLButtonElement;
-            const text = `Il Rito di Smistamento mi ha assegnato a ${assignedHouse.name} (${assignedHouse.traits.toLowerCase()}). E tu, a quale Casata appartieni?`;
+            const text = `Il Rito di Smistamento del Cignoverse mi ha riconosciuto come ${assignedHouse.name}: ${assignedHouse.traits.toLowerCase()}. E tu, a quale Casata appartieni?`;
             const url = window.location.origin + "/smistamento";
             try {
                 if (navigator.share) {
                     await navigator.share({ title: "Smistamento delle Casate — Cignoverse", text, url });
                 } else {
                     await navigator.clipboard.writeText(`${text} ${url}`);
-                    btn.textContent = "Risultato copiato";
+                    btn.textContent = "Copiato: incollalo dove vuoi";
                     window.setTimeout(() => (btn.textContent = "Condividi il risultato"), 2400);
                 }
             } catch {
