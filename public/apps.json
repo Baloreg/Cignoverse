@@ -40,8 +40,8 @@
       "package": "com.swordfish.cignuroid",
       "status": "Disponibile",
       "description": "Retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. I core si scaricano alla prima apertura.",
-      "versionName": "1.17.5",
-      "versionCode": 260,
+      "versionName": "1.17.6",
+      "versionCode": 261,
       "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
       "pageUrl": "https://www.cignoverse.it/progetti/cignuroid"
     }
