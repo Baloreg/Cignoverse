@@ -7,12 +7,12 @@
       "package": "it.cignoverse.hub",
       "status": "Disponibile",
       "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.4.8",
-      "versionCode": 20,
+      "versionName": "1.4.9",
+      "versionCode": 21,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
       "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
-      "changelog": "Correzione crash della 1.4.7: notifiche, WorkManager e sfondo animato protetti, icona notifica semplificata."
+      "changelog": "Sfondo più animato, benvenuto compatto e notizie in home con le ultime novità dal catalogo."
     },
     {
       "id": "cignolauncher",
@@ -41,6 +41,12 @@
     }
   ],
   "releases": [
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.9",
+      "date": "2026-12-31",
+      "notes": "Sfondo più animato, benvenuto compatto e notizie in home con le ultime novità dal catalogo."
+    },
     {
       "app": "Cignoverse Hub",
       "version": "1.4.8",
