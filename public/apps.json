@@ -10,7 +10,8 @@
       "versionName": "1.3.1",
       "versionCode": 10,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
-      "pageUrl": "https://www.cignoverse.it/"
+      "pageUrl": "https://www.cignoverse.it/",
+      "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg"
     },
     {
       "id": "ecocigno",
@@ -21,7 +22,8 @@
       "versionName": "",
       "versionCode": 0,
       "apkUrl": "",
-      "pageUrl": "https://www.cignoverse.it/progetti/ecocigno"
+      "pageUrl": "https://www.cignoverse.it/progetti/ecocigno",
+      "iconUrl": "https://www.cignoverse.it/assets/apps/ecocigno-placeholder.svg"
     },
     {
       "id": "cignolauncher",
@@ -32,7 +34,8 @@
       "versionName": "",
       "versionCode": 0,
       "apkUrl": "",
-      "pageUrl": "https://www.cignoverse.it/progetti/cignolauncher"
+      "pageUrl": "https://www.cignoverse.it/progetti/cignolauncher",
+      "iconUrl": "https://www.cignoverse.it/assets/apps/cignolauncher.png"
     },
     {
       "id": "cignuroid",
@@ -40,10 +43,11 @@
       "package": "com.swordfish.cignuroid",
       "status": "Disponibile",
       "description": "Retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. I core si scaricano alla prima apertura.",
-      "versionName": "1.18.2",
-      "versionCode": 264,
+      "versionName": "1.18.3",
+      "versionCode": 265,
       "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
-      "pageUrl": "https://www.cignoverse.it/progetti/cignuroid"
+      "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
+      "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png"
     }
   ]
 }
