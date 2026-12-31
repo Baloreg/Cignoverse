@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
+import catalog from "../../public/apps.json";
+
+const apps = (catalog as any).apps.filter((a: any) => a.versionName);
+const releases = (catalog as any).releases || [];
+const fmtDate = (d: string) => new Date(d + "T12:00:00").toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+---
+
+<Layout title="Novità e aggiornamenti — Cignoverse" description="Le ultime versioni delle app del Cignoverse: cosa è uscito per Cignoverse Hub e Cignuroid, con le novità di ogni aggiornamento.">
+  <div class="cv-shell cv-page">
+    <div class="mx-auto mb-12 max-w-3xl text-center">
+      <span class="cv-eyebrow cv-rise">Aggiornamenti</span>
+      <h1 class="cv-title cv-rise mt-5 !text-[clamp(2rem,6vw,3.4rem)]" style="--d:90ms">Novità del <span class="cv-grad">Cignoverse</span></h1>
+      <p class="cv-lead cv-rise mt-5" style="--d:180ms">
+        Le versioni più recenti delle app, dal catalogo ufficiale. L'app hub te le propone da sola appena escono.
+      </p>
+    </div>
+
+    <div class="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+      {apps.map((a: any) => (
+        <article data-reveal class="cv-card cv-card-hover flex flex-col p-6 sm:p-7">
+          <div class="flex items-start justify-between gap-3">
+            <img src={a.iconUrl.replace("https://www.cignoverse.it", "")} alt={`Icona di ${a.name}`} class="cv-app-icon" width="52" height="52" loading="lazy" decoding="async" />
+            <span class="cv-chip text-emerald-300 border-emerald-400/30 bg-emerald-400/10">{a.status}</span>
+          </div>
+          <h2 class="mt-5 text-2xl font-extrabold text-white">{a.name}</h2>
+          <p class="mt-1 font-bold text-sky-300">Versione {a.versionName}</p>
+          <p class="mt-2.5 flex-1 leading-relaxed text-slate-400">{a.changelog}</p>
+          <a href={a.pageUrl.replace("https://www.cignoverse.it", "") || "/"} class="mt-5 inline-flex min-h-11 items-center gap-1.5 font-bold text-sky-300 transition hover:text-white">
+            Apri la scheda
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <section class="mx-auto mt-14 max-w-3xl">
+      <span class="cv-eyebrow">Cronologia</span>
+      <h2 class="cv-section-title mt-4">Ultime uscite</h2>
+      <ol class="mt-8 grid gap-3">
+        {releases.map((r: any) => (
+          <li data-reveal class="cv-card flex flex-col gap-1 p-5 sm:flex-row sm:items-baseline sm:gap-4">
+            <div class="flex flex-none items-baseline gap-2 sm:w-52">
+              <span class="font-extrabold text-white">{r.app}</span>
+              <span class="font-bold text-sky-300">{r.version}</span>
+            </div>
+            <div class="min-w-0">
+              <p class="leading-relaxed text-slate-300">{r.notes}</p>
+              <p class="mt-1 text-sm text-slate-500">{fmtDate(r.date)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 text-center text-sm text-slate-500">Catalogo aggiornato il {fmtDate((catalog as any).updated)}.</p>
+    </section>
+  </div>
+</Layout>

@@ -7,24 +7,12 @@
       "package": "it.cignoverse.hub",
       "status": "Disponibile",
       "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.4.5",
-      "versionCode": 17,
+      "versionName": "1.4.6",
+      "versionCode": 18,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
       "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
-      "changelog": "Header fisso in alto in ogni sezione, senza numero di versione nell'header; la versione resta nelle Impostazioni e nella cronologia."
-    },
-    {
-      "id": "ecocigno",
-      "name": "EcoCigno",
-      "package": "it.cignoverse.ecocigno",
-      "status": "In sviluppo",
-      "description": "Raccolta differenziata: calendario personalizzabile per la tua città e promemoria.",
-      "versionName": "",
-      "versionCode": 0,
-      "apkUrl": "",
-      "pageUrl": "https://www.cignoverse.it/progetti/ecocigno",
-      "iconUrl": "https://www.cignoverse.it/assets/apps/ecocigno-placeholder.svg"
+      "changelog": "Catalogo riordinato: nel manager restano CignoLauncher e Cignuroid."
     },
     {
       "id": "cignolauncher",
@@ -50,6 +38,68 @@
       "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
       "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png",
       "changelog": "Copertine trovate meglio: varianti nome/regione e sorgenti libretro, placeholder con titolo e sistema."
+    }
+  ],
+  "releases": [
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.6",
+      "date": "2026-12-31",
+      "notes": "Catalogo riordinato: nel manager restano CignoLauncher e Cignuroid."
+    },
+    {
+      "app": "Cignuroid",
+      "version": "1.18.5",
+      "date": "2026-12-31",
+      "notes": "Copertine trovate meglio: varianti nome/regione e sorgenti libretro, placeholder con titolo e sistema."
+    },
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.5",
+      "date": "2026-12-31",
+      "notes": "Header fisso in alto in ogni sezione, senza numero di versione nell'header."
+    },
+    {
+      "app": "Cignuroid",
+      "version": "1.18.4",
+      "date": "2026-12-31",
+      "notes": "Obiettivi RetroAchievements visibili in gioco, traduzione automatica eliminata: originale inglese e traduzioni umane."
+    },
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.4",
+      "date": "2026-12-31",
+      "notes": "Dialogo Nuovo aggiornamento trovato all'apertura, notifiche corrette."
+    },
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.3",
+      "date": "2026-12-31",
+      "notes": "Cronologia aggiornamenti nelle Impostazioni, app preferite in cima, catalogo in cache."
+    },
+    {
+      "app": "Cignuroid",
+      "version": "1.18.3",
+      "date": "2026-12-31",
+      "notes": "Fluidità e copertine più veloci, traduzioni umane RetroAchievements con segnalazione del gioco."
+    },
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.2",
+      "date": "2026-12-31",
+      "notes": "Animazioni, permesso notifiche alla prima apertura, controllo aggiornamenti automatico."
+    },
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.1",
+      "date": "2026-12-31",
+      "notes": "Impostazioni in menu a parte, Casate in Community, home senza progetti."
+    },
+    {
+      "app": "Cignoverse Hub",
+      "version": "1.4.0",
+      "date": "2026-12-31",
+      "notes": "Riorganizzazione, aggiornamenti nelle Impostazioni, avvisi in app e notifica Android."
     }
   ]
 }

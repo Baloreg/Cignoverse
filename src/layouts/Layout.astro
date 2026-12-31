@@ -16,6 +16,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const nav = [
     { href: "/", label: "Home" },
     { href: "/progetti", label: "Progetti" },
+    { href: "/novita", label: "Novità" },
     { href: "/casate", label: "Casate" },
     { href: "/wiki", label: "Wiki" },
     { href: "/community", label: "Community" },
@@ -32,6 +33,8 @@ const isCurrent = (href: string) =>
         <meta name="theme-color" content="#050816" />
         <script is:inline>document.documentElement.classList.add("js");</script>
         <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+        <link rel="preload" as="image" href="/assets/space-bg-sm.webp" media="(max-width: 767px)" fetchpriority="high" />
+        <link rel="preload" as="image" href="/assets/space-bg.webp" media="(min-width: 768px)" fetchpriority="high" />
         <title>{title}</title>
         <meta name="description" content={description} />
         <meta property="og:type" content="website" />
@@ -73,7 +76,7 @@ const isCurrent = (href: string) =>
                             aria-label="Apri il menu"
                             aria-expanded="false"
                             aria-controls="mobile-menu"
-                            class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full text-slate-200 transition hover:bg-white/10 active:scale-95 lg:hidden"
+                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full text-slate-200 transition hover:bg-white/10 active:scale-95 lg:hidden"
                         >
                             <span id="menu-icon-open" class="transition-transform duration-300"><Icon name="menu" class="h-6 w-6" /></span>
                             <span id="menu-icon-close" class="hidden transition-transform duration-300"><Icon name="close" class="h-6 w-6" /></span>
@@ -82,9 +85,9 @@ const isCurrent = (href: string) =>
                             <img
                                 src="/assets/favicon.svg"
                                 alt=""
-                                class="h-9 w-9 flex-none transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110"
+                                class="h-8 w-8 flex-none transition-transform duration-300 group-hover:rotate-6 group-hover:scale-110 sm:h-9 sm:w-9"
                             />
-                            <span class="truncate text-[clamp(1.05rem,5vw,1.25rem)] font-extrabold tracking-tight text-white">
+                            <span class="truncate text-[clamp(0.95rem,4.2vw,1.25rem)] font-extrabold tracking-tight text-white">
                                 Cigno<span class="cv-grad">verse</span>
                             </span>
                         </a>
@@ -103,6 +106,10 @@ const isCurrent = (href: string) =>
                     </nav>
 
                     <div class="flex flex-none items-center gap-2">
+                        <button id="global-search-btn" type="button" aria-label="Cerca nel Cignoverse" aria-haspopup="dialog"
+                            class="inline-flex h-10 w-10 flex-none items-center justify-center rounded-full text-slate-200 transition hover:bg-white/10 active:scale-95">
+                            <Icon name="search" class="h-5 w-5" />
+                        </button>
                         <div id="user-menu-container" class="relative hidden">
                             <button
                                 id="user-menu-btn"
@@ -142,7 +149,7 @@ const isCurrent = (href: string) =>
                                 </button>
                             </div>
                         </div>
-                        <a href="/accedi" id="auth-login-btn" class="cv-btn cv-btn-secondary !min-h-11 px-4 py-2 text-sm">
+                        <a href="/accedi" id="auth-login-btn" class="cv-btn cv-btn-secondary !min-h-11 px-3 py-2 text-sm sm:px-4">
                             Accedi
                         </a>
                         <a
@@ -211,6 +218,7 @@ const isCurrent = (href: string) =>
                     <h2 class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">Esplora</h2>
                     <ul class="mt-4 grid gap-2.5 text-sm font-semibold text-slate-300">
                         <li><a class="transition hover:text-white" href="/progetti">Progetti</a></li>
+                        <li><a class="transition hover:text-white" href="/novita">Novità e aggiornamenti</a></li>
                         <li><a class="transition hover:text-white" href="/casate">Le Casate</a></li>
                         <li><a class="transition hover:text-white" href="/smistamento">Rito di Smistamento</a></li>
                         <li><a class="transition hover:text-white" href="/wiki">Wiki della lore</a></li>
@@ -233,6 +241,28 @@ const isCurrent = (href: string) =>
                 </p>
             </div>
         </footer>
+
+
+        <!-- Ricerca globale -->
+        <div id="global-search" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true" aria-label="Ricerca globale">
+            <div id="global-search-backdrop" class="absolute inset-0 bg-slate-950/80"></div>
+            <div class="cv-shell relative pt-[max(1rem,env(safe-area-inset-top))] sm:pt-16">
+                <div class="cv-card cv-pop mx-auto max-w-xl rounded-[1.75rem] p-4 sm:p-5">
+                    <div class="flex items-center gap-2">
+                        <span class="flex-none text-slate-400"><Icon name="search" class="h-5 w-5" /></span>
+                        <input id="global-search-input" type="search" autocomplete="off"
+                            placeholder="Cerca progetti, Casate, wiki, documentazione…"
+                            class="cv-input !min-h-11 flex-1" aria-label="Cerca nel Cignoverse" />
+                        <button id="global-search-close" type="button" aria-label="Chiudi la ricerca"
+                            class="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full text-slate-200 transition hover:bg-white/10">
+                            <Icon name="close" class="h-5 w-5" />
+                        </button>
+                    </div>
+                    <ul id="global-search-results" class="mt-3 grid max-h-[60vh] gap-1 overflow-y-auto"></ul>
+                    <p id="global-search-empty" class="hidden px-2 py-6 text-center text-sm text-slate-400">Nessun risultato. Prova con Cignuroid, Veyr o Smistamento.</p>
+                </div>
+            </div>
+        </div>
 
         <!-- Navigazione inferiore per smartphone -->
         <nav
@@ -331,6 +361,53 @@ const isCurrent = (href: string) =>
             } else {
                 revealEls.forEach((el) => el.classList.add("is-visible"));
             }
+
+
+            // Ricerca globale: progetti, Casate, wiki e documentazione, insensibile agli accenti.
+            const SEARCH_INDEX = [
+                { title: "CignoLauncher", section: "Progetti", href: "/progetti/cignolauncher", keywords: "minecraft launcher modpack desktop" },
+                { title: "Cignuroid", section: "Progetti", href: "/progetti/cignuroid", keywords: "retro console emulatore android libretro giochi copertine" },
+                { title: "Cignoverse Hub", section: "App", href: "/novita", keywords: "app android manager aggiornamenti download" },
+                { title: "Novità e aggiornamenti", section: "Novità", href: "/novita", keywords: "changelog versioni uscite aggiornamenti" },
+                { title: "Casata Veyr", section: "Casate", href: "/casate#veyr", keywords: "ordine precisione costanza bilancia" },
+                { title: "Casata Veth", section: "Casate", href: "/casate#veth", keywords: "esplorazione intuito movimento bussola rete" },
+                { title: "Casata Deneb", section: "Casate", href: "/casate#deneb", keywords: "responsabilita guida fermezza corona" },
+                { title: "Liberi della Frattura", section: "Casate", href: "/casate#frattura", keywords: "liberta condivisione indipendenza" },
+                { title: "Rito di Smistamento", section: "Casate", href: "/smistamento", keywords: "test casata appartenenza quiz" },
+                { title: "Wiki della lore", section: "Wiki", href: "/wiki", keywords: "cinque corone impero cygnico lore" },
+                { title: "Deneb ed energia Veyr", section: "Wiki", href: "/wiki#lore-veyr-veth", keywords: "deneb veyr veth energia rete" },
+                { title: "Cronologia della lore", section: "Wiki", href: "/wiki#lore-cronologia", keywords: "storia eventi frattura impero" },
+                { title: "Documentazione ufficiale", section: "Documentazione", href: "/documentazione", keywords: "guide principi progetto" },
+                { title: "Accessibilità", section: "Documentazione", href: "/documentazione#accessibilita", keywords: "accessibilita standard" },
+                { title: "Come contribuire", section: "Documentazione", href: "/documentazione#contribuire", keywords: "contribuire community partecipare" },
+                { title: "Community e clan", section: "Community", href: "/community", keywords: "clan community guerre croce del nord" },
+            ];
+            const norm = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            const searchBox = document.getElementById("global-search");
+            const searchInput = document.getElementById("global-search-input") as HTMLInputElement | null;
+            const searchResults = document.getElementById("global-search-results");
+            const searchEmpty = document.getElementById("global-search-empty");
+            function renderSearch(q: string) {
+                const nq = norm(q.trim());
+                const hits = SEARCH_INDEX.filter((e) => !nq || norm(e.title + " " + e.section + " " + e.keywords).includes(nq)).slice(0, 9);
+                if (searchResults) {
+                    searchResults.innerHTML = hits.map((e) =>
+                        `<li><a href="${e.href}" class="flex min-h-11 items-center gap-3 rounded-2xl px-3 py-2 transition hover:bg-white/10"><span class="min-w-0 flex-1"><span class="block truncate font-bold text-white">${e.title}</span><span class="block text-xs font-semibold uppercase tracking-wider text-slate-400">${e.section}</span></span></a></li>`).join("");
+                }
+                searchEmpty?.classList.toggle("hidden", hits.length > 0);
+            }
+            function setSearch(open: boolean) {
+                searchBox?.classList.toggle("hidden", !open);
+                if (open) { renderSearch(searchInput?.value || ""); setTimeout(() => searchInput?.focus(), 30); }
+            }
+            document.getElementById("global-search-btn")?.addEventListener("click", () => setSearch(true));
+            document.getElementById("global-search-close")?.addEventListener("click", () => setSearch(false));
+            document.getElementById("global-search-backdrop")?.addEventListener("click", () => setSearch(false));
+            searchInput?.addEventListener("input", () => renderSearch(searchInput.value));
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") setSearch(false);
+                if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearch(true); }
+            });
 
             async function checkAuth() {
                 const userMenuContainer = document.getElementById("user-menu-container");
