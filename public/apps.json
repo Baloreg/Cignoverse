@@ -7,11 +7,12 @@
       "package": "it.cignoverse.hub",
       "status": "Disponibile",
       "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.4.2",
-      "versionCode": 14,
+      "versionName": "1.4.3",
+      "versionCode": 15,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
-      "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg"
+      "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
+      "changelog": "Cronologia aggiornamenti nelle Impostazioni, app preferite in cima al manager, catalogo in cache per avvio istantaneo anche offline."
     },
     {
       "id": "ecocigno",
@@ -47,7 +48,8 @@
       "versionCode": 266,
       "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
       "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
-      "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png"
+      "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png",
+      "changelog": "Obiettivi RetroAchievements visibili in gioco, traduzione automatica eliminata: originale inglese e traduzioni umane."
     }
   ]
 }
