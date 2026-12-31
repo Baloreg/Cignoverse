@@ -7,12 +7,12 @@
       "package": "it.cignoverse.hub",
       "status": "Disponibile",
       "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.4.10",
-      "versionCode": 22,
+      "versionName": "1.4.11",
+      "versionCode": 23,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
       "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
-      "changelog": "Sfondo animato in loop continuo senza salti, più calmo ed elegante."
+      "changelog": "Sfondo animato in loop più visibile ma elegante; in home solo le notizie importanti."
     },
     {
       "id": "cignolauncher",
@@ -43,87 +43,36 @@
   "releases": [
     {
       "app": "Cignoverse Hub",
-      "version": "1.4.10",
+      "version": "1.4.11",
       "date": "2026-12-31",
-      "notes": "Sfondo animato in loop continuo senza salti, più calmo ed elegante."
-    },
+      "notes": "Sfondo animato in loop più visibile ma elegante; in home solo le notizie importanti."
+    }
+  ],
+  "newsPolicy": "Solo notizie importanti: nuove app, funzioni importanti, annunci per la community. I singoli cambiamenti di versione non compaiono in home né nella pagina Novità.",
+  "news": [
     {
-      "app": "Cignoverse Hub",
-      "version": "1.4.9",
-      "date": "2026-12-31",
-      "notes": "Sfondo più animato, benvenuto compatto e notizie in home con le ultime novità dal catalogo."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.8",
-      "date": "2026-12-31",
-      "notes": "Correzione crash della 1.4.7: notifiche, WorkManager e sfondo animato protetti, icona notifica semplificata."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.7",
-      "date": "2026-12-31",
-      "notes": "Controllo aggiornamenti in background con WorkManager anche ad app chiusa, icona notifica col cigno, sfondo animato."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.6",
-      "date": "2026-12-31",
-      "notes": "Catalogo riordinato: nel manager restano CignoLauncher e Cignuroid."
-    },
-    {
+      "title": "Cignuroid è disponibile",
       "app": "Cignuroid",
       "version": "1.18.5",
       "date": "2026-12-31",
-      "notes": "Copertine trovate meglio: varianti nome/regione e sorgenti libretro, placeholder con titolo e sistema."
+      "importance": "alta",
+      "notes": "La retro console del Cignoverse si scarica e si aggiorna dall'app manager, con obiettivi RetroAchievements in originale inglese e traduzioni umane su segnalazione."
     },
     {
+      "title": "Aggiornamenti in background",
       "app": "Cignoverse Hub",
-      "version": "1.4.5",
+      "version": "1.4.11",
       "date": "2026-12-31",
-      "notes": "Header fisso in alto in ogni sezione, senza numero di versione nell'header."
+      "importance": "alta",
+      "notes": "L'hub controlla gli aggiornamenti in background e ti avvisa con una notifica col cigno, anche ad app chiusa."
     },
     {
-      "app": "Cignuroid",
-      "version": "1.18.4",
+      "title": "Novità e ricerca sul sito",
+      "app": "Cignoverse",
+      "version": "",
       "date": "2026-12-31",
-      "notes": "Obiettivi RetroAchievements visibili in gioco, traduzione automatica eliminata: originale inglese e traduzioni umane."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.4",
-      "date": "2026-12-31",
-      "notes": "Dialogo Nuovo aggiornamento trovato all'apertura, notifiche corrette."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.3",
-      "date": "2026-12-31",
-      "notes": "Cronologia aggiornamenti nelle Impostazioni, app preferite in cima, catalogo in cache."
-    },
-    {
-      "app": "Cignuroid",
-      "version": "1.18.3",
-      "date": "2026-12-31",
-      "notes": "Fluidità e copertine più veloci, traduzioni umane RetroAchievements con segnalazione del gioco."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.2",
-      "date": "2026-12-31",
-      "notes": "Animazioni, permesso notifiche alla prima apertura, controllo aggiornamenti automatico."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.1",
-      "date": "2026-12-31",
-      "notes": "Impostazioni in menu a parte, Casate in Community, home senza progetti."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.4.0",
-      "date": "2026-12-31",
-      "notes": "Riorganizzazione, aggiornamenti nelle Impostazioni, avvisi in app e notifica Android."
+      "importance": "alta",
+      "notes": "Su cignoverse.it trovi la pagina delle notizie importanti e la ricerca globale tra progetti, Casate, wiki e documentazione."
     }
   ]
 }
