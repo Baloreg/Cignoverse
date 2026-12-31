@@ -7,8 +7,8 @@
       "package": "it.cignoverse.hub",
       "status": "Disponibile",
       "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.3.1",
-      "versionCode": 10,
+      "versionName": "1.3.2",
+      "versionCode": 11,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
       "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg"

@@ -8,8 +8,7 @@ export function getStaticPaths() {
             params: { slug: "ecocigno" },
             props: {
                 name: "EcoCigno",
-                icon: "leaf",
-                tone: "cv-icon-badge-green",
+                icon: "/assets/apps/ecocigno-placeholder.svg", iconAlt: "Icona provvisoria di EcoCigno",
                 status: "In sviluppo",
                 statusClass: "text-amber-300 border-amber-400/30 bg-amber-400/10",
                 phase: "Sviluppo",
@@ -30,8 +29,7 @@ export function getStaticPaths() {
             params: { slug: "cignolauncher" },
             props: {
                 name: "CignoLauncher",
-                icon: "rocket",
-                tone: "",
+                icon: "/assets/apps/cignolauncher.png", iconAlt: "Icona di CignoLauncher",
                 status: "Alpha Test",
                 statusClass: "text-sky-300 border-sky-400/30 bg-sky-400/10",
                 phase: "Test",
@@ -53,11 +51,10 @@ export function getStaticPaths() {
             params: { slug: "cignuroid" },
             props: {
                 name: "Cignuroid",
-                icon: "gamepad",
-                tone: "cv-icon-badge-violet",
+                icon: "/assets/apps/cignuroid.png", iconAlt: "Icona di Cignuroid",
                 status: "Disponibile",
                 statusClass: "text-emerald-300 border-emerald-400/30 bg-emerald-400/10",
-                phase: "Versione 1.17.3 scaricabile",
+                phase: "Versione 1.18.2 scaricabile",
                 platform: "Android",
                 lead: "I classici delle retro console in tasca: emulazione su dispositivi mobili con interfaccia pulita, buone prestazioni e supporto completo ai controller.",
                 already: [
@@ -69,7 +66,7 @@ export function getStaticPaths() {
                     "Scaricala dall'app manager Cignoverse Hub o dal download diretto: alla prima apertura i core di emulazione si scaricano da soli.",
                     "Servono le tue ROM: Cignuroid le indicizza e salva automaticamente gli stati di gioco.",
                 ],
-                description: "Cignuroid, il progetto del Club del Cigno per le retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. Versione 1.17.3 disponibile.",
+                description: "Cignuroid, il progetto del Club del Cigno per le retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. Versione 1.18.2 disponibile.",
             },
         },
     ];
@@ -78,9 +75,9 @@ export function getStaticPaths() {
 const p = Astro.props;
 const slug = Astro.params.slug;
 const others = [
-    { slug: "ecocigno", name: "EcoCigno", icon: "leaf" },
-    { slug: "cignolauncher", name: "CignoLauncher", icon: "rocket" },
-    { slug: "cignuroid", name: "Cignuroid", icon: "gamepad" },
+    { slug: "ecocigno", name: "EcoCigno", icon: "/assets/apps/ecocigno-placeholder.svg", iconAlt: "Icona provvisoria di EcoCigno" },
+    { slug: "cignolauncher", name: "CignoLauncher", icon: "/assets/apps/cignolauncher.png", iconAlt: "Icona di CignoLauncher" },
+    { slug: "cignuroid", name: "Cignuroid", icon: "/assets/apps/cignuroid.png", iconAlt: "Icona di Cignuroid" },
 ].filter((o) => o.slug !== slug);
 ---
 
@@ -93,9 +90,7 @@ const others = [
 
         <div data-reveal class="cv-card mt-4 p-6 sm:p-10">
             <div class="flex flex-wrap items-start justify-between gap-4">
-                <span class={`cv-icon-badge ${p.tone} !h-16 !w-16 !rounded-[1.4rem]`}>
-                    <Icon name={p.icon} class="h-8 w-8" />
-                </span>
+                <img src={p.icon} alt={p.iconAlt} class="cv-app-icon !h-16 !w-16 !rounded-[1.4rem]" width="64" height="64" />
                 <span class={`cv-chip ${p.statusClass}`}>{p.status}</span>
             </div>
             <h1 class="cv-title mt-7 !text-[clamp(2.2rem,7vw,3.8rem)]">{p.name}</h1>
@@ -170,7 +165,7 @@ const others = [
         <nav data-reveal class="mt-5 grid gap-3 sm:grid-cols-2" aria-label="Altri progetti del Cignoverse">
             {others.map((o) => (
                 <a href={`/progetti/${o.slug}`} class="cv-card cv-card-hover group flex min-h-11 items-center gap-3 p-5">
-                    <span class="cv-icon-badge !h-11 !w-11"><Icon name={o.icon} class="h-5 w-5" /></span>
+                    <img src={o.icon} alt={o.iconAlt} class="cv-app-icon !h-11 !w-11 !rounded-[0.85rem]" width="44" height="44" loading="lazy" />
                     <span class="min-w-0 flex-1">
                         <span class="block text-xs font-bold uppercase tracking-[0.16em] text-slate-500">Altro progetto</span>
                         <span class="block font-extrabold text-white transition group-hover:text-sky-300">{o.name}</span>

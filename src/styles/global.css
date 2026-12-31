@@ -203,6 +203,13 @@ li {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 22px -12px rgba(38, 92, 180, 0.8);
   color: #d9ecff;
 }
+.cv-app-icon {
+  width: 3.25rem; height: 3.25rem; flex: none;
+  border-radius: 1.05rem; object-fit: cover;
+  border: 1px solid rgba(148, 178, 255, 0.3);
+  background: #eef3ff;
+  box-shadow: 0 10px 22px -12px rgba(38, 92, 180, 0.8);
+}
 .cv-icon-badge svg {
   width: 1.6rem;
   height: 1.6rem;
