@@ -7,12 +7,12 @@
       "package": "it.cignoverse.hub",
       "status": "Disponibile",
       "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.5.0",
-      "versionCode": 24,
+      "versionName": "1.5.1",
+      "versionCode": 25,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
       "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
-      "changelog": "Ricerca e filtri nell'App manager (Tutte, Installate, Da aggiornare), Ultime usate in Home e sfondo animato in pausa in background e in risparmio batteria."
+      "changelog": "Correzione crash all'avvio della 1.5.0. Ricerca e filtri nell'App manager (Tutte, Installate, Da aggiornare), Ultime usate in Home e sfondo animato in pausa in background e in risparmio batteria."
     },
     {
       "id": "cignolauncher",
