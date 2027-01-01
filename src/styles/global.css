@@ -23,6 +23,7 @@
 html {
   background: var(--cv-bg);
   scroll-behavior: smooth;
+  scroll-padding-top: 6.5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -41,9 +42,25 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cv-gold);
+  outline: 3px solid var(--cv-gold);
   outline-offset: 3px;
   border-radius: 0.5rem;
+  box-shadow: 0 0 0 6px rgba(242, 193, 78, 0.22);
+}
+
+/* Contrasto: i grigi piccoli su fondo scuro restano leggibili (WCAG AA). */
+.text-slate-500 {
+  color: #9fb0cc !important;
+}
+.text-slate-400 {
+  color: #b3c0d9 !important;
+}
+
+/* Aree toccabili di almeno 44px anche per i link di navigazione e footer. */
+footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 [hidden],
@@ -309,7 +326,7 @@ li {
   transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
 }
 .cv-input::placeholder {
-  color: #71809f;
+  color: #9fb0cc;
 }
 .cv-input:focus {
   outline: none;
@@ -339,6 +356,9 @@ li {
 /* ---------- navigation ---------- */
 .cv-navlink {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.55rem 0.9rem;
   border-radius: 999px;
   color: #c9d6f2;
@@ -558,6 +578,10 @@ html.js [data-reveal].is-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
