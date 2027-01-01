@@ -32,15 +32,21 @@
       "package": "com.swordfish.cignuroid",
       "status": "Disponibile",
       "description": "Retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. I core si scaricano alla prima apertura.",
-      "versionName": "1.19.1",
-      "versionCode": 269,
+      "versionName": "1.19.2",
+      "versionCode": 270,
       "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
       "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
       "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png",
-      "changelog": "Icona notifiche più grande e chiara, placeholder copertine istantanei, copertine solo boxart niente gameplay."
+      "changelog": "Copertine italiane/europee corrette: varianti Italy/Europe e titoli inglesi equivalenti (HeartGold, FireRed, Layton), fallback archivio boxart e nuovo tentativo se la rete fallisce."
     }
   ],
   "releases": [
+    {
+      "app": "Cignuroid",
+      "version": "1.19.2",
+      "date": "2027-01-01",
+      "notes": "Copertine italiane/europee: matching Italy/Europe, alias inglesi e fallback boxart."
+    },
     {
       "app": "Cignuroid",
       "version": "1.19.1",
