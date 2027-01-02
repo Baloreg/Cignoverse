@@ -68,6 +68,31 @@ const houses = [
             </div>
         </div>
 
+
+        <section data-reveal class="cv-card mb-5 p-6 sm:p-8" aria-labelledby="house-counter-title">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <h2 id="house-counter-title" class="text-xl font-extrabold text-white">Membri per Casata</h2>
+                    <p class="mt-1 text-sm text-slate-400">Solo numeri aggregati dei profili registrati: nessun nome o dato personale.</p>
+                </div>
+                <p id="house-counter-total" class="text-sm font-bold text-slate-300" aria-live="polite">Conteggio in corso…</p>
+            </div>
+            <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                {houses.map((h) => (
+                    <div>
+                        <div class="flex items-baseline justify-between gap-3">
+                            <span class="font-bold" style={`color:${h.color}`}>{h.name}</span>
+                            <span class="text-sm font-extrabold text-white" data-house-count={h.id}>—</span>
+                        </div>
+                        <div class="mt-2 h-3 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`Distribuzione membri ${h.name}`}>
+                            <div class="h-full w-0 rounded-full transition-[width] duration-700" data-house-bar={h.id} style={`background:${h.color}`}></div>
+                        </div>
+                        <p class="mt-1 text-xs text-slate-500" data-house-share={h.id}></p>
+                    </div>
+                ))}
+            </div>
+        </section>
+
         <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
             {houses.map((h, i) => (
                 <article id={h.id} data-reveal class="cv-card scroll-mt-28 p-6 sm:p-8" style={`--d:${i * 90}ms`}>
@@ -127,6 +152,34 @@ const houses = [
     </div>
 
     <script>
+        import { supabase } from "../lib/supabase";
+
+        // Contatore aggregato: chiediamo solo il conteggio per Casata.
+        (async () => {
+            const totalEl = document.getElementById("house-counter-total");
+            const ids = ["veyr", "veth", "deneb", "frattura"];
+            try {
+                const results = await Promise.all(ids.map(async (id) => {
+                    const { count, error } = await supabase.from("profiles").select("house", { count: "exact", head: true }).eq("house", id);
+                    if (error) throw error;
+                    return [id, count ?? 0] as const;
+                }));
+                const total = results.reduce((sum, [, n]) => sum + n, 0);
+                results.forEach(([id, n]) => {
+                    const countEl = document.querySelector(`[data-house-count="${id}"]`);
+                    const barEl = document.querySelector<HTMLElement>(`[data-house-bar="${id}"]`);
+                    const shareEl = document.querySelector(`[data-house-share="${id}"]`);
+                    const share = total ? Math.round((n / total) * 100) : 0;
+                    if (countEl) countEl.textContent = `${n} ${n === 1 ? "membro" : "membri"}`;
+                    if (barEl) barEl.style.width = `${share}%`;
+                    if (shareEl) shareEl.textContent = total ? `${share}% dei membri smistati` : "Ancora nessun membro registrato";
+                });
+                if (totalEl) totalEl.textContent = total ? `${total} ${total === 1 ? "membro smistato" : "membri smistati"}` : "Nessun membro registrato ancora";
+            } catch {
+                if (totalEl) totalEl.textContent = "Conteggio momentaneamente non disponibile";
+            }
+        })();
+
         // Stessi clan della pagina Community: salvati sul dispositivo.
         const defaults = [
             { id: 1, name: "Guardiani di Deneb", tag: "[DNB]", points: 1540, members: 9, house: "deneb" },

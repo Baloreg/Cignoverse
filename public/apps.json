@@ -12,7 +12,8 @@
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
       "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
-      "changelog": "Widget Home con preferite e aggiornamenti, scorciatoie tenendo premuta l'icona (App, Aggiornamenti, Community), «Aggiorna tutto» in coda con ripresa se la rete cade e controllo catalogo leggero: se non è cambiato non lo riscarica."
+      "changelog": "Widget Home con preferite e aggiornamenti, scorciatoie tenendo premuta l'icona (App, Aggiornamenti, Community), «Aggiorna tutto» in coda con ripresa se la rete cade e controllo catalogo leggero: se non è cambiato non lo riscarica.",
+      "updated": "2027-01-02"
     },
     {
       "id": "cignolauncher",
@@ -20,11 +21,13 @@
       "package": "it.cignoverse.cignolauncher",
       "status": "Alpha Test",
       "description": "Launcher di Minecraft moderno e multi-instanza: modpack, account multipli e prestazioni ottimizzate.",
-      "versionName": "",
+      "versionName": "2.4.0",
       "versionCode": 0,
       "apkUrl": "",
       "pageUrl": "https://www.cignoverse.it/progetti/cignolauncher",
-      "iconUrl": "https://www.cignoverse.it/assets/apps/cignolauncher.png"
+      "iconUrl": "https://www.cignoverse.it/assets/apps/cignolauncher.png",
+      "updated": "2027-01-02",
+      "changelog": "Istanze duplicabili, controllo compatibilità mod prima dell’avvio e avvio istantaneo con cache."
     },
     {
       "id": "cignuroid",
@@ -37,10 +40,17 @@
       "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
       "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
       "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png",
-      "changelog": "Copertine Recenti istantanee: URL vincente ricordato per gioco, precaricamento con fallback e cache disco persistente."
+      "changelog": "Copertine Recenti istantanee: URL vincente ricordato per gioco, precaricamento con fallback e cache disco persistente.",
+      "updated": "2027-01-01"
     }
   ],
   "releases": [
+    {
+      "app": "CignoLauncher",
+      "version": "2.4.0",
+      "date": "2027-01-02",
+      "notes": "Istanze duplicabili, controllo compatibilità mod e avvio istantaneo."
+    },
     {
       "app": "Cignuroid",
       "version": "1.19.3",
