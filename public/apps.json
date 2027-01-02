@@ -35,16 +35,22 @@
    "package": "com.swordfish.cignuroid",
    "status": "Disponibile",
    "description": "Retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. I core si scaricano alla prima apertura.",
-   "versionName": "1.19.4",
-   "versionCode": 272,
+   "versionName": "1.19.5",
+   "versionCode": 273,
    "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
    "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
    "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png",
-   "changelog": "Sfondo animato calmo in tutta l’app e ROM compresse sistemate: ZIP anche con file extra o sottocartelle, più ROM singole .gz.",
+   "changelog": "Aggiornamenti in app come nel Cigno Hub: controllo automatico all'apertura con dialogo «Scarica e installa / Salta», controllo in background con notifica e download con ripresa.",
    "updated": "2027-01-02"
   }
  ],
  "releases": [
+  {
+   "app": "Cignuroid",
+   "version": "1.19.5",
+   "date": "2027-01-02",
+   "notes": "Aggiornamenti in app: controllo automatico, dialogo scarica/salta, notifica in background."
+  },
   {
    "app": "Cignuroid",
    "version": "1.19.4",
