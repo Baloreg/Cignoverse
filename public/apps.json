@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "apps": [
     {
       "id": "hub",
@@ -7,12 +7,12 @@
       "package": "it.cignoverse.hub",
       "status": "Disponibile",
       "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.5.2",
-      "versionCode": 26,
+      "versionName": "1.6.0",
+      "versionCode": 27,
       "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
       "pageUrl": "https://www.cignoverse.it/",
       "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
-      "changelog": "Banner aggiornamento tolto dalla Home e dall'App manager: resta il dialogo a schermo all'apertura, l'avviso completo con «Scarica e installa» e ultimo controllo sta nelle Impostazioni. Badge discreti invariati."
+      "changelog": "Widget Home con preferite e aggiornamenti, scorciatoie tenendo premuta l'icona (App, Aggiornamenti, Community), «Aggiorna tutto» in coda con ripresa se la rete cade e controllo catalogo leggero: se non è cambiato non lo riscarica."
     },
     {
       "id": "cignolauncher",
