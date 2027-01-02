@@ -1,112 +1,118 @@
 {
-  "updated": "2027-01-02",
-  "apps": [
-    {
-      "id": "hub",
-      "name": "Cignoverse Hub",
-      "package": "it.cignoverse.hub",
-      "status": "Disponibile",
-      "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
-      "versionName": "1.6.0",
-      "versionCode": 27,
-      "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
-      "pageUrl": "https://www.cignoverse.it/",
-      "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
-      "changelog": "Widget Home con preferite e aggiornamenti, scorciatoie tenendo premuta l'icona (App, Aggiornamenti, Community), «Aggiorna tutto» in coda con ripresa se la rete cade e controllo catalogo leggero: se non è cambiato non lo riscarica.",
-      "updated": "2027-01-02"
-    },
-    {
-      "id": "cignolauncher",
-      "name": "CignoLauncher",
-      "package": "it.cignoverse.cignolauncher",
-      "status": "Alpha Test",
-      "description": "Launcher di Minecraft moderno e multi-instanza: modpack, account multipli e prestazioni ottimizzate.",
-      "versionName": "2.4.0",
-      "versionCode": 0,
-      "apkUrl": "",
-      "pageUrl": "https://www.cignoverse.it/progetti/cignolauncher",
-      "iconUrl": "https://www.cignoverse.it/assets/apps/cignolauncher.png",
-      "updated": "2027-01-02",
-      "changelog": "Istanze duplicabili, controllo compatibilità mod prima dell’avvio e avvio istantaneo con cache."
-    },
-    {
-      "id": "cignuroid",
-      "name": "Cignuroid",
-      "package": "com.swordfish.cignuroid",
-      "status": "Disponibile",
-      "description": "Retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. I core si scaricano alla prima apertura.",
-      "versionName": "1.19.3",
-      "versionCode": 271,
-      "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
-      "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
-      "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png",
-      "changelog": "Copertine Recenti istantanee: URL vincente ricordato per gioco, precaricamento con fallback e cache disco persistente.",
-      "updated": "2027-01-01"
-    }
-  ],
-  "releases": [
-    {
-      "app": "CignoLauncher",
-      "version": "2.4.0",
-      "date": "2027-01-02",
-      "notes": "Istanze duplicabili, controllo compatibilità mod e avvio istantaneo."
-    },
-    {
-      "app": "Cignuroid",
-      "version": "1.19.3",
-      "date": "2027-01-01",
-      "notes": "Cache copertine Recenti: niente ricaricamenti a ogni apertura."
-    },
-    {
-      "app": "Cignuroid",
-      "version": "1.19.2",
-      "date": "2027-01-01",
-      "notes": "Copertine italiane/europee: matching Italy/Europe, alias inglesi e fallback boxart."
-    },
-    {
-      "app": "Cignuroid",
-      "version": "1.19.1",
-      "date": "2027-01-01",
-      "notes": "Icona notifiche chiara, placeholder istantanei, copertine solo boxart."
-    },
-    {
-      "app": "Cignuroid",
-      "version": "1.19.0",
-      "date": "2027-01-01",
-      "notes": "Collezioni personalizzate, profili comandi per gioco, scansione incrementale."
-    },
-    {
-      "app": "Cignoverse Hub",
-      "version": "1.5.0",
-      "date": "2027-01-01",
-      "notes": "Ricerca e filtri App, Ultime usate in Home, sfondo in pausa in background e risparmio batteria."
-    }
-  ],
-  "newsPolicy": "Solo notizie importanti: nuove app, funzioni importanti, annunci per la community. I singoli cambiamenti di versione non compaiono in home né nella pagina Novità.",
-  "news": [
-    {
-      "title": "Cignuroid è disponibile",
-      "app": "Cignuroid",
-      "version": "1.18.5",
-      "date": "2026-12-31",
-      "importance": "alta",
-      "notes": "La retro console del Cignoverse si scarica e si aggiorna dall'app manager, con obiettivi RetroAchievements in originale inglese e traduzioni umane su segnalazione."
-    },
-    {
-      "title": "Aggiornamenti in background",
-      "app": "Cignoverse Hub",
-      "version": "1.4.11",
-      "date": "2026-12-31",
-      "importance": "alta",
-      "notes": "L'hub controlla gli aggiornamenti in background e ti avvisa con una notifica col cigno, anche ad app chiusa."
-    },
-    {
-      "title": "Novità e ricerca sul sito",
-      "app": "Cignoverse",
-      "version": "",
-      "date": "2026-12-31",
-      "importance": "alta",
-      "notes": "Su cignoverse.it trovi la pagina delle notizie importanti e la ricerca globale tra progetti, Casate, wiki e documentazione."
-    }
-  ]
+ "updated": "2027-01-02",
+ "apps": [
+  {
+   "id": "hub",
+   "name": "Cignoverse Hub",
+   "package": "it.cignoverse.hub",
+   "status": "Disponibile",
+   "description": "Il portale del Club del Cigno e l'app manager: scarica e aggiorna tutte le app, con aggiornamenti automatici.",
+   "versionName": "1.6.0",
+   "versionCode": 27,
+   "apkUrl": "https://www.cignoverse.it/downloads/Cignoverse-Hub.apk",
+   "pageUrl": "https://www.cignoverse.it/",
+   "iconUrl": "https://www.cignoverse.it/assets/apps/hub.svg",
+   "changelog": "Widget Home con preferite e aggiornamenti, scorciatoie tenendo premuta l'icona (App, Aggiornamenti, Community), «Aggiorna tutto» in coda con ripresa se la rete cade e controllo catalogo leggero: se non è cambiato non lo riscarica.",
+   "updated": "2027-01-02"
+  },
+  {
+   "id": "cignolauncher",
+   "name": "CignoLauncher",
+   "package": "it.cignoverse.cignolauncher",
+   "status": "Alpha Test",
+   "description": "Launcher di Minecraft moderno e multi-instanza: modpack, account multipli e prestazioni ottimizzate.",
+   "versionName": "2.4.0",
+   "versionCode": 0,
+   "apkUrl": "",
+   "pageUrl": "https://www.cignoverse.it/progetti/cignolauncher",
+   "iconUrl": "https://www.cignoverse.it/assets/apps/cignolauncher.png",
+   "updated": "2027-01-02",
+   "changelog": "Istanze duplicabili, controllo compatibilità mod prima dell’avvio e avvio istantaneo con cache."
+  },
+  {
+   "id": "cignuroid",
+   "name": "Cignuroid",
+   "package": "com.swordfish.cignuroid",
+   "status": "Disponibile",
+   "description": "Retro console su Android: emulazione Libretro con interfaccia pulita, buone prestazioni e supporto ai controller. I core si scaricano alla prima apertura.",
+   "versionName": "1.19.4",
+   "versionCode": 272,
+   "apkUrl": "https://raw.githubusercontent.com/Baloreg/Lemuroid/master/Cignuroid.apk",
+   "pageUrl": "https://www.cignoverse.it/progetti/cignuroid",
+   "iconUrl": "https://www.cignoverse.it/assets/apps/cignuroid.png",
+   "changelog": "Sfondo animato calmo in tutta l’app e ROM compresse sistemate: ZIP anche con file extra o sottocartelle, più ROM singole .gz.",
+   "updated": "2027-01-02"
+  }
+ ],
+ "releases": [
+  {
+   "app": "Cignuroid",
+   "version": "1.19.4",
+   "date": "2027-01-02",
+   "notes": "Sfondo animato e lettura ROM compresse ZIP/GZIP sistemata."
+  },
+  {
+   "app": "CignoLauncher",
+   "version": "2.4.0",
+   "date": "2027-01-02",
+   "notes": "Istanze duplicabili, controllo compatibilità mod e avvio istantaneo."
+  },
+  {
+   "app": "Cignuroid",
+   "version": "1.19.3",
+   "date": "2027-01-01",
+   "notes": "Cache copertine Recenti: niente ricaricamenti a ogni apertura."
+  },
+  {
+   "app": "Cignuroid",
+   "version": "1.19.2",
+   "date": "2027-01-01",
+   "notes": "Copertine italiane/europee: matching Italy/Europe, alias inglesi e fallback boxart."
+  },
+  {
+   "app": "Cignuroid",
+   "version": "1.19.1",
+   "date": "2027-01-01",
+   "notes": "Icona notifiche chiara, placeholder istantanei, copertine solo boxart."
+  },
+  {
+   "app": "Cignuroid",
+   "version": "1.19.0",
+   "date": "2027-01-01",
+   "notes": "Collezioni personalizzate, profili comandi per gioco, scansione incrementale."
+  },
+  {
+   "app": "Cignoverse Hub",
+   "version": "1.5.0",
+   "date": "2027-01-01",
+   "notes": "Ricerca e filtri App, Ultime usate in Home, sfondo in pausa in background e risparmio batteria."
+  }
+ ],
+ "newsPolicy": "Solo notizie importanti: nuove app, funzioni importanti, annunci per la community. I singoli cambiamenti di versione non compaiono in home né nella pagina Novità.",
+ "news": [
+  {
+   "title": "Cignuroid è disponibile",
+   "app": "Cignuroid",
+   "version": "1.18.5",
+   "date": "2026-12-31",
+   "importance": "alta",
+   "notes": "La retro console del Cignoverse si scarica e si aggiorna dall'app manager, con obiettivi RetroAchievements in originale inglese e traduzioni umane su segnalazione."
+  },
+  {
+   "title": "Aggiornamenti in background",
+   "app": "Cignoverse Hub",
+   "version": "1.4.11",
+   "date": "2026-12-31",
+   "importance": "alta",
+   "notes": "L'hub controlla gli aggiornamenti in background e ti avvisa con una notifica col cigno, anche ad app chiusa."
+  },
+  {
+   "title": "Novità e ricerca sul sito",
+   "app": "Cignoverse",
+   "version": "",
+   "date": "2026-12-31",
+   "importance": "alta",
+   "notes": "Su cignoverse.it trovi la pagina delle notizie importanti e la ricerca globale tra progetti, Casate, wiki e documentazione."
+  }
+ ]
 }
